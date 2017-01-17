@@ -3,7 +3,7 @@ This page summarizes the out-of-the-box user interface (UI) elements included wi
 **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The SDK UI components will not display content or allow actions not granted to the user.
 
 **Activities**
-* LiSupportHomeActivity(#LiSupportHomeActivity)
+* [LiSupportHomeActivity](#LiSupportHomeActivity)
 * [Articles List (LiMessageListActivity)](#LiMessageListActivity)
 * [Message Thread UI (LiConversationActivity)](#LiConversationActivity)
 * [Message Post UI (LiCreateMessageActivity)](#LiCreateMessageActivity)
