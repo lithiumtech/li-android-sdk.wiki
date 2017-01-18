@@ -1,91 +1,90 @@
-This guide provides reference information for the Lithium Community Android SDK API providers, as well as example for using the providers, customizing the providers, and building your own.
+This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples for using, customizing, and creating providers.
 
-See our reference application for working examples
+See our [reference application](https://github.com/lithiumtech/li-android-sdk-example) for working examples.
 
 Topics include:
-* [About the providers](#aboutProviders)
-* [API provider index](#providerIndex)
-* [About the data models](#aboutDataModels)
-* [Using the API providers](#usingProviders)
-* [Creating custom API providers](#creatingCustomProviders)
-* [Building custom query request parameters](#buildingCustomQueryRequestParams)
+* [About the providers](#about-the-providers)
+* [API provider index](#api-provider-index)
+* [About the data models](#about-the-data-models)
+* [Using the API providers](#using-the-api-providers)
+* [Customizing queries in the API providers](#customizing-queries-in-the-api-providers)
+* [Creating custom API providers](#creating-custom-api-providers)
 
-## About the providers<a id="aboutProviders"></a>
+## About the providers
 
-When using the Community Android SDK, you can use our out-of-the-box user experience, or you can build your own Community integration.
+When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/li-android-sdk-ui) or you can build your own Community integration.
 
 To help you build your own Community experience, we supply a set of API providers. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; they are convenience methods to support your app development.
 
 The providers fall into the following general categories:
-* [Category and Board providers](#catBoardProviders)
-* [Search providers](#searchProviders)
-* [User providers](#userProviders)
-* [Message providers](#messageProviders)
-* [Message Action providers](#messageActionProviders)
-* [Utility providers](#utilityProviders)
+* [Category and Board providers](#category-and-board-providers)
+* [Search providers](#search-providers)
+* [User providers](#user-providers)
+* [Message providers](#message-providers)
+* [Message Action providers](#message-action-providers)
+* [Custom providers](#creating-custom-api-providers)
 
-Each provider returns a data model. The models provide GET and POST calls to use the data returned from the provider.
+Each provider returns a [data model](#about-the-data-models). The models provide GET and POST calls to use the data returned from the provider.
 
-Our API providers are designed to meet the general needs of a Community integration. If our API providers don't meet your needs, you can create your own using our custom API providers, which provide the flexibility of using custom LiQL queries and request bodies. Our API providers support the blog and forum conversation styles.
+Our API providers are designed to meet the general needs of a Community integration. If our API providers don't meet your needs, you can create your own using our [custom API providers](#creating-custom-api-providers), which provide the flexibility of using custom LiQL queries and request bodies. Our API providers support the blog and forum conversation styles. You can also customize our API providers to use a [custom filter and sort clauses](#customizing-queries-in-the-api-providers).
 
 **Note:** All providers respect the permissions assigned to the user in context based on their role(s) in Community.
 
-## API provider index<a id="providerIndex"></a>
+## API provider index
 
 Below is the list of API general providers included with the Community Android SDK `core-sdk` package, including descriptions of the providers and the data model each returns. See Javadoc for details about each model. See Creating custom API providers for details about our custom providers.
 
-* Category and Board providers
-    * [getCategoryBoardsClient(final String categoryId)](#getCategoryBoards)
-    * [getCategoryClient()](#getCategory)
-* Search providers
-  * [getSearchClient(final String query)](#getSearch)
-* User providers
-  * [getUserDetailsClient(final String userId)](#getUserDetails)
-  * [getUserMessagesClient(final Long authorId, final String depth)](#getUserMessages)
-  * [getUserSubscriptionsClient()](#getUserSubscriptions)
-* Message providers
-  * [getMessagesClient()](#getMessages)
-  * [getMessagesClient(final String boardId)](#getMessagesBoard)
-  * [getFloatedMessagesClient(final String boardId, final String scope)](#getFloatedMesages)
-  * [getMessageClient(final Long messageId)](#getMessagesMessageId)
-  * [getRepliesClient(final Long parentId)](#getReplies)
-  * [getMessagesByIdsClient(Set<String> messageIds)](#getMessagesByIds)
-* Message Action providers
-  * [getKudoClient(String messageId)](#getKudos)
-  * [getAcceptSolutionClient(Long messageId)](#getAcceptSolutions)
-  * [getCreateMessageClient(String subject, String body, String boardId)](#getCreateMessage)
-  * [getCreateReplyClient(String body, Long messageId)](#getCreateReplyClient)
-  * [uploadImage(String title, String description, String imageName, String path)](#uploadImage)
-* Utility providers
-  * [getSdkSettingsClient(final String clientId)](#getSdkSettings)
-  * [createGenericPostClient(String path, JsonObject responseBody)](#createGenericPost)
-  * [createGenericGetClient(String liQuery)](#createGenericGet)
-  * [getClient(QueryRequestParams param)](#getClientQuery)
+* [Category and Board providers](#category-and-board-providers)
+    * getCategoryBoardsClient(final String categoryId)
+    * getCategoryClient()
+* [Search providers](#search-providers)
+  * getSearchClient(final String query)
+* [User providers](#user-providers)
+  * getUserDetailsClient(final String userId)
+  * getUserMessagesClient(final Long authorId, final String depth)
+  * getUserSubscriptionsClient()
+* [Message providers](#message-providers)
+  * getMessagesClient()
+  * getMessagesClient(final String boardId)
+  * getFloatedMessagesClient(final String boardId, final String scope)
+  * getMessageClient(final Long messageId)
+  * getRepliesClient(final Long parentId)
+  * getMessagesByIdsClient(Set<String> messageIds)
+* [Message Action providers](#message-action-providers)
+  * getKudoClient(String messageId)
+  * getAcceptSolutionClient(Long messageId)
+  * getCreateMessageClient(String subject, String body, String boardId)
+  * getCreateReplyClient(String body, Long messageId)
+  * uploadImage(String title, String description, String imageName, String path)
+* [Custom providers](#creating-custom-api-providers)
+  * createGenericPostClient(String path, JsonObject responseBody)
+  * createGenericGetClient(String liQuery)
+  * getClient(QueryRequestParams param)
 
 ## Category and Board providers
-### getCategoryBoardsClient(final String categoryId)<a id="getCategoryBoards"></a>
+### getCategoryBoardsClient(final String categoryId)
 Fetches a list of boards for a given category, along with board and category details. Takes `categoryId` as a parameter.
 
 Returns `LiBrowse`
 
-### getCategoryClient()<a id="getCategory"></a>
+### getCategoryClient()
 Fetches category details available to the current user. It selects from nodes where `node_type` is equal to a category. This method respects the **Hide from Lists and Menus** settings in Community Admin.
 
 Returns `LiBrowse`
 
 ## Search providers
-### getSearchClient(final String query)<a id="getSearch"></a>
-Performs a keyword search in Community. The search text is passed as query parameter, where query is compared against the body and subject of the message.
+### getSearchClient(final String query)
+Performs a keyword search in Community. The search text is passed as a query parameter, where `query` is compared against the body and subject of the message.
 
 Returns `LiMessage`
 
 ## User providers
-### getUserDetailsClient(final String userId)<a id="getUserDetails"></a>
+### getUserDetailsClient(final String userId)
 Fetches details about the specified user. Takes `userId` as a parameter.
 
 Returns `LiUser`
 
-### getUserMessagesClient(final Long authorId, final String depth)<a id="getUserMessages"></a>
+### getUserMessagesClient(final Long authorId, final String depth)
 Fetches blog and forum messages posted by the specified author up to a specified depth. Takes `authorId` and `depth` as parameters.
 
 Depth is the location of the message in the thread where 0 equals the topic message, 1 is a first-level reply, and so on.
@@ -94,76 +93,70 @@ Both blog and forum messages are returned by default, unless you have limited th
 
 Returns `LiMessage`
 
-### getUserSubscriptionsClient()<a id="getUserSubscriptions"></a>
+### getUserSubscriptionsClient()
 Fetches a list of all Community subscriptions set by the current user.
 
 Returns `LiSubscriptions`
 
 ## Message providers
 
-### getMessagesCilent()<a id="getMessages"></a>
+### getMessagesCilent()
 Fetches all the messages available to the current user. This call performs is a basic search for topic messages ordered by PostTime or Kudos count.
 
 Returns `LiMessage`
 
-### getMessagesCilent(final String boardId)<a id="getMessagesBoard"></a>
-Fetches all messages on to the specified board. It takes `boardId` as parameter.
+### getMessagesCilent(final String boardId)
+Fetches all messages on to the specified board. It takes `boardId` as a parameter.
 
 Returns `LiMessage`
 
-### getFloatedMessagesClient(final String boardId, final String scope)<a id="getFloatedMesages"></a>
-Fetches all messages floated (or "pinned") to the top of the specified board. It takes boardId and scope as parameters.
+### getFloatedMessagesClient(final String boardId, final String scope)
+Fetches all messages floated (or "pinned") to the top of the specified board. It takes `boardId` and `scope` as parameters.
 
-Support value for scope is local, which retrieves messages the current user has floated to the top of the specified board.
+Support value for `scope` is local, which retrieves messages the current user has floated to the top of the specified board.
 
 Returns `LiFloatedMessageModel`
 
-### getMessageClient(final Long messageId)<a id="getMessagesMessageId"></a>
+### getMessageClient(final Long messageId)
 Fetches details of the specified message. It takes `messageId` as a parameter.
 
 Returns `LiMessage`
 
-### getRepliesClient(final Long parentId)<a id="getReplies"></a>
+### getRepliesClient(final Long parentId)
 Fetches details of child messages (replies or comments, and nested replies and comments) of the specified parent message. It takes `parentId` as a parameter.
 
 Returns `LiMessage`
 
-### getMessagesByIdsClient(Set<String> messageIds)<a id="getMessagesByIds"></a>
+### getMessagesByIdsClient(Set<String> messageIds)
 Fetches details for the specified set of messages. Pass the message IDs as a set.
 
 Returns `LiMessage`
 
 ## Message Action providers
-### getKudoClient(String messageId)<a id="getKudos"></a>
+### getKudoClient(String messageId)
 Kudos the specified message on behalf of the current user. Pass the ID of the message to kudo.
 
 Uses `LiPostKudoModel` build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getAcceptSolutionClient(Long messageId)<a id="getAcceptSolutions"></a>
+### getAcceptSolutionClient(Long messageId)
 Marks the specified message as an accepted solution on behalf of the current user. Pass the ID of the message to accept as a solution.
 
 Uses `LiAcceptSolution` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getCreateMessageClient(String subject, String body, String boardId)<a id="getCreateMessage"></a>
-Creates a new message. Pass the subject and body of the message, and the ID of the board in which to post the message.
+### getCreateMessageClient(String subject, String body, String boardId)
+Creates a new message. Pass the subject and body of the message and the ID of the board in which to post the message.
 
 Uses `LiPostMessageModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getCreateReplyClient(String body, Long messageId)<a id="getCreateReplyClient"></a>
+### getCreateReplyClient(String body, Long messageId)
 Creates a reply to a message. Takes the body (the reply text) and the ID of the parent message.
 
 Uses `LiReplyMessageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### uploadImage(String title, String description, String imageName, String path)<a id="uploadImage"></a>
+### uploadImage(String title, String description, String imageName, String path)
 Uploads an image to Community on behalf of the current user into the user's public album. Takes the image title, description, image filename, and the path to the image.
 
 Uses `LiUploadImageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
-
-## Utility providers
-### getSdkSettingsClient(final String clientId)<a id="getSdkSettings"></a>
-Fetches all the settings of the SDK from Community for the app. It takes `clientId` as a parameter. This is the API App Key assigned to the app generated in **Community Admin > System > API Apps**.
-
-Returns `LiAppSdkSettings`
 
 ## About the data models
 
@@ -173,21 +166,20 @@ For GET and POST requests provided with the general API providers, there are pre
 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
-| LiAppSdkSettings      | This model is maps to the Community API v2 app_sdk_settings resource in Community. This is used to store SDK settings Community Admin whenever the SDK is initialized. |
 | LiBrowse              | This maps to the Community node in the community. It is used to store details of categories or boards in the community. `getBrowseClient` and `getCategoryClient` both use this model.
 | LiFloatedMessageModel | This model maps to the Community API v2 [floated_messages](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=floated_messages) resource. It is used to store information of pinned messages. |
 | LiMessage             | This model maps to the Community API v2 [messages](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=messages) resource. This model is used for storing message details, posting messages, retrieving messages, and search. `getSearchClient`, `getUserMessagesClient`, `getMessagesClient()`, `getMessageClient`, `getRepliesClient`, and `getMessagesByIdsClient` use this model. |
-| LiSearch              | This model provides a one-to-one mapping with the LiMessage model within search results. |
+| LiSearch              | This model provides a one-to-one mapping with the `LiMessage model` within search results. |
 | LiSubscriptions       | This model maps to the Community API v2 subscriptions resource. This is used to store details of all the messages a user is subscribed to.
-| LiUser                | This model maps to the Community API v2 users resource. It is used to store all details of a user. |
-| LiUserContext         | This models stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
+| LiUser                | This model maps to the Community API v2 [users](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=users) resource. It is used to store all details of a user. |
+| LiUserContext         | This model maps to the Community API v2 [user-context](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
 
 
 ### POST Models
 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
-| LiAcceptSolution | This model is used as the request body for accepting a message as solution. |
+| LiAcceptSolution | This model is used as the request body for accepting a message as a solution. |
 | LiPostKudoModel | This model is used as the request body for kudoing a message. |
 | LiPostMessageModel | This model is used as the request body for posting a message. |
 | LiReplyMessageModel | This model is used as the request body for replying to a message. |
@@ -267,6 +259,61 @@ Toast.makeText(getActivity(), String.valueOf(response.size()), Toast.LENGTH_SHOR
     }
 };
 ```
+### Customizing queries in the API providers
+
+#### getClient(QueryRequestParams param)
+
+For the GET client API providers, you can create custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers.
+
+The following list includes the clients you can customize:
+* LI_ARTICLES_CLIENT
+* LI_SUBSCRIPTION_CLIENT
+* LI_BROWSE_CLIENT
+* LI_SEARCH_CLIENT
+* LI_MESSAGE_CHILDREN_CLIENT
+* LI_QUESTIONS_CLIENT
+* LI_CATEGORY_CLIENT
+* LI_ARTICLES_BROWSE_CLIENT
+* LI_USER_DETAILS_CLIENT
+* LI_MESSAGE_CLIENT
+* LI_FLOATED_MESSAGE_CLIENT
+* LI_SDK_SETTINGS_CLIENT
+
+The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`. Notice in the example where we specify for which client we are specifying the custom query request parameters.
+
+```
+builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
+```
+
+Here's is the full example:
+```
+// QueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
+QueryRequestParams.Builder builder = QueryRequestParams.getBuilder();
+
+        //This specifies which client to use.
+        builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
+
+        //This sets the limit
+        builder.setLimit(10);
+
+        // This orders by POST_TIME in ascending order
+        Ordering ordering = new Ordering(Ordering.Articles.POST_TIME, Ordering.Order.ASC);
+
+        // This sets "where DEPTH = 1" as the WHERE clause
+        Clause clause = new Clause(QuerySetting.LiWhereClause.EQUALS, WhereClause.Articles.DEPTH, "1", "AND");
+        WhereClause whereClause = new WhereClause();
+        whereClause.addClause(clause);
+        builder.setOrdering(ordering);
+        builder.setWhereClause(whereClause);
+        QueryRequestParams queryRequestParams = builder.build();
+
+// We pass QueryRequestParams
+LiClient genericClient =
+                LiClientManager.getInstance().getClient(queryRequestParams);  object to getClient() method.
+
+// This makes the synchronous call
+ genericClient.processSync();
+```
 
 ## Creating custom API providers
 Our custom GET and POST providers enable you to use make custom LIQL queries (when using GET) and send custom request bodies (when using POST).
@@ -275,7 +322,7 @@ Our custom GET and POST providers enable you to use make custom LIQL queries (wh
 
 Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models.
 
-### createGenericPostClient(String path, JsonObject responseBody)<a id="createGenericPost"></a>
+### createGenericPostClient(String path, JsonObject responseBody)
 
 `createGenericPostClient` is a generic POST client which takes the path as `'String'` and the request body in the form of `JsonObject`.
 
@@ -310,7 +357,7 @@ LiClient genericPostClient =
         });
 ```
 
-### createGenericGetClient(String liQuery)<a id="createGenericGet"</a>
+### createGenericGetClient(String liQuery)
 `createGenericGetClient` is generic GET client which takes a LiQL query as a `String` (e.g. "SELECT subject, body FROM messages LIMIT 1") and returns the data in the form of `JsonObject`.
 
 This example fetches messages by topic IDs using an asynchronous request with a generic GET provider.
@@ -337,60 +384,3 @@ String newReplyQuery = buildNewReplyQuery(response);
            }
        });
 ```
-
-## Building custom query request parameters
-
-### getClient(QueryRequestParams param)<a id="getClientQuery"></a>
-
-In GET clients, you can add a custom WHERE clause, ORDER BY, and LIMIT parameters to LIQL queries used in our API providers.
-
-The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`.
-
-```
-// QueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
-QueryRequestParams.Builder builder = QueryRequestParams.getBuilder();
-
-        //This specifies which client to use.
-        builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
-
-        //This sets the limit
-        builder.setLimit(10);
-
-        // This orders by POST_TIME in ascending order
-        Ordering ordering = new Ordering(Ordering.Articles.POST_TIME, Ordering.Order.ASC);
-
-        // This sets "where DEPTH = 1" as the WHERE clause
-        Clause clause = new Clause(QuerySetting.LiWhereClause.EQUALS, WhereClause.Articles.DEPTH, "1", "AND");
-        WhereClause whereClause = new WhereClause();
-        whereClause.addClause(clause);
-        builder.setOrdering(ordering);
-        builder.setWhereClause(whereClause);
-        QueryRequestParams queryRequestParams = builder.build();
-
-// We pass QueryRequestParams
-LiClient genericClient =
-                LiClientManager.getInstance().getClient(queryRequestParams);  object to getClient() method.
-
-// This makes the synchronous call
- genericClient.processSync();
-```
-
-Notice in the example where we specify for which client we are specifying the custom query request parameters.
-
-```
-builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
-```
-
-The following list includes the available client names:
-* LI_ARTICLES_CLIENT,
-* LI_SUBSCRIPTION_CLIENT,
-* LI_BROWSE_CLIENT,
-* LI_SEARCH_CLIENT,
-* LI_MESSAGE_CHILDREN_CLIENT,
-* LI_QUESTIONS_CLIENT,
-* LI_CATEGORY_CLIENT,
-* LI_ARTICLES_BROWSE_CLIENT,
-* LI_USER_DETAILS_CLIENT,
-* LI_MESSAGE_CLIENT,
-* LI_FLOATED_MESSAGE_CLIENT,
-* LI_SDK_SETTINGS_CLIENT
