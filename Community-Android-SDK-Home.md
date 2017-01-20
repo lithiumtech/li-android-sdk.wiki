@@ -1,11 +1,12 @@
 
-The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes API providers and custom API providers to interact with the Community API.
+The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) and custom API providers to interact with the Community API.
 
 This page provides information about:
 * [The SDK packages](#packages)
 * [Compatibility](#compatibility)
 * [License information](#license)
 * [Our reference app](#reference-app)
+* [Documentation and resources](#documentation-and-resources)
 
 The SDK includes an optional [Support UI library](https://github.com/lithiumtech/li-android-sdk-ui) to add Lithium community experiences to an existing native Android application. This UI provides customer support-focused components, such as browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based), supporting Forum and Blog discussion styles.
 
@@ -39,3 +40,10 @@ Copyright 2017 Lithium Technologies
 
 ## Reference app
 The [Community Android SDK reference application](https://github.com/lithiumtech/li-android-sdk-example) is a basic implementation of the Community Android SDK. The reference application shows the fastest way to get a Lithium Community backed application running quickly. You can download the reference app from Github.
+
+## Documentation and resources
+
+* [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK) - provides a quick start for using the li-android-core-sdk package and an introduction to the Support UI components
+* [Community Android SDK providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) - provides reference material for our providers and examples for using, customizing, and creating your own providers
+* [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) - describes the authentication options supported with the SDK
+* [Current Betas forum](https://community.lithium.com/t5/Current-betas/bd-p/BetaCurrent) - Ask questions and talk with other members of the Community Adroid SDK Beta Program on our Current Betas board
