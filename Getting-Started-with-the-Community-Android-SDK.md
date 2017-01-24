@@ -3,9 +3,9 @@ This guide gets you up and running with a Community integration using the Lithiu
 This guide includes the following sections:
 
 * [Requirements](#requirements)
-* [Get authorization credentials](#getauthorizationcredentials)
-* [Create an Android Project](#createanandroidproject)
-* [Add the SDK to your project](#addthesdktoyourproject)
+* [Get authorization credentials](#get-authorization-credentials)
+* [Create an Android Project](#create-an-android-project)
+* [Add the SDK to your project](#add-the-sdk-to-your-project)
 * [Add dependencies](#adddependencies)
 * [Initialize the SDK](#initializethesdk)
 * [Get started with the SDK UI components](#getstartedwiththesdkuicomponents)
