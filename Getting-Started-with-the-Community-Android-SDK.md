@@ -6,10 +6,10 @@ This guide includes the following sections:
 * [Get authorization credentials](#get-authorization-credentials)
 * [Create an Android Project](#create-an-android-project)
 * [Add the SDK to your project](#add-the-sdk-to-your-project)
-* [Add dependencies](#adddependencies)
-* [Initialize the SDK](#initializethesdk)
-* [Get started with the SDK UI components](#getstartedwiththesdkuicomponents)
-* [Next Steps](nextsteps)
+* [Add dependencies](#add-dependencies)
+* [Initialize the SDK](#initialize-thes-dk)
+* [Get started with the SDK UI components](#get-started-with-the-sdk-ui-components)
+* [Next Steps](next-steps)
 
 ## Requirements
 Before starting, this guide assumes you have:
