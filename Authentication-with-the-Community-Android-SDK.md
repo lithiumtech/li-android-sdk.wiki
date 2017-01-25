@@ -25,8 +25,8 @@ try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
             .setClientKey(getString(R.string.clientId))
             .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(Uri.parse(getString(R.string.communityURL)))
-            .setDeferredLogin(true)
+            .setCommunityUri(getString(R.string.communityURL))
+            .setDeferredLogin(true).build();
     LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
@@ -58,8 +58,8 @@ try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
             .setClientKey(getString(R.string.clientId))
             .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(Uri.parse(getString(R.string.communityURL)))
-            .setDeferredLogin(true)
+            .setCommunityUri(getString(R.string.communityURL))
+            .setDeferredLogin(true).build();
     LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
