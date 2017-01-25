@@ -1,13 +1,13 @@
-This guide gets you up and running with a Community integration using the Lithium Community Android SDK. The first sections are required for all Community Android SDK integrations. We provide an optional section for getting started with our out-of-the-box SDK UI components.
+****This guide gets you up and running with a Community integration using the Lithium Community Android SDK. The first sections are required for all Community Android SDK integrations. We provide an optional section for getting started with our out-of-the-box SDK UI components.
 
 This guide includes the following sections:
 
 * [Requirements](#requirements)
-* [Get authorization credentials](#get-authorization-credentials)
-* [Create an Android Project](#create-an-android-project)
-* [Add the SDK to your project](#add-the-sdk-to-your-project)
-* [Add dependencies](#add-dependencies)
-* [Initialize the SDK](#initialize-thes-dk)
+* [Get authorization credentials (Required)](#get-authorization-credentials)
+* [Create an Android Project (Required)](#create-an-android-project)
+* [Add the SDK to your project (Required)](#add-the-sdk-to-your-project)
+* [Add dependencies (Required)](#add-dependencies)
+* [Initialize the SDK (Required)](#initialize-thes-dk)
 * [Get started with the SDK UI components](#get-started-with-the-sdk-ui-components)
 * [Next Steps](next-steps)
 
@@ -20,15 +20,15 @@ Before starting, this guide assumes you have:
 
 ## Get authorization credentials
 
-(Required) To communicate with a Community instance, your app needs to have an App key and secret. Your app will pass these credentials to your Lithium Community when you initialize the SDK. You create and manage credentials in **Community Admin > System > API Apps**.
+**(Required)** To communicate with a Community instance, your app needs to have an App key and secret. Your app will pass these credentials to your Lithium Community when you initialize the SDK. You create and manage credentials in **Community Admin > System > API Apps**.
 
-When creating a set of app credentials, you can also configure the following options:
+When creating app credentials, you can also configure the following options:
 
-* Supported discussion styles (blog and forum) - for the optional SDK UI, limit the messages returned to one of the supported types
-* Response limit for lists and threads (default 30 messages) - for the optional SDK UI, configure the limit for messages returned in lists
-* Push notification provider key - your Firebase Google Cloud Messaging (GCM) key
+* Supported discussion styles (blog and forum) - for the optional Support UI, limit the messages returned to one of the supported types
+* Response limit for lists and threads (default 30 messages) - for the optional Support UI, configure the limit for messages returned in lists
+* Push notification provider key - your [Firebase Google Cloud Messaging (GCM) key](https://firebase.google.com/docs/cloud-messaging)
 
-**Note:** Credentials are environment specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#addCredToProj) later in this document for details.)
+**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#addCredToProj) later in this document for details.)
 
 **To generate credentials:**
 1. Go to **Community Admin > System > API Apps**.
@@ -50,18 +50,18 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 
 ## Create an Android project
 
-(Required) Open Android Studio and create a new Android project.
+**(Required)** Open Android Studio and create a new Android project.
 
 For simplicity, we're going to create a no-frills app for Phone and Tablet devices. Choose to add an **Empty Activity**. Name your project whatever you like and ensure that you set Minimum SDK to API 19: Android 4.4 (Kit Kat).
 
 ## Add the SDK to your project
-(Required) Download and unpack the SDK resources to your computer
+**(Required)** Download and unpack the SDK resources to your computer
 
 # ADD LINK
 
 The package contains two Android Archive (AAR) files:
-* li-core-sdk.1.0.aar - Our core Android SDK building blocks
-* li-sdk-ui-components-1.0aar - Our out-of-the-box activities and fragments
+* li-android-sdk-core-1.0.aar - Our core Android SDK building blocks
+* li-androind-sdk-ui-1.0aar - Our out-of-the-box activities and fragments
 
 Add these AAR files in the `/apps/libs` folder for the application in your local file system.
 
@@ -71,12 +71,12 @@ Next, verify that they have been added to your project in Android Studio.
 
 # ADD IMAGE
 
-* Open the libs folder.
+* Open the `libs` folder.
 
 # ADD IMAGE
 
 ## Add dependencies
-(Required) We need to add the SDK AARs as well as third-party tools as dependencies for the project.
+**(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
 
 In Android Studio, switch back to **Android View**.
 
@@ -141,7 +141,7 @@ dependencies {
 ```
 
 ## Initialize the SDK
-(Required) Earlier, we generated an API app key and secret in Community Admin. We need to pass these credentials to make the SDK available to your app. This is required in order to use our core features and our UI components.
+**(Required)** Earlier, we generated an API app key and secret in Community Admin. We need to pass these credentials to make the SDK available to your app. This is required in order to use our core features and our UI components.
 
 Initialization steps include:
 * [Adding your credentials](#addingyourcredentials)
@@ -197,7 +197,7 @@ try {
 ```
 
 ## Get started with the SDK UI components
-(Optional)
+**(Optional)**
 
 **Important:** In order to customize the components in `li-sdk-ui-components`, you must define certain style attributes as described in [Add required elements to your theme](#uiComponents).
 
@@ -350,14 +350,14 @@ Add the following to `/res/values/styles.xml`:
 </resources>
 ```
 
-At this point you can build and run your app.
+At this point, you can build and run your app.
 
 The Help and Support button on screen launches a flow to browse the community, post messages, search for content, and view your activity.
 
 ## Next Steps
 At this point, you're up and running with the Community Android SDK. From here we recommend reading:
 
-* Community Android SDK UI Components
-* Community Android SDK API providers
+* [Community Android SDK UI Components](https://github.com/lithiumtech/li-android-sdk-ui/wiki/Community-Android-SDK-UI-components)
+* [Community Android SDK API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers)
 
-These documents provide an overview of our UI and customization framework. Also, see the Javadoc for the `li-core-sdk` and `li-sdk-ui-components` for implementation details.
+These documents provide an overview of our UI and customization framework. Also, see the Javadoc for the `li-android-sdk-core` and `li-android-sdk-ui` packages for implementation details.
