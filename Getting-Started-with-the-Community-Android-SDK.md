@@ -7,7 +7,7 @@ This guide includes the following sections:
 * [Create an Android Project (Required)](#create-an-android-project)
 * [Add the SDK to your project (Required)](#add-the-sdk-to-your-project)
 * [Add dependencies (Required)](#add-dependencies)
-* [Initialize the SDK (Required)](#initialize-thes-dk)
+* [Initialize the SDK (Required)](#initialize-the-sdk)
 * [Get started with the SDK UI components](#get-started-with-the-sdk-ui-components)
 * [Next Steps](next-steps)
 
@@ -28,7 +28,7 @@ When creating app credentials, you can also configure the following options:
 * Response limit for lists and threads (default 30 messages) - for the optional Support UI, configure the limit for messages returned in lists
 * Push notification provider key - your [Firebase Google Cloud Messaging (GCM) key](https://firebase.google.com/docs/cloud-messaging)
 
-**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#addCredToProj) later in this document for details.)
+**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#adding-your-credentials) later in this document for details.)
 
 **To generate credentials:**
 
@@ -39,8 +39,8 @@ When creating app credentials, you can also configure the following options:
 **Note:** This field is generally used when registering a new Community app (as opposed to a Community Android integration). At the time of Beta release, this field is required even when registering or editing a Community Android SDK app. This is a bug that will be addressed in an upcoming release.
 1. In the **App Type** drop-down menu, select Android.
 1. Select the **Options** check box to open additional, optional settings.
-1. (Optional) If desired, choose whether to exclude blogs or forums from the Community Android SDK UI components library. To exclude a discussion style, leave the associated **Discussion Styles** checkbox unselected. To include the discussion style, select the checkbox. By default, UI components for both forums and blogs are included when you create the app.
-1. (Optional) If desired, change the default **Response Limit**. The default is 30 per query. Note that this only is reflected in the SDK Components UI. This setting does not affect the API Providers.
+1. (Optional) If desired, choose whether to exclude blogs or forums from the Support UI components library. To exclude a discussion style, leave the associated **Discussion Styles** checkbox unselected. To include the discussion style, select the checkbox. By default, Support UI components for both forums and blogs are included when you create the app.
+1. (Optional) If desired, change the default **Response Limit**. The default is 30 per query. Note that this only applies to queries used by the Support UI components. This setting does not affect the API Providers.
 1. (Optional) Add your **Push Notification Server Key** if using Firebase Cloud Messaging Server (Firebase GCM).
 1. Click **Save**.
 Your new app appears in the API Apps tab. Look at the **App Secret** and **API App Key** columns to find your app's credentials.
@@ -56,13 +56,13 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 For simplicity, we're going to create a no-frills app for Phone and Tablet devices. Choose to add an **Empty Activity**. Name your project whatever you like and ensure that you set Minimum SDK to API 19: Android 4.4 (Kit Kat).
 
 ## Add the SDK to your project
-**(Required)** Download and unpack the SDK resources to your computer
+**(Required)** Download and unpack the SDK resources to your computer.
 
 # ADD LINK
 
 The package contains two Android Archive (AAR) files:
-* li-android-sdk-core-1.0.aar - Our core Android SDK building blocks
-* li-androind-sdk-ui-1.0aar - Our out-of-the-box activities and fragments
+* li-android-sdk-core-1.0.aar - Our core Community Android SDK building blocks
+* li-androind-sdk-ui-1.0aar - Our out-of-the-box Support UI activities and fragments
 
 Add these AAR files in the `/apps/libs` folder for the application in your local file system.
 
@@ -142,11 +142,11 @@ dependencies {
 ```
 
 ## Initialize the SDK
-**(Required)** Earlier, we generated an API app key and secret in Community Admin. We need to pass these credentials to make the SDK available to your app. This is required in order to use our core features and our UI components.
+**(Required)** Earlier, we generated an API app key and secret in Community Admin. We need to pass these credentials to make the SDK available to your app. This is required in order to use our core features and our Support UI components.
 
 Initialization steps include:
-* [Adding your credentials](#addingyourcredentials)
-* [Adding initialization code](#addinginitializationcode)
+* [Adding your credentials](#adding-your-credentials)
+* [Adding initialization code](#adding-initialization-code)
 
 ### Adding your credentials
 Take the API App Key and App Secret you generated in Community Admin and add them to `/res/values/strings.xml`. These will be used by `LiAppCredentials` when you initialize the SDK.
@@ -177,14 +177,14 @@ try {
 ```
 
 #### Initialization snippet for SSO-enabled communities
-This example shows how to pass a LithiumSSO token to LiAppCredentials constructor when initializing the core SDK. [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) describes how to create the token and provides sample token-generation code.
+This example shows how to pass a LithiumSSO token to `LiAppCredentials` constructor when initializing the core SDK. [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) describes how to create the token and provides sample token-generation code.
 
 After initialization, the SDK attempts to sign in the current user with the SSO token provided.
 
 To learn more about Lithium SSO, see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
 ```
-// If the community supports SSO authorization, then AppCredentials is built using the SSO token.
+// If the community supports SSO authorization, then `AppCredentials` is built using the SSO token.
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
             .setClientKey(getString(R.string.clientId))
@@ -200,22 +200,22 @@ try {
 ## Get started with the SDK UI components
 **(Optional)**
 
-**Important:** In order to customize the components in `li-sdk-ui-components`, you must define certain style attributes as described in [Add required elements to your theme](#uiComponents).
+**Important:** In order to customize the components in `li-android-sdk-ui`, you must define certain style attributes as described in [Add required elements to your theme](#add-required-elements-to-your-theme).
 
-This section of the guide shows an example of how to start our default UI provided with the `li-sdk-ui-components package`. We'll show you how to add code to start the UI flow and add required elements to your theme needed by the default UI.
+This section of the guide shows an example of how to start our Support UI. We'll show you how to add code to start the Support UI flow and add required elements to your theme needed by the default UI.
 
-This walkthrough creates a button to launch our SDK UI.
+This walkthrough creates a button to launch our UI.
 
-We're going to build our credentials and perform initialization when the user taps a "Help and Support" button on our MainActivity (the app's Home page). The button will take the user to the LiSupportHomeActivity provided in the `li-sdk-ui-components` package.
+We're going to build our credentials and perform initialization when the user taps a "Help and Support" button on our `MainActivity` (the app's Home page). The button will take the user to the `LiSupportHomeActivity` provided in the `li-android-sdk-ui` package.
 
-**Note:**The following steps assume you've completed the steps shown previously in Initializing the SDK.
+**Note:**The following steps assume you've completed the steps shown previously in [Initialize the SDK](#initialize-the-sdk).
 
 ### Launch the UI
 This example illustrates how to launch the UI, including:
 
 * Drawing the MainActivity
-* Creating a button in the UI to trigger LiSupportHomeActivity.class
-* Creating and executing an intent to invoke LiSupportHomeActivity.class
+* Creating a button in the UI to trigger `LiSupportHomeActivity.class`
+* Creating and executing an intent to invoke `LiSupportHomeActivity.class`
 * Building initialization credentials and initialize the app
 
 **Note:** The initialization we show here uses Lithium Registration.
@@ -305,12 +305,12 @@ Add the following to `/res/values/styles.xml`:
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
 
-        <!--Attributes for Lithium CoreSDK-->
+        <!--Attributes used by the core SDK-->
         <item name="li_theme_loginTabCloseIcon">@android:drawable/ic_delete</item>
         <item name="li_theme_popupOverlay">@style/AppTheme.PopupOverlay</item>
         <item name="li_theme_appBarOverlay">@style/AppTheme.AppBarOverlay</item>
 
-        <!--Attributes for Lithium SDK UI Components-->
+        <!--Attributes for the Support UI components-->
         <item name="li_theme_articleConversationStyleIcon">@drawable/ic_forum_black</item>
         <item name="li_theme_articleDoneIcon">@drawable/ic_done_black</item>
         <item name="li_theme_articlePinnedIcon">@drawable/ic_thumb_tack</item>
