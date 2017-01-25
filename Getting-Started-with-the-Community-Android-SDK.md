@@ -167,9 +167,8 @@ try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
             .setClientKey(getString(R.string.clientId))
             .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(Uri.parse(getString(R.string.communityURL)))
-            .setDeferredLogin(true)
-            .setSsoAuthorizeUrl(getString(R.string.communityAuthorizeURL)).build();
+            .setCommunityUri(getString(R.string.communityURL))
+            .setDeferredLogin(true).build();
     LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
@@ -189,9 +188,8 @@ try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
             .setClientKey(getString(R.string.clientId))
             .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(Uri.parse(getString(R.string.communityURL)))
-            .setDeferredLogin(true)
-            .setSsoAuthorizeUrl(getString(R.string.communityAuthorizeURL)).build();
+            .setCommunityUri(getString(R.string.communityURL))
+            .setDeferredLogin(true).build();
     LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
@@ -254,12 +252,11 @@ public class MainActivity extends AppCompatActivity {
 
         // Create the intialization credentials
         try {
-            LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
-                    .setClientKey(getString(R.string.clientId))
-                    .setClientSecret(getString(R.string.clientSecret))
-                    .setCommunityUri(Uri.parse(getString(R.string.communityURL)))
-                    .setDeferredLogin(true)
-                    .setSsoAuthorizeUrl(getString(R.string.communityAuthorizeURL)).build();
+            LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
+                 .setClientKey(getString(R.string.clientId))
+                 .setClientSecret(getString(R.string.clientSecret))
+                 .setCommunityUri(getString(R.string.communityURL))
+                 .setDeferredLogin(true).build();
             LiSDKManager.init(this, liAppCredentials);
         } catch (MalformedURLException | URISyntaxException e) {
             Log.e("lithosphere", e.getMessage());
@@ -269,11 +266,11 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 ### Add UI Elements
-The `onCreate` we created in M`ainActivity.java` creates a `help_and_support` button, but we need to define that button in the UI.
+The `onCreate` we created in `MainActivity.java` creates a `help_and_support` button, but we need to define that button in the UI.
 
 First, we'll create a text string for the button title.
 
-Open r`es/values/strings.xml` and add this:
+Open `res/values/strings.xml` and add this:
 
 ```
 <string name="help_and_support_button_text">Help and Support</string>
