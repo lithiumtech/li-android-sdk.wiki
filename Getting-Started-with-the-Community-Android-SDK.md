@@ -1,4 +1,4 @@
-****This guide gets you up and running with a Community integration using the Lithium Community Android SDK. The first sections are required for all Community Android SDK integrations. We provide an optional section for getting started with our out-of-the-box SDK UI components.
+This guide gets you up and running with a Community integration using the Lithium Community Android SDK. The first sections are required for all Community Android SDK integrations. We provide an optional section for getting started with our out-of-the-box SDK UI components.
 
 This guide includes the following sections:
 
@@ -31,6 +31,7 @@ When creating app credentials, you can also configure the following options:
 **Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#addCredToProj) later in this document for details.)
 
 **To generate credentials:**
+
 1. Go to **Community Admin > System > API Apps**.
 1. Click **Create**.
 1. Enter a **Display Name** for your app.
