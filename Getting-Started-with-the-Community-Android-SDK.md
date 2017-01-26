@@ -45,7 +45,7 @@ When creating app credentials, you can also configure the following options:
 1. Click **Save**.
 Your new app appears in the API Apps tab. Look at the **App Secret** and **API App Key** columns to find your app's credentials.
 
-# ADD IMAGE HERE
+<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/apiAppsTabClientIdSecret.png" alt="App key and secret" width="35%" height="35%">
 
 Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
@@ -58,8 +58,6 @@ For simplicity, we're going to create a no-frills app for Phone and Tablet devic
 ## Add the SDK to your project
 **(Required)** Download and unpack the SDK resources to your computer.
 
-![Unpack SDK resources](https://community.lithium.com/t5/media/gallerypage/image-id/43047iCABBBC078BEA9CA8)
-
 The package contains two Android Archive (AAR) files:
 * li-android-sdk-core-1.0.aar - Our core Community Android SDK building blocks
 * li-androind-sdk-ui-1.0aar - Our out-of-the-box Support UI activities and fragments
@@ -70,11 +68,11 @@ Next, verify that they have been added to your project in Android Studio.
 
 * Switch from Android view into Project view.
 
-# ADD IMAGE
+<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/confirmLibsPlacement.png" alt="Android Project View" width="35%" height="35%">
 
 * Open the `libs` folder.
 
-# ADD IMAGE
+<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/libsDirAndroidStudio.png" alt="Verify that the SDK appears in your project" width="35%" height="35%">
 
 ## Add dependencies
 **(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
