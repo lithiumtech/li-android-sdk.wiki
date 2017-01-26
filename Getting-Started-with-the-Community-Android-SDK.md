@@ -58,7 +58,7 @@ For simplicity, we're going to create a no-frills app for Phone and Tablet devic
 ## Add the SDK to your project
 **(Required)** Download and unpack the SDK resources to your computer.
 
-# ADD LINK
+![Unpack SDK resources](https://community.lithium.com/t5/media/gallerypage/image-id/43047iCABBBC078BEA9CA8)
 
 The package contains two Android Archive (AAR) files:
 * li-android-sdk-core-1.0.aar - Our core Community Android SDK building blocks
