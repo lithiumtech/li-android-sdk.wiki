@@ -286,7 +286,7 @@ builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
 ```
 
 Here's is the full example:
-```
+```java
 // QueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
 QueryRequestParams.Builder builder = QueryRequestParams.getBuilder();
 
@@ -330,7 +330,7 @@ Begin the path after the `/community/2.0/<tenant_ID>/` portion of the URL. This 
 
 The following example posts a new message using the `/messages` endpoint.
 
-```
+```java
 JsonObject requestBody = new JsonObject();
 requestBody.addProperty("body", "this is test reply");
 requestBody.addProperty("type", "message");
@@ -362,7 +362,7 @@ LiClient genericPostClient =
 
 This example fetches messages by topic IDs using an asynchronous request with a generic GET provider.
 
-```
+```java
 String newReplyQuery = buildNewReplyQuery(response);
        String newReplyQuery = "SELECT id, user_context.read, parent.id FROM messages WHERE parent.id in ('830', '805')";
        LiClient genericClient =
