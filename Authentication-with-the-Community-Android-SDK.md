@@ -9,7 +9,7 @@ User name, email and password are required fields in order to create an account,
 
 As we describe in Getting Started with the Community Android SDK, authorization is included in your app initialization code, and uses the values for your app key (client ID), secret, and community URL as defined in `res/values/strings.xml`.
 
-```
+```xml
 <string name="clientId">API App Key Goes Here</string>
 <string name="clientSecret">App Secret Goes Here</string>
 <string name="communityURL">URL to your Community Goes Here</string>
@@ -19,7 +19,7 @@ Although the authorization flow is launched upon initialization, the `LiAppCrede
 
 To defer the login, use `.setDeferredLogin(true)`. If you pass `false`, the user will be forced into the login flow (using the `LiLoginActivity`) immediately upon initialization regardless of whether they have chosen to go to the Community.
 
-```
+```java
 // Create your initialization credentials
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
@@ -31,20 +31,21 @@ try {
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
 }
-```
+``` java
+
 ## LithiumSSO token authentication
 
 LithiumSSO uses a token created using the Community API `LithiumSSOClient` class. (See [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) for sample token-generation code.) After creating the token, store the token in a variable.
 
 During SDK initialization, you will pass the token to `LiAppCredentials`.
 
-```
+```java
 LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
 ```
 
 In addition, the builder will use these values in `/res/values/strings.xml` to perform authorization for the user to your Community.
 
-```
+```xml
 <string name="clientId">API App Key Goes Here</string>
 <string name="clientSecret">App Secret Goes Here</string>
 <string name="communityURL">URL to your Community Goes Here</string>
@@ -52,7 +53,7 @@ In addition, the builder will use these values in `/res/values/strings.xml` to p
 
 With LithiumSSO, `setDeferredLogin` is ignored, as SSO is transparent to the user. The `LiLoginActivity` is never launched, even if `.setDeferredLogin(true)` is included in the builder.
 
-```
+```java
 // If the community supports SSO authorization, then AppCredentials is built using the SSO token.
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
