@@ -188,7 +188,7 @@ For GET and POST requests provided with the general API providers, there are pre
 ### Example: Mapping a GET response to a model
 This example shows how to map a GET response to a model. It maps the response to the `LiMessage` model.
 
-```
+```java
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getArticlesClient();
 articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
@@ -223,7 +223,7 @@ The providers are initialized using `LiClientManager`. You'll initialize them di
 
 This example calls the `getMessagesCilent()` provider. The call makes a synchronous request (a request that must be done on the same thread).
 
-```
+```java
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getMessagesCilent();
 LiBaseResponse response = articlesClient.processSync();
@@ -232,7 +232,7 @@ LiBaseResponse response = articlesClient.processSync();
 ### Example: Making an asynchronous request with an API provider
 This example calls the `getMessagesCilent()` provider. The call makes an asynchronous request (a request that must be done on a separate thread).
 
-```
+```java
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getMessagesCilent();
 articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
@@ -281,7 +281,7 @@ The following list includes the clients you can customize:
 
 The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`. Notice in the example where we specify for which client we are specifying the custom query request parameters.
 
-```
+```java
 builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
 ```
 
