@@ -83,14 +83,14 @@ Under **Gradle Scripts**, open the `build.gradle` for your project. It will be n
 
 Add the following line in `allprojects` section of `build.gradle`.
 
-```
+```gradle
 flatDir {
   dirs 'libs'
 }
 ```
 It should look like this:
 
-```
+```gradle
 allprojects {
    repositories {
       jcenter()
@@ -106,7 +106,7 @@ Open the `build.gradle` file for the module. It will be named something like `bu
 
 Add the following to the `dependencies` section:
 
-```
+```gradle
 //lithium-sdk libraries
 compile(name:'li-core-sdk-1.0', ext:'aar')
 compile(name:'li-sdk-ui-components-1.0', ext:'aar')
@@ -119,7 +119,7 @@ compile 'com.squareup.okhttp3:okhttp:3.4.1'
 ```
 It should look like this:
 
-```
+```gradle
 dependencies {
     compile fileTree(include: ['*.jar'], dir: 'libs')
     androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
@@ -149,7 +149,7 @@ Initialization steps include:
 ### Adding your credentials
 Take the API App Key and App Secret you generated in Community Admin and add them to `/res/values/strings.xml`. These will be used by `LiAppCredentials` when you initialize the SDK.
 
-```
+```xml
 <string name="clientId">API App Key Goes Here</string>
 <string name="clientSecret">App Secret Goes Here</string>
 <string name="communityURL">URL to your Community Goes Here</string>
@@ -160,7 +160,7 @@ Every app that uses the Community Android SDK must initialize the SDK using `LiA
 #### Initialization snippet for communities using Lithium Registration
 This example shows initialization for communities using [Lithium Registration](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sessionauth) (our basic username/password authentication method).
 
-```
+```java
 // Create your intialization credentials
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
@@ -181,7 +181,7 @@ After initialization, the SDK attempts to sign in the current user with the SSO 
 
 To learn more about Lithium SSO, see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
-```
+```java
 // If the community supports SSO authorization, then `AppCredentials` is built using the SSO token.
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
@@ -218,7 +218,7 @@ This example illustrates how to launch the UI, including:
 
 **Note:** The initialization we show here uses Lithium Registration.
 
-```
+```java
 public class MainActivity extends AppCompatActivity {
 
     // Create the intent for the LiSupportHomeActivity.
@@ -271,7 +271,7 @@ First, we'll create a text string for the button title.
 
 Open `res/values/strings.xml` and add this:
 
-```
+```xml
 <string name="help_and_support_button_text">Help and Support</string>
 ```
 
@@ -279,7 +279,7 @@ Now, we'll add the button to the layout used with `MainActivity`. Open `/res/lay
 
 Replace the default TextView element with the following Button element:
 
-```
+```xml
 <!-- Button to go to Help & Support page (LiSupportHomeActivity) -->
 <Button
     android:layout_width="wrap_content"
@@ -293,7 +293,7 @@ In order to customize and theme the Community Android SDK UI, you *must* define 
 
 Add the following to `/res/values/styles.xml`:
 
-```
+```xml
 <resources>
 
     <!-- Base application theme. Creates the base theme. Used by SDK UI and Core-->
