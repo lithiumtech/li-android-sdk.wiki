@@ -111,11 +111,14 @@ Add the following to the `dependencies` section:
 compile(name:'li-core-sdk-1.0', ext:'aar')
 compile(name:'li-sdk-ui-components-1.0', ext:'aar')
 //Third party depedencies required for
-compile 'com.android.support:appcompat-v7:25.0.1'
-compile 'com.android.support:design:25.0.1'
-compile 'com.google.code.gson:gson:2.4'
+compile 'com.android.support:customtabs:25.1.0'
+compile 'com.squareup.okhttp3:okhttp:3.5.0'
+compile 'com.android.support:appcompat-v7:25.1.0'
+compile 'com.android.support:design:25.1.0'
+compile 'com.android.support:support-v4:25.1.0'
+compile 'com.android.support:recyclerview-v7:25.1.0'
+compile 'com.google.code.gson:gson:2.8.0'
 compile 'com.squareup.picasso:picasso:2.5.2'
-compile 'com.squareup.okhttp3:okhttp:3.4.1'
 ```
 It should look like this:
 
@@ -128,14 +131,17 @@ dependencies {
     compile 'com.android.support:appcompat-v7:25.0.1'
     testCompile 'junit:junit:4.12'
     //lithium-sdk libraries
-    compile(name:'li-core-sdk-1.0', ext:'aar')
-    compile(name:'li-sdk-ui-components-1.0', ext:'aar')
+    compile(name:'li-android-sdk-core-1.0', ext:'aar')
+    compile(name:'li-android-sdk-ui-1.0', ext:'aar')
     //Third party depedencies required for
-    compile 'com.android.support:appcompat-v7:25.0.1'
-    compile 'com.android.support:design:25.0.1'
-    compile 'com.google.code.gson:gson:2.4'
+    compile 'com.android.support:customtabs:25.1.0'
+    compile 'com.squareup.okhttp3:okhttp:3.5.0'
+    compile 'com.android.support:appcompat-v7:25.1.0'
+    compile 'com.android.support:design:25.1.0'
+    compile 'com.android.support:support-v4:25.1.0'
+    compile 'com.android.support:recyclerview-v7:25.1.0'
+    compile 'com.google.code.gson:gson:2.8.0'
     compile 'com.squareup.picasso:picasso:2.5.2'
-    compile 'com.squareup.okhttp3:okhttp:3.4.1'
 }
 ```
 
