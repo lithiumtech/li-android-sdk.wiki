@@ -26,7 +26,7 @@ When creating app credentials, you can also configure the following options:
 
 * Supported discussion styles (blog and forum) - for the optional Support UI, limit the messages returned to one of the supported types
 * Response limit for lists and threads (default 30 messages) - for the optional Support UI, configure the limit for messages returned in lists
-* Push notification provider key - your [Firebase Google Cloud Messaging (GCM) key](https://firebase.google.com/docs/cloud-messaging)
+* Push notification provider key - your [Firebase Cloud Messaging (FCM) key](https://firebase.google.com/docs/cloud-messaging)
 
 **Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#adding-your-credentials) later in this document for details.)
 
@@ -41,7 +41,7 @@ When creating app credentials, you can also configure the following options:
 1. Select the **Options** check box to open additional, optional settings.
 1. (Optional) If desired, choose whether to exclude blogs or forums from the Support UI components library. To exclude a discussion style, leave the associated **Discussion Styles** checkbox unselected. To include the discussion style, select the checkbox. By default, Support UI components for both forums and blogs are included when you create the app.
 1. (Optional) If desired, change the default **Response Limit**. The default is 30 per query. Note that this only applies to queries used by the Support UI components. This setting does not affect the API Providers.
-1. (Optional) Add your **Push Notification Server Key** if using Firebase Cloud Messaging Server (Firebase GCM).
+1. (Optional) Add your **Push Notification Server Key** if using Firebase Cloud Messaging Server.
 1. Click **Save**.
 Your new app appears in the API Apps tab. Look at the **App Secret** and **API App Key** columns to find your app's credentials.
 
