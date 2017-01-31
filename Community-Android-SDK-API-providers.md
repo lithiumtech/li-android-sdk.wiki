@@ -32,7 +32,7 @@ Our API providers are designed to meet the general needs of a Community integrat
 
 ## API provider index
 
-Below is the list of API general providers included with the Community Android SDK `li-android-sdk-core` package, including descriptions of the providers and the data model each returns. See Javadoc for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
+Below is the list of API general providers included with the Community Android SDK `li-android-sdk-core` package, including descriptions of the providers and the data model each returns. See the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
 
 * [Category and Board providers](#category-and-board-providers)
     * getCategoryBoardsClient(final String categoryId)
