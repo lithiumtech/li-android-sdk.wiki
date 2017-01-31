@@ -53,13 +53,10 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 
 **(Required)** Open Android Studio and create a new Android project.
 
-For simplicity, we're going to create a no-frills app for Phone and Tablet devices. Choose to add an **Empty Activity**. Name your project whatever you like and ensure that you set Minimum SDK to API 19: Android 4.4 (Kit Kat).
-
-## Build your core SDK project
-**(Required)** 
-
-1. Clone [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core).
-1. In Android Studio, click **Run** to build the project and publish to local Maven.
+1. In Github, clone the [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core) repository.
+1. Open Android Studio and select **Open an existing Android project**.
+1. Navigate to the directory where you cloned the repository and select the li-android-sdk-core library. Let the project build.
+1. In Android Studio, click **Run** to build the project and publish to the AAR to your local Maven repository (.m2).
 
 ## Add dependencies
 **(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
@@ -176,8 +173,10 @@ We're going to build our credentials and perform initialization when the user ta
 
 ### Build the Support UI project
 
-1. Clone [li-android-sdk-ui](https://github.com/lithiumtech/li-android-sdk-ui).
-1. In Android Studio, click **Run** to publish to local Maven.
+1. In Github, clone the [li-android-sdk-ui](https://github.com/lithiumtech/li-android-sdk-ui) repository.
+1. Open Android Studio and select **Open an existing Android project**.
+1. Navigate to the directory where you cloned the repository and select the li-android-sdk-ui library. Let the project build.
+1. In Android Studio, click **Run** to build the project and publish to the AAR to your local Maven repository (.m2).
 
 ### Launch the UI
 This example illustrates how to launch the UI, including:
