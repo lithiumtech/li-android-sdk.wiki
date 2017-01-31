@@ -46,4 +46,5 @@ The [Community Android SDK reference application](https://github.com/lithiumtech
 * [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK) - provides a quick start for using the li-android-core-sdk package and an introduction to the Support UI components
 * [Community Android SDK providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) - provides reference material for our providers and examples for using, customizing, and creating your own providers
 * [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) - describes the authentication options supported with the SDK
-* [Current Betas forum](https://community.lithium.com/t5/Current-betas/bd-p/BetaCurrent) - Ask questions and talk with other members of the Community Adroid SDK Beta Program on our Current Betas board
+* [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/)
+* [Current Betas forum](https://community.lithium.com/t5/Current-betas/bd-p/BetaCurrent) - Ask questions and talk with other members of the Community Android SDK Beta Program on our Current Betas board
