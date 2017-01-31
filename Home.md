@@ -39,7 +39,7 @@ Except as otherwise noted, the Community Android SDK and the Lithium Community R
 Copyright 2017 Lithium Technologies
 
 ## Reference app
-The [Community Android SDK reference application](https://github.com/lithiumtech/li-android-sdk-example) is a basic implementation of the Community Android SDK. The reference application shows the fastest way to get a Lithium Community backed application running quickly. You can download the reference app from Github.
+The [Community Android SDK reference application](https://github.com/lithiumtech/li-android-sdk-example) is a basic implementation of the Community Android SDK. The reference application shows the fastest way to get a Lithium Community backed application running quickly. 
 
 ## Documentation and resources
 
