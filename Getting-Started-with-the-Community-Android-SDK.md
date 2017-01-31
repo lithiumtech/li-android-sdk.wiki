@@ -5,7 +5,7 @@ This guide includes the following sections:
 * [Requirements](#requirements)
 * [Get authorization credentials (Required)](#get-authorization-credentials)
 * [Create an Android Project (Required)](#create-an-android-project)
-* [Add the SDK to your project (Required)](#add-the-sdk-to-your-project)
+* [Build your core SDK project (Required)](#build-your-core-sdk-project)
 * [Add dependencies (Required)](#add-dependencies)
 * [Initialize the SDK (Required)](#initialize-the-sdk)
 * [Get started with the SDK UI components](#get-started-with-the-sdk-ui-components)
@@ -55,54 +55,16 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 
 For simplicity, we're going to create a no-frills app for Phone and Tablet devices. Choose to add an **Empty Activity**. Name your project whatever you like and ensure that you set Minimum SDK to API 19: Android 4.4 (Kit Kat).
 
-## Add the SDK to your project
-**(Required)** Download and unpack the SDK resources to your computer.
+## Build your core SDK project
+**(Required)** 
 
-The package contains two Android Archive (AAR) files:
-* li-android-sdk-core-1.0.aar - Our core Community Android SDK building blocks
-* li-androind-sdk-ui-1.0aar - Our out-of-the-box Support UI activities and fragments
-
-Add these AAR files in the `/apps/libs` folder for the application in your local file system.
-
-Next, verify that they have been added to your project in Android Studio.
-
-* Switch from Android view into Project view.
-
-<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/confirmLibsPlacement.png" alt="Android Project View" width="30%" height="30%">
-
-* Open the `libs` folder.
-
-<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/libsDirAndroidStudio.png" alt="Verify that the SDK appears in your project" width="30%" height="30%">
+1. Clone [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core).
+1. In Android Studio, click **Run** to build the project and publish to local Maven.
 
 ## Add dependencies
 **(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
 
-In Android Studio, switch back to **Android View**.
-
-Under **Gradle Scripts**, open the `build.gradle` for your project. It will be named something like `build.gradle (Project: MyApplication)`.
-
-Add the following line in `allprojects` section of `build.gradle`.
-
-```gradle
-flatDir {
-  dirs 'libs'
-}
-```
-It should look like this:
-
-```gradle
-allprojects {
-   repositories {
-      jcenter()
-      flatDir {
-        dirs 'libs'
-      }
-   }
-}
-```
-Next, we tell the app to compile these dependencies.
-
-Open the `build.gradle` file for the module. It will be named something like `build.gradle (Module.app)`.
+In Android Studio, open the `build.gradle` file for the module. It will be named something like `build.gradle (Module.app)`.
 
 Add the following to the `dependencies` section:
 
@@ -161,13 +123,13 @@ Take the API App Key and App Secret you generated in Community Admin and add the
 <string name="communityURL">URL to your Community Goes Here</string>
 ```
 ### Adding initialization code
-Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. To initialize the SDK, add one of the following snippets in the Main Activity (or wherever other app dependencies are initialized). The snippets differ depending on the authentication option implemented for your community.
+Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. To initialize the SDK, add one of the following snippets in the Main Activity (or wherever other app dependencies are initialized). The snippets differ depending on the authentication option implemented for your community. See [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for more details.
 
 #### Initialization snippet for communities using Lithium Registration
 This example shows initialization for communities using [Lithium Registration](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sessionauth) (our basic username/password authentication method).
 
 ```java
-// Create your intialization credentials
+// Create your initialization credentials
 try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
             .setClientKey(getString(R.string.clientId))
@@ -181,11 +143,9 @@ try {
 ```
 
 #### Initialization snippet for SSO-enabled communities
-This example shows how to pass a LithiumSSO token to `LiAppCredentials` constructor when initializing the core SDK. [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) describes how to create the token and provides sample token-generation code.
+This example shows how to pass a LithiumSSO token to `LiAppCredentials` constructor when initializing the core SDK.
 
 After initialization, the SDK attempts to sign in the current user with the SSO token provided.
-
-To learn more about Lithium SSO, see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
 ```java
 // If the community supports SSO authorization, then `AppCredentials` is built using the SSO token.
@@ -213,6 +173,11 @@ This walkthrough creates a button to launch our UI.
 We're going to build our credentials and perform initialization when the user taps a "Help and Support" button on our `MainActivity` (the app's Home page). The button will take the user to the `LiSupportHomeActivity` provided in the `li-android-sdk-ui` package.
 
 **Note:**The following steps assume you've completed the steps shown previously in [Initialize the SDK](#initialize-the-sdk).
+
+### Build the Support UI project
+
+1. Clone [li-android-sdk-ui](https://github.com/lithiumtech/li-android-sdk-ui).
+1. In Android Studio, click **Run** to publish to local Maven.
 
 ### Launch the UI
 This example illustrates how to launch the UI, including:
@@ -365,4 +330,4 @@ At this point, you're up and running with the Community Android SDK. From here w
 * [Community Android SDK UI Components](https://github.com/lithiumtech/li-android-sdk-ui/wiki/Community-Android-SDK-UI-components)
 * [Community Android SDK API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers)
 
-These documents provide an overview of our UI and customization framework. Also, see the Javadoc for the `li-android-sdk-core` and `li-android-sdk-ui` packages for implementation details.
+These documents provide an overview of our UI and customization framework. Also, see the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) and [li-android-sdk-ui Javadoc](https://lithiumtech.github.io/li-android-sdk-ui/) packages for implementation details.
