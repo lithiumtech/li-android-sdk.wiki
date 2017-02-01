@@ -4,7 +4,7 @@ This guide includes the following sections:
 
 * [Requirements](#requirements)
 * [Get authorization credentials (Required)](#get-authorization-credentials)
-* [Create an Android Project (Required)](#create-an-android-project)
+* [Build the Core SDK (Required)](#create-an-android-project)
 * [Build your core SDK project (Required)](#build-your-core-sdk-project)
 * [Add dependencies (Required)](#add-dependencies)
 * [Initialize the SDK (Required)](#initialize-the-sdk)
@@ -49,7 +49,7 @@ Your new app appears in the API Apps tab. Look at the **App Secret** and **API A
 
 Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
-## Create an Android project
+## Build the Core SDK
 
 **(Required)** Open Android Studio and create a new Android project.
 
@@ -58,7 +58,7 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 1. Navigate to the directory where you cloned the repository and select the li-android-sdk-core library. Let the project build.
 1. In Android Studio, click **Run** to build the project and publish to the AAR to your local Maven repository (.m2).
 
-## Add dependencies
+## Add Core SDK and dependencies to your project
 **(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
 
 In Android Studio, open the `build.gradle` file for the module. It will be named something like `build.gradle (Module.app)`.
