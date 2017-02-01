@@ -171,12 +171,13 @@ We're going to build our credentials and perform initialization when the user ta
 
 **Note:**The following steps assume you've completed the steps shown previously in [Initialize the SDK](#initialize-the-sdk).
 
-### Build the Support UI project
+### Build the Support UI AAR
 
-1. In Github, clone the [li-android-sdk-ui](https://github.com/lithiumtech/li-android-sdk-ui) repository.
-1. Open Android Studio and select **Open an existing Android project**.
-1. Navigate to the directory where you cloned the repository and select the li-android-sdk-ui library. Let the project build.
-1. In Android Studio, click **Run** to build the project and publish to the AAR to your local Maven repository (.m2).
+1. Clone the [li-android-sdk-ui](https://github.com/lithiumtech/li-android-sdk-ui) repository.
+1. Open the project in Android Studio.
+1. Run the build configuration (click **Run** in Android Studio).
+
+The Support UI AAR will publish to your local Maven repository (.m2).
 
 ### Launch the UI
 This example illustrates how to launch the UI, including:
