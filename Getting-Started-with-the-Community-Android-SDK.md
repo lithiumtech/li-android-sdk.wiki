@@ -4,9 +4,8 @@ This guide includes the following sections:
 
 * [Requirements](#requirements)
 * [Get authorization credentials (Required)](#get-authorization-credentials)
-* [Build the Core SDK (Required)](#create-an-android-project)
-* [Build your core SDK project (Required)](#build-your-core-sdk-project)
-* [Add dependencies (Required)](#add-dependencies)
+* [Build the Core SDK (Required)](#build-the-core-sdk)
+* [Add Core SDK and dependencies to your project (Required)](#add-core-sdk-and-dependencies-to-your-project)
 * [Initialize the SDK (Required)](#initialize-the-sdk)
 * [Get started with the SDK UI components](#get-started-with-the-sdk-ui-components)
 * [Next Steps](next-steps)
