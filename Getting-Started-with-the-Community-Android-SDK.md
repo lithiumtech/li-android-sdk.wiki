@@ -53,15 +53,16 @@ Click **Edit** to edit the app configuration. Click **Delete** to delete your ap
 
 **(Required)** Open Android Studio and create a new Android project.
 
-1. In Github, clone the [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core) repository.
-1. Open Android Studio and select **Open an existing Android project**.
-1. Navigate to the directory where you cloned the repository and select the li-android-sdk-core library. Let the project build.
-1. In Android Studio, click **Run** to build the project and publish to the AAR to your local Maven repository (.m2).
+1. Clone the [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core) repository.
+1. Open the project in Android Studio.
+1. Run the build configuration (click **Run** in Android Studio).
+
+The core SDK AAR will publish to your local Maven repository (.m2).
 
 ## Add Core SDK and dependencies to your project
 **(Required)** We need to add the SDK AARs as well as third-party tools as dependencies for the project.
 
-In Android Studio, open the `build.gradle` file for the module. It will be named something like `build.gradle (Module.app)`.
+In Android Studio, open the `build.gradle` file for your module. It will be named something like `build.gradle (Module.app)`.
 
 Add the following to the `dependencies` section:
 
