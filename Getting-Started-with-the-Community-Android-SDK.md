@@ -35,7 +35,7 @@ When creating app credentials, you can also configure the following options:
 1. Click **Create**.
 1. Enter a **Display Name** for your app.
 1. Enter an **Authorization Redirect URL**.<br>
-**Note:** This field is generally used when registering a new Community app (as opposed to a Community Android integration). At the time of Beta release, this field is required even when registering or editing a Community Android SDK app. This is a bug that will be addressed in an upcoming release.
+This is the redirect URL used for API authentication.For an Android integration, use the reverse of your your community URL. For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be  com.lithium.community://oauth2callback.
 1. In the **App Type** drop-down menu, select Android.
 1. Select the **Options** check box to open additional, optional settings.
 1. (Optional) If desired, choose whether to exclude blogs or forums from the Support UI components library. To exclude a discussion style, leave the associated **Discussion Styles** checkbox unselected. To include the discussion style, select the checkbox. By default, Support UI components for both forums and blogs are included when you create the app.
