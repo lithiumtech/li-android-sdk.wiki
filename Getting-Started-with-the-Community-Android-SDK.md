@@ -327,6 +327,7 @@ The Help and Support button on screen launches a flow to browse the community, p
 ## Next Steps
 At this point, you're up and running with the Community Android SDK. From here we recommend reading:
 
+* [Setting up push notifications](https://github.com/lithiumtech/li-android-sdk-core/wiki/Connecting-Firebase-Cloud-Messaging)
 * [Community Android SDK UI Components](https://github.com/lithiumtech/li-android-sdk-ui/wiki/Community-Android-SDK-UI-components)
 * [Community Android SDK API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers)
 
