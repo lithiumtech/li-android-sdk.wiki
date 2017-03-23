@@ -173,8 +173,8 @@ Take the API App Key and App Secret you generated in Community Admin and add the
 ## Adding initialization code
 Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. To initialize the SDK, add one of the following snippets in the Main Activity (or wherever other app dependencies are initialized). The snippets differ depending on the authentication option implemented for your community. See [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for more details.
 
-### Initialization snippet for communities using Lithium Registration
-This example shows initialization for communities using [Lithium Registration](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sessionauth) (our basic username/password authentication method).
+### Initialization snippet
+This example shows initialization.
 
 ```java
 // Create your initialization credentials
@@ -182,27 +182,7 @@ try {
     LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
             .setClientKey(getString(R.string.clientId))
             .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(getString(R.string.communityURL))
-            .setDeferredLogin(true).build();
-    LiSDKManager.init(this, liAppCredentials);
-} catch (MalformedURLException | URISyntaxException e) {
-    Log.e("lithosphere", e.getMessage());
-}
-```
-
-### Initialization snippet for SSO-enabled communities
-This example shows how to pass a LithiumSSO token to `LiAppCredentials` constructor when initializing the core SDK.
-
-After initialization, the SDK attempts to sign in the current user with the SSO token provided.
-
-```java
-// If the community supports SSO authorization, then `AppCredentials` is built using the SSO token.
-try {
-    LiAppCredentials liAppCredentials = new LiAppCredentials.Builder("<SSO_TOKEN>")
-            .setClientKey(getString(R.string.clientId))
-            .setClientSecret(getString(R.string.clientSecret))
-            .setCommunityUri(getString(R.string.communityURL))
-            .setDeferredLogin(true).build();
+            .setCommunityUri(getString(R.string.communityURL)).build();
     LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException e) {
     Log.e("lithosphere", e.getMessage());
