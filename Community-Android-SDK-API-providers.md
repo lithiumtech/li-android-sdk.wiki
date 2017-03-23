@@ -56,6 +56,7 @@ Below is the list of API general providers included with the Community Android S
   * getCreateMessageClient(String subject, String body, String boardId)
   * getCreateReplyClient(String body, Long messageId)
   * uploadImage(String title, String description, String imageName, String path)
+  * getMarkAbuseClient(String messageId, String userId, String body) - **Added 1.0.2**
 * [Custom providers](#creating-custom-api-providers)
   * createGenericPostClient(String path, JsonObject responseBody)
   * createGenericGetClient(String liQuery)
@@ -157,6 +158,15 @@ Uses `LiReplyMessageModel` to build request body. The model is converted to a `J
 Uploads an image to Community on behalf of the current user into the user's public album. Takes the image title, description, image filename, and the path to the image.
 
 Uses `LiUploadImageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+
+### getMarkAbuseClient(String messageId, String userId, String body)
+**Added 1.0.2**
+
+Creates an abuse report for a message. Takes the message ID, user ID (of the reporter, not the message author), and the body of the message.
+
+Uses the `LiMarkAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+
+Returns `LiClient`
 
 ## About the data models
 
