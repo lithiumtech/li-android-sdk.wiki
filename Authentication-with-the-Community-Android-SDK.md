@@ -2,7 +2,7 @@ The Lithium Community Android SDK supports Lithium Registration and LithiumSSO a
 This guide includes:
 * [Lithium registration](#lithium-registration)
 * [LithiumSSO token authentication](#lithiumsso-token-authentication)
-* [How to authorize](#how-to-authorize)
+* [How to authenticate](#how-to-authenticate)
 * [The default login UI](#the-default-login-ui)
 * [Starting the login flow without the Support UI](#starting-the-login-flow-without-the-support-ui)
 
@@ -18,8 +18,8 @@ LithiumSSO uses a token created using the Community API `LithiumSSOClient` class
 
 To learn more about Lithium SSO, see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
-## How to authorize
-As we describe in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK), authorization is included in your app initialization code, and uses the values for your app key (client ID), secret, and community URL as defined in `res/values/strings.xml`.
+## How to authenticate
+As we describe in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK), authentication is included in your app initialization code, and uses the values for your app key (client ID), secret, and community URL as defined in `res/values/strings.xml`.
 
 ```xml
 <string name="clientId">API App Key Goes Here</string>
