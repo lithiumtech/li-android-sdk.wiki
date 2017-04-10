@@ -3,7 +3,7 @@ This quick-start guide gets you up and running with the Lithium Community Androi
 This guide includes the following sections:
 
 * [Requirements](#requirements)
-* [Get authorization credentials](#get-authorization-credentials)
+* [Get authentication credentials](#get-authentication-credentials)
 * [Add the SDK and dependencies to your project](#add-the-sdk-and-dependencies-to-your-project)
 * [Build the Core SDK manually](#build-the-core-sdk-manually)
 * [Initialize the SDK](#initialize-the-sdk)
@@ -16,7 +16,7 @@ Before starting, this guide assumes you have:
 * A Community user account with the following permissions granted in Community Admin:  Manage API Apps 
 * Android Studio 
 
-# Get authorization credentials
+# Get authentication credentials
 
 To communicate with a Community instance, your app needs to have an App key and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initialize-the-sdk). You create and manage credentials in **Community Admin > System > API Apps**.
 
@@ -26,7 +26,7 @@ When creating app credentials, you can also configure the following options:
 * Response limit for lists and threads (default 30 messages) - for the optional Support UI, configure the limit for messages returned in lists
 * Push notification provider key - your [Firebase Cloud Messaging (FCM) key](https://firebase.google.com/docs/cloud-messaging)
 
-**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authorization credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#adding-your-credentials) later in this document for details.)
+**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authentication credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#adding-your-credentials) later in this document for details.)
 
 **To generate credentials:**
 
@@ -34,7 +34,7 @@ When creating app credentials, you can also configure the following options:
 1. Click **Create**.
 1. Enter a **Display Name** for your app.
 1. Enter an **Authorization Redirect URL**.<br>
-This is the redirect URL used for API authentication.For an Android integration, use the reverse of your your community URL. For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be  com.lithium.community://oauth2callback.
+This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL. For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be  com.lithium.community://oauth2callback.
 1. In the **App Type** drop-down menu, select Android.
 1. Select the **Options** check box to open additional, optional settings.
 1. (Optional) If desired, choose whether to exclude blogs or forums from the Support UI components library. To exclude a discussion style, leave the associated Discussion Styles checkbox unselected. To include the discussion style, select the checkbox. By default, UI components for both forums and blogs are included when you create the app.
