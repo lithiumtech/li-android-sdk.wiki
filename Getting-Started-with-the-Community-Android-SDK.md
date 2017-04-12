@@ -18,7 +18,7 @@ Before starting, this guide assumes you have:
 
 # Get authentication credentials
 
-To communicate with a Community instance, your app needs to have an App key and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initialize-the-sdk). You create and manage credentials in **Community Admin > System > API Apps**.
+To communicate with a Community instance, your app needs to have an client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initialize-the-sdk). You create and manage credentials in **Community Admin > System > API Apps**.
 
 When creating app credentials, you can also configure the following options:
 
@@ -41,9 +41,9 @@ This is the redirect URL used for API authentication.For an Android integration,
 1. (Optional) If desired, change the default **Response Limit**. The default is 30 per query. Note that this only applies to queries used by the Support UI components. This setting does not affect the API Providers.
 1. (Optional) Add your **[Push Notification Server Key](https://firebase.google.com/docs/cloud-messaging/server#auth)** if using [Firebase Cloud Messaging Server](https://firebase.google.com/docs/cloud-messaging/server).
 1. Click **Save**.
-Your new app appears in the API Apps tab. Look at the **App Secret** and **API App Key** columns to find your app's credentials.
+Your new app appears in the API Apps tab. Look at the **Client ID** and **Client Secret** columns to find your app's credentials.
 
-<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/apiAppsTabClientIdSecret.png" alt="App key and secret" width="75%" height="75%">
+<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/apiAppsTabClientIdSecret.png" alt="Client ID and secret" width="75%" height="75%">
 
 Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
