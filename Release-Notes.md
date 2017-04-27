@@ -1,9 +1,80 @@
+# Version 1.1.0
+* Anonymous browsing support
+
+    We now allow anonymous browsing via the Android SDK. If the action called cannot be performed by an anonymous user, the SDK returns a 401 error (Unauthorized). See [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for an example for handling a 401 error.
+* Changes to initialization
+
+    We have changed how to initialize the core SDK. To support anonymous browsing, you now set the tenant ID and API proxy host with `LiAppCredentials`.
+
+    ```
+    try {
+      LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
+          .setClientKey(getString(R.string.clientId))
+          .setClientSecret(getString(R.string.clientSecret))
+          .setCommunityUri(getString(R.string.communityURL))
+          .setTenantId(getString(R.string.communityTenantId))
+          .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
+      LiSDKManager.init(this, liAppCredentials);
+    } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
+      Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
+    }
+    ```
+
+    The builder pulls the tenant ID and host name from strings.xml. Set the the ID and name in /res/values/strings.xml like this:
+
+    ```
+    <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
+    <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
+    ```
+    You can find your tenant ID and API proxy host name in **Community Admin > System > API Apps**.
+* Changes to how we build a client
+
+    We have changed how we build a client request. Previously you passed raw parameters to our provider clients. For example: `getMessagesCilent(final String boardId)`. 
+
+    Starting with 1.10, you will pass parameters using the `LiClientRequestParams` class. 
+
+    In addition, we previously saved the Android context when the app was booted. To prevent stale context, as of 1.1.0, you’ll send the Android context whenever you build the client for a specific request. There is a specific call for each provider to get the context. 
+
+    Example: Get the latest messages from the community
+    ```
+    LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesClientRequestParams(getContext());
+    LiClient client = LiClientManager.getMessagesClient(liClientRequestParams);
+    ```
+
+    Example: Get the latest messages from a particular board
+    ```
+    LiClientRequestParams liClientRequestParams = new 
+    LiClientRequestParams.LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId);
+    LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
+    ```
+* New utility methods
+
+    We’ve added new utility methods:
+    * `LiSDKManager.getInstance().isUserLoggedIn()` - determines whether the user is logged in or not
+    * `LiSDKManager.isEnvironmentInitialized()` -determines whether the SDK is initialized
+
+ * New providers
+
+    We’ve added the following providers to LiClientManager:
+    * `getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)` - subscribe to a message
+    * `getMarkMessagePostClient(LiClientRequestParams liClientRequestParams)` - mark a single message as read or unread
+    * `getMarkMessagesPostClient(LiClientRequestParams liClientRequestParams)` - mark multiple messages as read or unread
+    * `getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)` - mark a topic message and all of its replies as read or unread
+    * `getCreateUserClient(LiClientRequestParams liClientRequestParams)` - create a new user
+    * `getUpdateUserClient(LiClientRequestParams liClientRequestParams)` - update a user account
+    * `getGenericPutClient(LiClientRequestParams liClientRequestParams)` - new generic provider for PUT actions. Use `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)` to create the parameters
+
+* Renamed providers
+    We have renamed several providers for consistency.
+    * `createGenericPostClient(String path, JsonObject responseBody)` is now `getGenericPostClient(LiClientRequestParams liClientRequestParams)`
+   
+
 # Version 1.0.2
-* Added a new API provider: [getMarkAbuseClient(String messageId, String userId, String body)](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers#api-provider-index)
-* Changed the authentication flow 
+* New API provider: [getMarkAbuseClient(String messageId, String userId, String body)](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers#api-provider-index)
+* Changes to the authentication flow 
     * You no longer pass the SSO token to the `LiAppCredentials` builder during authentication
     * You no longer use `setDeferredLogin` the `LiAppCredentials` builder during authentication
-* Changed how to begin the login flow without using the UI package (li-androind-sdk-ui). See [https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for example.
+* Changes to starting the login flow without using the UI package (li-android-sdk-ui). See [https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for example.
 * Removed the `allowBackup` attribute from package manifest (AndroidManifest.xml)
 
 
