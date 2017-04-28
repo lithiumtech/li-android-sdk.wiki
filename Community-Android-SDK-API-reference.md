@@ -13,6 +13,10 @@ Topics include:
 
 ## About the utility methods
 The utility methods are on `LiSDKManager`.
+* init(android.content.Context context, LiAppCredentials liAppCredentials)
+* getInstance().isUserLoggedIn()
+* isEnvironmentInitialized()
+* getInstance()
 
 ### init(android.content.Context context, LiAppCredentials liAppCredentials)
 Used to initialize the SDK and initiate the login flow. See an example of initialization in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK).
@@ -87,9 +91,10 @@ Below is the list of API general providers included with the Community Android S
   * getUnKudoClient(LiClientRequestParams liClientRequestParams) 
   * getUploadImageClient(LiClientRequestParams liClientRequestParams)
 * [Custom providers](#creating-custom-api-providers)
-  * createGenericPostClient(String path, JsonObject responseBody)
-  * createGenericGetClient(String liQuery)
-  * getClient(QueryRequestParams param)
+  * getGenericQueryParamsGetClient(LiClientRequestParams liClientRequestParams)
+  * getGenericPostClient(LiClientRequestParams liClientRequestParams)
+  * getGenericPutClient(LiClientRequestParams liClientRequestParams)
+  * getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams)
 
 ## Building the client request
 Every client requires a set of parameters, including the Android context. Each time you call a client, first instantiate `LiClientRequestParams` using the `getContext()` method specific to the client you're calling. Next, you build the client request (`LiClient`) using the `LiClientManager` provider, always passing `liClientRequestParams`.
@@ -515,10 +520,7 @@ Our custom GET and POST providers enable you to use make custom LIQL queries (wh
 Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models.
 
 ### getGenericPostClient(LiClientRequestParams liClientRequestParams)
-
-`getGenericPostClient(LiClientRequestParams liClientRequestParams)` is a generic POST client.
-
-Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. It takes `context`, `path`, and `requestBody` as parameters. 
+Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. This is a generic POST client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of JsonObject.
 
 Begin the path after the `/community/2.0/<tenant_ID>/` portion of the URI. This first portion of the URL is generated automatically for you. For example, for the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"`.
 
@@ -554,6 +556,7 @@ genericClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
 ```
 
 ### getGenericPutClient(LiClientRequestParams liClientRequestParams)
+
 Create parameters with `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
 This is a generic PUT client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of JsonObject.
