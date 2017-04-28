@@ -1,8 +1,9 @@
-This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples for using, customizing, and creating providers.
+This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples for using, customizing, and creating providers. See the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) for additional details.
 
 See our [reference application](https://github.com/lithiumtech/li-android-sdk-example) for working examples.
 
 Topics include:
+* [About the utility methods](#about-the-utility-methods)
 * [About the providers](#about-the-providers)
 * [API provider index](#api-provider-index)
 * [About the data models](#about-the-data-models)
@@ -10,11 +11,31 @@ Topics include:
 * [Customizing queries in the API providers](#customizing-queries-in-the-api-providers)
 * [Creating custom API providers](#creating-custom-api-providers)
 
+## About the utility methods
+The utility methods are on `LiSDKManager`.
+
+### init(android.content.Context context, LiAppCredentials liAppCredentials)
+Used to initialize the SDK and initiate the login flow. See an example of initialization in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK).
+### getInstance().isUserLoggedIn()
+(Added version 1.1.0)
+
+Used to check whether a user is logged in or not. 
+
+Returns a boolean. 
+### isEnvironmentInitialized()
+(Added version 1.1.0)
+
+Confirms whether or not the SDK is initialized. 
+
+Returns a boolean.
+### getInstance()
+Returns a singleton instance of `LiSDKManager`.
+
 ## About the providers
 
 When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/li-android-sdk-ui) or you can build your own Community integration.
 
-To help you build your own Community experience, we supply a set of API providers. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; they are convenience methods to support your app development.
+To help you build your own Community experience, we supply a set of API providers on `LiClientManager`. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; they are convenience methods to support your app development.
 
 The providers fall into the following general categories:
 * [Category and Board providers](#category-and-board-providers)
@@ -62,111 +83,231 @@ Below is the list of API general providers included with the Community Android S
   * createGenericGetClient(String liQuery)
   * getClient(QueryRequestParams param)
 
+## Building the client request
+Every client requires a set of parameters, including the Android context. Each time you call a client, first instantiate `LiClientRequestParams` using the `getContext()` method specific to the client you're calling. Next, you build the client request (`LiClient`) using the `LiClientManager` provider, always passing `liClientRequestParams`.
+
+Here are a couple of examples. 
+
+To get the latest messages from the community:
+```
+LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesClientRequestParams(getContext());
+LiClient client = LiClientManager.getMessagesClient(liClientRequestParams);
+```
+To get messages from a particular board:
+```
+LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId);
+LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
+```
+Remember that each client has a specific LiClientRequestParams method that matches the provider name. For example, `getMessagesClient(liClientRequestParams)` uses `LiMessagesClientRequestParams(Context context)` and `getMessagesByBoardIdClient(liClientRequestParams)` uses `LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId)`.
+
 ## Category and Board providers
-### getCategoryBoardsClient(final String categoryId)
-Fetches a list of boards for a given category, along with board and category details. Takes `categoryId` as a parameter.
+### getCategoryBoardsClient(LiClientRequestParams liClientRequestParams)
+Fetches a list of boards for a given category, along with board and category details.
+
+Create request parameters with `LiCategoryBoardsClientRequestParams(Context context, String categoryId)`. Takes `context` and `categoryId`.
 
 Returns `LiBrowse`
 
-### getCategoryClient()
+### getCategoryClient(LiClientRequestParams liClientRequestParams)
 Fetches category details available to the current user. It selects from nodes where `node_type` is equal to a category. This method respects the **Hide from Lists and Menus** settings in Community Admin.
+
+Create request parameters with `LiCategoryClientRequestParams(Context context)`. Takes `context` as a parameter.
+
+Returns `LiBrowse`
+
+## getBoardsByDepthClient(LiClientRequestParams liClientRequestParams) 
+Fetches boards at a specific depth in the Community Structure hierarchy. 
+
+Create parameters with `LiBoardsByDepthClientRequestParams(Context context, int depth)`. Takes `context` and `depth` as parameters.
 
 Returns `LiBrowse`
 
 ## Search providers
-### getSearchClient(final String query)
-Performs a keyword search in Community. The search text is passed as a query parameter, where `query` is compared against the body and subject of the message.
+### getSearchClient(LiClientRequestParams liClientRequestParams)
+Performs a keyword search in Community.
+
+Create request parameters with `LiSearchClientRequestParams(Context context, String query)`. Takes `context` and the search text (passed as `query`), where `query` is compared against the body and subject of the message.
 
 Returns `LiMessage`
 
 ## User providers
-### getUserDetailsClient(final String userId)
-Fetches details about the specified user. Takes `userId` as a parameter.
+
+### getCreateUserClient(LiClientRequestParams liClientRequestParams)
+(Added 1.1.0.)
+
+Creates a new user account. 
+
+Create parameters with `LiCreateUserParams(Context context, String email, String login)`. Takes `context`, `email`, and `login` as parameters.
+
+Uses `LiCreateUpdateUserModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+
+### getUpdateUserClient(LiClientRequestParams liClientRequestParams)
+(Added 1.1.0.)
+
+Updates an existing user. Create parameters with `LiUpdateUserParams(Context context)`. Takes `context` as a parameter.
+ 
+Uses `LiCreateUpdateUserModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+
+### getUserDetailsClient(LiClientRequestParams liClientRequestParams)
+Fetches details about the specified user. 
+
+Create request parameters with `LiUserDetailsClientRequestParams(Context context, String userId)`. Takes `context` and `userId` as parameters.
 
 Returns `LiUser`
 
-### getUserMessagesClient(final Long authorId, final String depth)
-Fetches blog and forum messages posted by the specified author up to a specified depth. Takes `authorId` and `depth` as parameters.
+### getUserMessagesClient(LiClientRequestParams liClientRequestParams)
+Fetches blog and forum messages posted by the specified author up to a specified depth. 
 
-Depth is the location of the message in the thread where 0 equals the topic message, 1 is a first-level reply, and so on.
+Create request parameters with  `LiUserMessagesClientRequestParams(Context context, Long authorId, String depth)`. Takes `context`, `authorId`, and `depth` as parameters. Depth is the location of the message in the thread where 0 equals the topic message, 1 is a first-level reply, and so on.
 
 Both blog and forum messages are returned by default, unless you have limited the discussion styles supported in your Community Android SDK instance to a single discussion style in **Community Style > System > API Apps**.
 
 Returns `LiMessage`
 
-### getUserSubscriptionsClient()
+### getUserSubscriptionsClient(LiClientRequestParams liClientRequestParams)
 Fetches a list of all Community subscriptions set by the current user.
+
+Create request parameters with `LiUserSubscriptionsClientRequestParams(Context context)`. Takes `context` as a parameter.
 
 Returns `LiSubscriptions`
 
 ## Message providers
+### getMessagesClient(LiClientRequestParams liClientRequestParams)
+Fetches a  list of all the messages for the user in context.
+ 
+Create parameters with `LiMessagesClientRequestParams(Context context)`.  Takes `context` as a parameter.
 
-### getMessagesCilent()
-Fetches all the messages available to the current user. This call performs is a basic search for topic messages ordered by PostTime or Kudos count.
+### getUserMessagesClient(LiClientRequestParams liClientRequestParams)
+Fetches all the messages available to the current user. This call performs is a basic search for topic messages ordered by post time or kudos count.
+
+Create request parameters with `LiUserMessagesClientRequestParams(Context context, Long authorId, String depth)`. Takes `context`, `authorId`, and `depth` as parameters.
 
 Returns `LiMessage`
 
-### getMessagesCilent(final String boardId)
-Fetches all messages on to the specified board. It takes `boardId` as a parameter.
+### getMessagesByBoardIdClient(LiClientRequestParams liClientRequestParams)
+Fetches all messages on to the specified board. 
+
+Create parameters with `LiMessagesByBoardIdClientRequestParams(Context context, String boardId)`. Takes `context` and `boardId` as parameters.
 
 Returns `LiMessage`
 
-### getFloatedMessagesClient(final String boardId, final String scope)
-Fetches all messages floated (or "pinned") to the top of the specified board. It takes `boardId` and `scope` as parameters.
+### getFloatedMessagesClient(LiClientRequestParams liClientRequestParams)
+Fetches all messages floated (or "pinned") to the top of the specified board. 
 
-Support value for `scope` is local, which retrieves messages the current user has floated to the top of the specified board.
+Create parameters with `LiFloatedMessagesClientRequestParams(Context context, String boardId, String scope)`. Takes `context`, `boardId`, and `scope` as parameters.
+
+The supported value for `scope` is `local`, which retrieves messages the current user has floated to the top of the specified board.
 
 Returns `LiFloatedMessageModel`
 
-### getMessageClient(final Long messageId)
-Fetches details of the specified message. It takes `messageId` as a parameter.
+### getMessageClient(LiClientRequestParams liClientRequestParams)
+Fetches details of the specified message.
+
+Create parameters with `LiMessageClientRequestParams(Context context, Long messageId)`. Takes `context` and `messageId` as parameters.
 
 Returns `LiMessage`
 
-### getRepliesClient(final Long parentId)
-Fetches details of child messages (replies or comments, and nested replies and comments) of the specified parent message. It takes `parentId` as a parameter.
+### getRepliesClient(LiClientRequestParams liClientRequestParams)
+Fetches details of child messages (replies or comments, and nested replies and comments) of the specified parent message. 
+
+Create parameters with `LiRepliesClientRequestParams(Context context, Long parentId)`. Takes `context` and `parentId` as parameters.
 
 Returns `LiMessage`
 
-### getMessagesByIdsClient(Set<String> messageIds)
-Fetches details for the specified set of messages. Pass the message IDs as a set.
+### getMessagesByIdsClient(LiClientRequestParams liClientRequestParams)
+Fetches details for the specified set of messages. 
+
+Create parameters with LiMessagesByIdsClientRequestParams(Context context, Set<String> messageIds). Takes `context` and `messageIds` as parameters. Pass the message IDs as a set.
 
 Returns `LiMessage`
 
 ## Message Action providers
-### getKudoClient(String messageId)
-Kudos the specified message on behalf of the current user. Pass the ID of the message to kudo.
+### getAcceptSolutionClient(LiClientRequestParams liClientRequestParams)
+Marks the specified message as an accepted solution on behalf of the current user. 
 
-Uses `LiPostKudoModel` build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
-
-### getAcceptSolutionClient(Long messageId)
-Marks the specified message as an accepted solution on behalf of the current user. Pass the ID of the message to accept as a solution.
+Create parameters with `LiAcceptSolutionClientRequestParams(Context context, Long messageId)`. Takes `context` and `messageId` as parameters. Pass the `messageId` of the message to accept as a solution. 
 
 Uses `LiAcceptSolution` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getCreateMessageClient(String subject, String body, String boardId)
-Creates a new message. Pass the subject and body of the message and the ID of the board in which to post the message.
+### getCreateMessageClient(LiClientRequestParams liClientRequestParams)
+Creates a new message. 
+
+Create parameters with `LiCreateMessageClientRequestParams(Context context, String subject, String body, String boardId, String imageId, String imageName)`. Pass the subject and body of the message, and the ID of the board in which to post the message. If you are creating a message with an image, the image ID and image name are also required. 
 
 Uses `LiPostMessageModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getCreateReplyClient(String body, Long messageId)
-Creates a reply to a message. Takes the body (the reply text) and the ID of the parent message.
+### getCreateReplyClient(LiClientRequestParams liClientRequestParams)
+Creates a reply to a message. 
+
+Create parameters with `LiCreateReplyClientRequestParams(Context context, String body, Long messageId, String imageId, String imageName)`. Takes `context`, `body` (the reply text), and the `messageId` (of the parent message). If you are creating a message with an image, the image ID and image name are also required.
 
 Uses `LiReplyMessageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### uploadImage(String title, String description, String imageName, String path)
-Uploads an image to Community on behalf of the current user into the user's public album. Takes the image title, description, image filename, and the path to the image.
+### getKudoClient(LiClientRequestParams liClientRequestParams)
+Kudos the specified message on behalf of the current user. 
 
-Uses `LiUploadImageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+Create parameters with `LiKudoClientRequestParams(Context context, String messageId)`. Takes `context` and `messageId` as parameters. Pass the `messageId` of the message to kudo.
 
-### getMarkAbuseClient(String messageId, String userId, String body)
+Uses `LiPostKudoModel` build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+
+### getMarkAbuseClient(LiClientRequestParams liClientRequestParams)
 **Added 1.0.2**
 
-Creates an abuse report for a message. Takes the message ID, user ID (of the reporter, not the message author), and the body of the message.
+Creates an abuse report on the specified message.
+
+Create parameters with `LiMarkAbuseClientRequestParams(Context context, String messageId, String userId, String body)`. Takes `context`, `messageId`, `userId` (the user reporting abuse), and `body` as parameters. 
 
 Uses the `LiMarkAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 Returns `LiClient`
+
+### getMarkMessagePostClient(LiClientRequestParams liClientRequestParams)
+
+**Added 1.1.0 **
+
+Mark a single message as read or unread. 
+
+Create parameters with `LiMarkMessageParams(Context context, String userId, String messageId, boolean markUnread)`. Takes `context`, `userId`, `messageId`, and `markUnread` as parameters. 
+
+Uses the `LiMarkMessageModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call. 
+
+### getMarkMessagesPostClient(LiClientRequestParams liClientRequestParams)
+**Added 1.1.0**
+
+Marks a set of messages (not necessarily in the same thread) as read or unread. Compare this to `getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)`.
+
+Create parameters with `LiMarkMessagesParams(Context context, String userId, String messageIds, boolean markUnread)`. 
+
+Uses the `LiMarkMessagesModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call. (
+
+### getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)
+**Added 1.1.0**
+
+Marks a topic message and all its replies as read or unread. Compare this to `getMarkMessagesPostClient(LiClientRequestParams liClientRequestParams)`, which marks individual messages (not necessarily in the same thread) as read or unread.
+ 
+Create parameters with `LiMarkTopicParams(Context context, String userId, String topicId, boolean markUnread)`. Takes `context`, `userId`, `topicId` as parameters.
+ 
+Uses the `LiMarkTopicModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call. 
+
+### getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)
+**Added 1.0.1**
+
+Create a subscription to the specified target.
+
+Create parameters with `LiPostSubscriptionParams(Context context, LiMessage target)`.  Takes `context` and `target` as parameters. 
+
+### getUnKudoClient(LiClientRequestParams liClientRequestParams) 
+
+Removes kudos on the specified message on behalf of the current user. 
+
+Create parameters with `LiUnKudoClientRequestParams(Context context, String messageId)`. Take `context` and `messageId` as parameters. Pass the `messageId` of the message to unkudo.
+
+### getUploadImageClient(LiClientRequestParams liClientRequestParams)
+Uploads an image to Community on behalf of the current user into the user's public album. 
+
+Create parameters with `LiUploadImageClientRequestParams(Context context, String title, String description, String imageName, String path)`. Takes `context`, `description`, `title`, and `path` (to the image) as parameters. 
+
+Uses `LiUploadImageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 ## About the data models
 
@@ -189,10 +330,15 @@ For GET and POST requests provided with the general API providers, there are pre
 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
-| LiAcceptSolution | This model is used as the request body for accepting a message as a solution. |
+| LiAcceptSolutionModel | This model is used as the request body for accepting a message as a solution. |
+| LiMarkAbuseModel | This model is used as the request body for reporting a message as inappropriate. |
+| LiMarkMessageModel | This model is used as the request body for marking a message as read or unread. |
+| LiMarkMessagesModel | This model is used as the request body for marking multiple messages as read or unread. |
 | LiPostKudoModel | This model is used as the request body for kudoing a message. |
 | LiPostMessageModel | This model is used as the request body for posting a message. |
 | LiReplyMessageModel | This model is used as the request body for replying to a message. |
+| LiSubscriptionPostModel | This model is used as the request body for subscribing to a message. |
+| LiMarkTopicModel | This model is used as the request body for marking a topic message as read or unread. |
 | LiUploadImageModel |This model is used as the request body for uploading an image to the community.  |
 
 ### Example: Mapping a GET response to a model
@@ -227,15 +373,15 @@ articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
 ```
 
 ## Using the API providers
-The providers are initialized using `LiClientManager`. You'll initialize them differently depending on whether you're making a synchronous or asynchronous request.
+The providers are initialized using `LiClientManager`. You'll initialize them differently depending on whether you're making a synchronous or asynchronous request. These examples the `getMessagesCilent(liClientRequestParams)` provider.
 
 ### Example: Making a synchronous request with an API provider
 
-This example calls the `getMessagesCilent()` provider. The call makes a synchronous request (a request that must be done on the same thread).
+The call makes a synchronous request (a request that must be done on the same thread).
 
 ```java
 LiClientManager clientManager = LiClientManager.getInstance();
-LiClient articlesClient = clientManager.getMessagesCilent();
+LiClient articlesClient = clientManager.getMessagesCilent(liClientRequestParams);
 LiBaseResponse response = articlesClient.processSync();
 ```
 
@@ -244,28 +390,28 @@ This example calls the `getMessagesCilent()` provider. The call makes an asynchr
 
 ```java
 LiClientManager clientManager = LiClientManager.getInstance();
-LiClient articlesClient = clientManager.getMessagesCilent();
+LiClient articlesClient = clientManager.getMessagesCilent(liClientRequestParams);
 articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
-
+ 
     @Override
     public void onSuccess(LiBaseRestRequest request, final LiGetClientResponse articlesResponse)
             throws LiRestResponseException {
      //Do something on success
         List<LiBaseModel> response = articlesResponse.getResponse();
-
+  
      // If we want it to show on UI as a Toast we can do this
      getActivity().runOnUiThread(new Runnable() {
                @Override
                public void run() {
 Toast.makeText(getActivity(), String.valueOf(response.size()), Toast.LENGTH_SHORT).show();
 });
-
+         
     }
     @Override
     public void onError(Exception exception) {
-
+  
     //Do something if request fails
-
+        
     }
 };
 ```
@@ -276,18 +422,46 @@ Toast.makeText(getActivity(), String.valueOf(response.size()), Toast.LENGTH_SHOR
 For the GET client API providers, you can create custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers.
 
 The following list includes the clients you can customize:
-* LI_ARTICLES_CLIENT
-* LI_SUBSCRIPTION_CLIENT
-* LI_BROWSE_CLIENT
-* LI_SEARCH_CLIENT
-* LI_MESSAGE_CHILDREN_CLIENT
-* LI_QUESTIONS_CLIENT
-* LI_CATEGORY_CLIENT
-* LI_ARTICLES_BROWSE_CLIENT
-* LI_USER_DETAILS_CLIENT
-* LI_MESSAGE_CLIENT
-* LI_FLOATED_MESSAGE_CLIENT
-* LI_SDK_SETTINGS_CLIENT
+
+* LI_MESSAGES_CLIENT,
+* LI_MESSAGES_BY_BOARD_ID_CLIENT,
+* LI_SDK_SETTINGS_CLIENT,
+* LI_USER_SUBSCRIPTIONS_CLIENT,
+* LI_CATEGORY_BOARDS_CLIENT,
+* LI_BOARDS_BY_DEPTH_CLIENT,
+* LI_REPLIES_CLIENT,
+* LI_SEARCH_CLIENT,
+* LI_USER_MESSAGES_CLIENT,
+* LI_USER_DETAILS_CLIENT,
+* LI_MESSAGE_CLIENT,
+* LI_FLOATED_MESSAGES_CLIENT,
+* LI_MESSAGES_BY_ID_CLIENT,
+* LI_KUDO_CLIENT,
+* LI_UNKUDO_CLIENT,
+* LI_ACCEPT_SOLUTION_CLIENT,
+* LI_CREATE_MESSAGE_CLIENT,
+* LI_CREATE_REPLY_CLIENT,
+* LI_UPLOAD_IMAGE_CLIENT,
+* LI_MARK_ABUSE_CLIENT,
+* LI_DEVICE_ID_FETCH_CLIENT,
+* LI_DEVICE_ID_UPDATE_CLIENT,
+* LI_GENERIC_POST_CLIENT,
+* LI_GENERIC_LIQL_CLIENT,
+* LI_GENERIC_QUERY_PARAMS_CLIENT,
+* LI_ARTICLES_CLIENT,
+* LI_SUBSCRIPTION_CLIENT,
+* LI_BROWSE_CLIENT,
+* LI_MESSAGE_CHILDREN_CLIENT,
+* LI_QUESTIONS_CLIENT,
+* LI_CATEGORY_CLIENT,
+* LI_CREATE_USER_CLIENT,
+* LI_UPDATE_USER_CLIENT,
+* LI_SUBSCRIPTION_POST_CLIENT,
+* LI_SUBSCRIPTION_DELETE_CLIENT,
+* LI_ARTICLES_BROWSE_CLIENT,
+* LI_MARK_MESSAGE_POST_CLIENT,
+* LI_MARK_MESSAGES_POST_CLIENT,
+* LI_MARK_TOPIC_POST_CLIENT
 
 The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`. Notice in the example where we specify for which client we are specifying the custom query request parameters.
 
