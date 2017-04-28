@@ -17,13 +17,13 @@ The utility methods are on `LiSDKManager`.
 ### init(android.content.Context context, LiAppCredentials liAppCredentials)
 Used to initialize the SDK and initiate the login flow. See an example of initialization in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK).
 ### getInstance().isUserLoggedIn()
-(Added version 1.1.0)
+**Added version 1.1.0**
 
 Used to check whether a user is logged in or not. 
 
 Returns a boolean. 
 ### isEnvironmentInitialized()
-(Added version 1.1.0)
+**Added version 1.1.0**
 
 Confirms whether or not the SDK is initialized. 
 
@@ -56,28 +56,36 @@ Our API providers are designed to meet the general needs of a Community integrat
 Below is the list of API general providers included with the Community Android SDK `li-android-sdk-core` package, including descriptions of the providers and the data model each returns. See the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
 
 * [Category and Board providers](#category-and-board-providers)
-    * getCategoryBoardsClient(final String categoryId)
-    * getCategoryClient()
+     * getCategoryBoardsClient(LiClientRequestParams liClientRequestParams)
+     * getCategoryClient(LiClientRequestParams liClientRequestParams)
+     * getBoardsByDepthClient(LiClientRequestParams liClientRequestParams) 
 * [Search providers](#search-providers)
-  * getSearchClient(final String query)
+  * getSearchClient(LiClientRequestParams liClientRequestParams)
 * [User providers](#user-providers)
-  * getUserDetailsClient(final String userId)
-  * getUserMessagesClient(final Long authorId, final String depth)
-  * getUserSubscriptionsClient()
+  * getCreateUserClient(LiClientRequestParams liClientRequestParams)
+  * getUpdateUserClient(LiClientRequestParams liClientRequestParams)
+  * getUserDetailsClient(LiClientRequestParams liClientRequestParams)
+  * getUserMessagesClient(LiClientRequestParams liClientRequestParams)
+  * getUserSubscriptionsClient(LiClientRequestParams liClientRequestParams)
 * [Message providers](#message-providers)
-  * getMessagesClient()
-  * getMessagesClient(final String boardId)
-  * getFloatedMessagesClient(final String boardId, final String scope)
-  * getMessageClient(final Long messageId)
-  * getRepliesClient(final Long parentId)
-  * getMessagesByIdsClient(Set<String> messageIds)
+  * getUserMessagesClient(LiClientRequestParams liClientRequestParams)
+  * getMessagesClient(LiClientRequestParams liClientRequestParams)
+  * getFloatedMessagesClient(LiClientRequestParams liClientRequestParams)
+  * getMessageClient(LiClientRequestParams liClientRequestParams)
+  * getRepliesClient(LiClientRequestParams liClientRequestParams)
+  * getMessagesByIdsClient(LiClientRequestParams liClientRequestParams)
 * [Message Action providers](#message-action-providers)
-  * getKudoClient(String messageId)
-  * getAcceptSolutionClient(Long messageId)
-  * getCreateMessageClient(String subject, String body, String boardId)
-  * getCreateReplyClient(String body, Long messageId)
-  * uploadImage(String title, String description, String imageName, String path)
-  * getMarkAbuseClient(String messageId, String userId, String body) - **Added 1.0.2**
+  * getAcceptSolutionClient(LiClientRequestParams liClientRequestParams)
+  * getCreateMessageClient(LiClientRequestParams liClientRequestParams)
+  * getCreateReplyClient(LiClientRequestParams liClientRequestParams)
+  * getKudoClient(LiClientRequestParams liClientRequestParams)
+  * getMarkAbuseClient(LiClientRequestParams liClientRequestParams)
+  * getMarkMessagePostClient(LiClientRequestParams liClientRequestParams)
+  * getMarkMessagesPostClient(LiClientRequestParams liClientRequestParams)
+  * getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)
+  * getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)
+  * getUnKudoClient(LiClientRequestParams liClientRequestParams) 
+  * getUploadImageClient(LiClientRequestParams liClientRequestParams)
 * [Custom providers](#creating-custom-api-providers)
   * createGenericPostClient(String path, JsonObject responseBody)
   * createGenericGetClient(String liQuery)
@@ -133,7 +141,7 @@ Returns `LiMessage`
 ## User providers
 
 ### getCreateUserClient(LiClientRequestParams liClientRequestParams)
-(Added 1.1.0.)
+**Added 1.1.0.**
 
 Creates a new user account. 
 
@@ -142,7 +150,7 @@ Create parameters with `LiCreateUserParams(Context context, String email, String
 Uses `LiCreateUpdateUserModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 ### getUpdateUserClient(LiClientRequestParams liClientRequestParams)
-(Added 1.1.0.)
+**Added 1.1.0**
 
 Updates an existing user. Create parameters with `LiUpdateUserParams(Context context)`. Takes `context` as a parameter.
  
@@ -278,7 +286,7 @@ Marks a set of messages (not necessarily in the same thread) as read or unread. 
 
 Create parameters with `LiMarkMessagesParams(Context context, String userId, String messageIds, boolean markUnread)`. 
 
-Uses the `LiMarkMessagesModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call. (
+Uses the `LiMarkMessagesModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call. 
 
 ### getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)
 **Added 1.1.0**
