@@ -275,8 +275,7 @@ Uses the `LiMarkAbuseModel` to build the request body. The model is converted to
 Returns `LiClient`
 
 ### getMarkMessagePostClient(LiClientRequestParams liClientRequestParams)
-
-**Added 1.1.0 **
+**Added 1.1.0**
 
 Mark a single message as read or unread. 
 
