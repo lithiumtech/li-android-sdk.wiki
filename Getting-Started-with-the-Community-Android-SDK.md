@@ -43,7 +43,7 @@ When creating app credentials, you can also configure the following options:
 
 Your new app appears in the API Apps tab. Look at the Client ID and Client Secret columns to find your app's credentials. In addition, you'll see a tenant ID and API Proxy host name. You'll use these later when you initialize the SDK. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
-<img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/apiAppsTabClientIdSecret.png" alt="Client ID and secret" width="75%" height="75%">
+<img src="https://raw.githubusercontent.com/wiki/lithiumtech/li-android-sdk-core/img/columnsInApiAppsTab.png" alt="Client ID, secret, tenant ID, and proxy host name" width="75%" height="75%">
 
 # Add the SDK and dependencies to your project
 
