@@ -539,7 +539,7 @@ LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiGeneri
 LiClient genericPostClient = LiClientManager.getInstance().getGenericPostClient(liClientRequestParams);
  
 // Make the asynchronous call to the client
-genericClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
+genericClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse> {
     @Override
     public void onSuccess(LiBaseRestRequest liBaseRestRequest,
         LiPostClientResponse liPostClientResponse)
@@ -578,7 +578,7 @@ LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiGeneri
 LiClient genericPutClient = LiClientManager.getInstance().getGenericPutClient(liClientRequestParams);
  
 // Make the asynchronous call to the client
-genericClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
+genericClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
     @Override
     public void onSuccess(LiBaseRestRequest liBaseRestRequest,
         LiPutClientResponse liPutClientResponse)
