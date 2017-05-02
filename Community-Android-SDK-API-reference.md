@@ -361,7 +361,7 @@ This example shows how to map a GET response to a model. It maps the response to
 ```java
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getArticlesClient();
-articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
+articlesClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
 
     @Override
     public void onSuccess(LiBaseRestRequest request, final LiGetClientResponse articlesResponse)
@@ -387,25 +387,29 @@ articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
 ```
 
 ## Using the API providers
-The providers are initialized using `LiClientManager`. You'll initialize them differently depending on whether you're making a synchronous or asynchronous request. These examples the `getMessagesCilent(liClientRequestParams)` provider.
+Our providers are initialized using `LiClientManager`. You'll initialize them differently depending on whether you're making a synchronous or asynchronous request. The following examples show both synchronous and asynchronous requests to the  `getMessagesCilent(liClientRequestParams)` provider.
 
 ### Example: Making a synchronous request with an API provider
 
-The call makes a synchronous request (a request that must be done on the same thread).
+This example calls the `getMessagesCilent()` provider using a synchronous request (a request that must be done on the same thread).
 
 ```java
+LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesClientRequestParams(getContext());
+
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getMessagesCilent(liClientRequestParams);
 LiBaseResponse response = articlesClient.processSync();
 ```
 
 ### Example: Making an asynchronous request with an API provider
-This example calls the `getMessagesCilent()` provider. The call makes an asynchronous request (a request that must be done on a separate thread).
+This example calls the `getMessagesCilent()` provider using an asynchronous request (a request that must be done on a separate thread).
 
 ```java
+LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesClientRequestParams(getContext());
+
 LiClientManager clientManager = LiClientManager.getInstance();
 LiClient articlesClient = clientManager.getMessagesCilent(liClientRequestParams);
-articlesClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
+articlesClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
  
     @Override
     public void onSuccess(LiBaseRestRequest request, final LiGetClientResponse articlesResponse)
@@ -433,7 +437,44 @@ Toast.makeText(getActivity(), String.valueOf(response.size()), Toast.LENGTH_SHOR
 
 #### getGenericQueryParamsGetClient(LiClientRequestParams liClientRequestParams)
 
-For the GET client API providers, you can create custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers.
+For the GET client API providers, you can create custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers. We include a list of customizable clients later in this section. 
+
+Create parameters using `LiGenericQueryParamsClientRequestParams(Context context, LiQueryRequestParams liQueryRequestParams)`. 
+
+The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`. Notice in the example where we specify for which client we are specifying the custom query request parameters.
+
+```java
+builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
+```
+
+Here's is the full example:
+```java
+//LiQueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
+LiQueryRequestParams.Builder builder = QueryRequestParams.getBuilder(); 
+	//Specifies which client to use. 
+        builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
+	//Sets the limit 
+        builder.setLimit(10);
+	// Orders by POST_TIME in ascending order 
+        Ordering ordering = new Ordering(Ordering.Articles.POST_TIME, Ordering.Order.ASC);
+	// Sets "where DEPTH = 1" as the WHERE clause 
+        Clause clause = new Clause(QuerySetting.LiWhereClause.EQUALS, WhereClause.Articles.DEPTH, "1", "AND"); 
+        WhereClause whereClause = new WhereClause();
+        whereClause.addClause(clause);
+        builder.setOrdering(ordering);
+        builder.setWhereClause(whereClause);
+        LiQueryRequestParams queryRequestParams = builder.build();
+
+LiClientRequestParams liClientRequestParams = 
+        new LiClientRequestParams.LiGenericQueryParamsClientRequestParams(getContext(), queryRequestParams);
+
+//Passing the request parameters 
+LiClient genericClient =
+                LiClientManager.getInstance().getGenericQueryParamsGetClient(liClientRequestParams);  
+ 
+//Making sync call 
+ genericClient.processSync();
+```
 
 These are the clients you can customize:
 
@@ -477,55 +518,24 @@ These are the clients you can customize:
 * LI_MARK_MESSAGES_POST_CLIENT,
 * LI_MARK_TOPIC_POST_CLIENT
 
-The following example makes a synchronous GET call, setting custom filtering, ordering, and response limits to the default `LI_ARTICLES_CLIENT`. Notice in the example where we specify for which client we are specifying the custom query request parameters.
-
-```java
-builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
-```
-
-Here's is the full example:
-```java
-//LiQueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
-LiQueryRequestParams.Builder builder = QueryRequestParams.getBuilder(); 
-		//Specifies which client to use. 
-        builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
-		//Sets the limit 
-        builder.setLimit(10);
-		// Orders by POST_TIME in ascending order 
-        Ordering ordering = new Ordering(Ordering.Articles.POST_TIME, Ordering.Order.ASC);
-		// Sets "where DEPTH = 1" as the WHERE clause 
-        Clause clause = new Clause(QuerySetting.LiWhereClause.EQUALS, WhereClause.Articles.DEPTH, "1", "AND"); 
-        WhereClause whereClause = new WhereClause();
-        whereClause.addClause(clause);
-        builder.setOrdering(ordering);
-        builder.setWhereClause(whereClause);
-        LiQueryRequestParams queryRequestParams = builder.build();
-
-LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiGenericQueryParamsClientRequestParams(getContext(), queryRequestParams);
-
-//Passing the request parameters 
-LiClient genericClient =
-                LiClientManager.getInstance().getGenericQueryParamsGetClient(liClientRequestParams);  object to getClient() method.
- 
-//Making sync call 
- genericClient.processSync();
-```
-
 ## Creating custom API providers
 Our custom GET and POST providers enable you to use make custom LIQL queries (when using GET) and send custom request bodies (when using POST).
 
 **Note:** In the API and this document, the terms *custom* and *generic* are synonymous.
 
-Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models.
+Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models. Instead, you pass a request body that includes a Community REST API endpoint or LiQL query.
 
+Our custom providers include:
 * getGenericPostClient(LiClientRequestParams liClientRequestParams)
 * getGenericPutClient(LiClientRequestParams liClientRequestParams)
 * getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams)
 
 ### getGenericPostClient(LiClientRequestParams liClientRequestParams)
-Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. This is a generic POST client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of JsonObject.
+Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. 
 
-Begin the path after the `/community/2.0/<tenant_ID>/` portion of the URI. This first portion of the URL is generated automatically for you. For example, for the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"`.
+This is a generic POST client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
+
+Begin `path` after the `/community/2.0/<tenant_ID>/` portion of the URI. This first portion of the URL is generated automatically for you. For example, for the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"` to `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
 The following example posts a new message using the `/messages` endpoint.
 
@@ -543,7 +553,7 @@ LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiGeneri
 LiClient genericPostClient = LiClientManager.getInstance().getGenericPostClient(liClientRequestParams);
  
 // Make the asynchronous call to the client
-genericClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse> {
+genericClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse>() {
     @Override
     public void onSuccess(LiBaseRestRequest liBaseRestRequest,
         LiPostClientResponse liPostClientResponse)
@@ -562,16 +572,16 @@ genericClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse> {
 
 Create parameters with `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
-This is a generic PUT client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of JsonObject.
+This is a generic PUT client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
 
 Begin `path` after `/community/2.0/<tenant_ID>/`. The rest of the endpoint path is generated automatically. For example, to use the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"` to  `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
-The following example updates an existing message using the /messages endpoint.
+The following example updates an existing message using the `/messages` endpoint.
 
 ```java
 // Build the request body and add message body, type, and ID properties
 JsonObject requestBody = new JsonObject();
-requestBody.addProperty("body", "this is an edited reply body");
+requestBody.addProperty("body", "This is an edited reply body");
 requestBody.addProperty("type", "message");
 requestBody.addProperty("Id", "820");
  
@@ -599,9 +609,11 @@ genericClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
 
 ### getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams) 
 
-Create parameters with `LiGenericLiqlClientRequestParams(Context context, String liQuery)`.  Takes `context` and `liQuery` as parameters, where `liQuery` is  a LiQL query (e.g. "SELECT subject, body FROM messages LIMIT 1"). This method returns the data in the form of `JsonObject`.
+Create parameters with `LiGenericLiqlClientRequestParams(Context context, String liQuery)`.  
 
-This example fetches messages by topic IDs using an asynchronous request with a generic GET provider.
+Takes `context` and `liQuery` as parameters, where `liQuery` is  a LiQL query (e.g. "SELECT subject, body FROM messages LIMIT 1"). This method returns the data in the form of `JsonObject`.
+
+This example uses a custom GET provider to fetch messages by topic IDs using an asynchronous request.
 
 ```java
 String newReplyQuery = buildNewReplyQuery(response);
@@ -615,7 +627,7 @@ LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiGeneri
 LiClient genericClient = LiClientManager.getInstance().getGenericLiqlGetClient(liClientRequestParams);
 
 // Make the asynchronous call to the client
-genericClient.processAsync(new AsyncRequestCallback<LiGetClientResponse>() {
+genericClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
 	@Override
 	public void onSuccess(LiBaseRestRequest liBaseRestRequest,
                                   LiGetClientResponse liGetClientResponse)
