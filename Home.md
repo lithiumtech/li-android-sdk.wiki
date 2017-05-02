@@ -47,5 +47,6 @@ The [Community Android SDK reference application](https://github.com/lithiumtech
 * [Community Android SDK providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) - provides reference material for our providers and examples for using, customizing, and creating your own providers
 * [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) - describes the authentication options supported with the SDK
 * [Connecting Firebase Cloud Messaging](https://github.com/lithiumtech/li-android-sdk-core/wiki/Connecting-Firebase-Cloud-Messaging) - provides instructions for setting up push notifications for your Community integration
+* [Tutorials](https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials) - provides tutorials on working with the API providers
 * [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/)
-* [Current Betas forum](https://community.lithium.com/t5/Current-betas/bd-p/BetaCurrent) - Ask questions and talk with other members of the Community Android SDK Beta Program on our Current Betas board
+
