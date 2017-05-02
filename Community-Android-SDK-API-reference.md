@@ -518,6 +518,10 @@ Our custom GET and POST providers enable you to use make custom LIQL queries (wh
 
 Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models.
 
+* getGenericPostClient(LiClientRequestParams liClientRequestParams)
+* getGenericPutClient(LiClientRequestParams liClientRequestParams)
+* getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams)
+
 ### getGenericPostClient(LiClientRequestParams liClientRequestParams)
 Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. This is a generic POST client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of JsonObject.
 
