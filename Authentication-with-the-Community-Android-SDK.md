@@ -5,7 +5,6 @@ This guide includes:
 * [LithiumSSO token authentication](#lithiumsso-token-authentication)
 * [How to authenticate](#how-to-authenticate)
 * [The default login UI](#the-default-login-ui)
-* [Starting the login flow without the Support UI](#starting-the-login-flow-without-the-support-ui)
 
 ## Lithium Registration
 Lithium Registration is the most basic authentication method. It is configured in Community Admin.
@@ -20,7 +19,10 @@ LithiumSSO uses a token created using the Community API `LithiumSSOClient` class
 To learn more about Lithium SSO, see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
 ## How to authenticate
-As we describe in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK), authentication must be launched explicity in your code. You might include it with your initialization code, or trigger the flow when the user attempts to performa an action, such as replying to a message or giving a kudo. Authentication uses your client ID, secret, community URL, tenant ID, and API proxy host name as defined in `res/values/strings.xml`. You'll find the values for these strings in **Community Admin > System > API Apps** after you have registered your Android app in Community Admin.
+As we describe in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK), authentication must be launched explicitly in your code. You might include it with your initialization code, or trigger the flow when the user attempts to perform an action, such as replying to a message or giving a kudo. 
+
+### Setting auth credentials
+Authentication uses your client ID, secret, community URL, tenant ID, and API proxy host name as defined in `res/values/strings.xml`. You'll find the values for these strings in **Community Admin > System > API Apps** after you have registered your Android app in Community Admin.
 
 ```xml
 <string name="clientId">API App Key Goes Here</string>
@@ -29,12 +31,15 @@ As we describe in [Getting Started with the Community Android SDK](https://githu
 <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
 <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
 ```
+### Initizing the SDK and authenticating the user
+The SDK includes the following utility methods on LiSDKManager for authentication and initailziation:
+* `LiSDKManager.getInstance().isUserLoggedIn()` - Check whether the user is logged in
+* `LiSDKManager.isEnvironmentInitialized()` - Check whether the SDK has been initialized
 
 Here is an example of app initialization. Set the client ID, secret, Community URL, tenant ID, and API proxy host on the LiAppCredentials builder: 
 
 ```java
 // Create your initialization credentials
-try {
   LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
           .setClientKey(getString(R.string.clientId))
           .setClientSecret(getString(R.string.clientSecret))
@@ -42,20 +47,20 @@ try {
           .setTenantId(getString(R.string.communityTenantId))
           .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
   LiSDKManager.init(this, liAppCredentials);
-} catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
-  Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
-}
+```
+After initialization, you may authenticate a user at any time.
+
+#### Authenticate with the Support UI
+To authenticate the user and launch the SDK Support UI login flow, call use the `initLoginFlow` method on `LiSDKMaager`, passing the Android context, and SSO token, if you're using SSO.
+
+```
+LiSDKManager.getInstance().initLoginFlow(context, ssoToken);
 ```
 
+#### Authentication without the Support UI
+To authenticate and start a login flow without using the SDK Support UI, use one of the following options: 
 
-## The default login UI
-The Lithium Registration login flow uses `LiLoginActivity`. 
-Layout file: `li_login_activity.xml`
-
-## Starting the login flow without the Support UI
-To start the login flow without the Support UI, use one of the following:
-
-For Lithium Registration:
+For Lithium Registration, use this: 
 
 ```
 LiClientManager.getInstance().getLiAuthManager().initLoginFlow(this); 
@@ -65,5 +70,7 @@ For LithiumSSO (or other SSO flows), pass the SSO token generated using the inst
 ```
 LiClientManager.getInstance().getLiAuthManager().initLoginFlow(this, "<SSO token>");
 ```
-
+## The default login UI
+The Lithium Registration login flow uses `LiLoginActivity`. 
+Layout file: `li_login_activity.xml`
 
