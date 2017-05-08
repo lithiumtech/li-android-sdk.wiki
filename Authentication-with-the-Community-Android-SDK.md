@@ -1,10 +1,9 @@
-The Lithium Community Android SDK supports Lithium Registration and LithiumSSO authentication options. After you authenticate, you can make calls to the Community REST APIs (v1 and v2) on behalf of the logged-in member or anonymous visitor. You must call the authentication flow explicitly in your code. An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action later in this guide. 
+The Lithium Community Android SDK supports Lithium Registration and LithiumSSO authentication options. After you authenticate, you can make calls to the Community REST APIs (v1 and v2) on behalf of the logged-in member or anonymous visitor. You must call the authentication flow explicitly in your code. An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action in in our [Tutorial](https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials) guide. 
 
 This guide includes:
 * [Lithium registration](#lithium-registration)
 * [LithiumSSO token authentication](#lithiumsso-token-authentication)
 * [How to authenticate](#how-to-authenticate)
-* [Handling 401 errors](#handling-401-errors)
 * [The default login UI](#the-default-login-ui)
 * [Starting the login flow without the Support UI](#starting-the-login-flow-without-the-support-ui)
 
@@ -47,70 +46,7 @@ try {
   Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
 }
 ```
-## Handling 401 errors
-If an anonymous user does not have permission to perform a certain action, such as replying to a message or giving kudos, the SDK returns a 401 (Unauthorized) error. The following example shows how to check for the 401 error and display the error in the UI.
 
-```java
-LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId);
- LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
- client.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
- @Override
- public void onSuccess(LiBaseRestRequest liBaseRestRequest,
- final LiGetClientResponse liClientResponse) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
-             
- // check for a 401 Unauthorized error
- if (null != liClientResponse) {
- if (liClientResponse.getHttpCode() == HTTP_CODE_UNAUTHORIZED) {
- getActivity().runOnUiThread(new Runnable() {
- @Override
- public void run() {
- showUserNotLoggedIn();
- }
- });
- return;
- } else if (liClientResponse.getHttpCode() == HTTP_CODE_SERVER_ERROR) {
- getActivity().runOnUiThread(new Runnable() {
- @Override
- public void run() {
- //Show server error
- }
- });
- return;
- }
-  
- response = liClientResponse.getResponse();
- // show the UI based upon response in case of successful execution
- }
- }
-  
- @Override
- public void onError(Exception e) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
- //Show server error
- }
- });
-} catch (LiRestResponseException exception) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
- //Show server error
-}
-```
-Then you can use the following to begin the login flow for the anonymous user:
-
-```java
-try {
- LiSDKManager.getInstance().initLoginFlow(getActivity(), ssoToken);
-} catch (URISyntaxException e) {
- Log.d(LiSDKConstants.GENERIC_LOG_TAG, "Could not initiate login flow");
- LiUIUtils.showInAppNotification(getActivity(), R.string.li_login_failure);
-}
-```
 
 ## The default login UI
 The Lithium Registration login flow uses `LiLoginActivity`. 
