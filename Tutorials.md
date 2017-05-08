@@ -1,4 +1,9 @@
 This guide provides tutorials for working with the Community Android SDK API  providers and utility methods.
+
+* [Intro to the Client classes](#intro-to-the-client-classes)
+* [Handling a 401 authentication error](#handling-a-401-authentication-error)
+* [Working with messages](#working-with-messages)
+
 # Intro to the Client classes
 When you work with our API providers and utility methods to interact with Lithium Community entities like users, messages, kudos, and images, you’ll generally be working with these classes:
 
@@ -20,7 +25,73 @@ We’ll give you a quick introduction to them here, as you’ll be seeing these 
 
 `LiGetClientResponse` represents the response to a GET action. The class includes methods to get the response (transformed to the corresponding data model), and to get details like the HTTP code and status of the response.
 
-# Working with Messages
+# Handling a 401 authentication error
+
+If an anonymous user does not have permission to perform a certain action, such as replying to a message or giving kudos, the SDK returns a 401 (Unauthorized) error. The following example shows how to check for the 401 error and display the error in the UI.
+
+```java
+LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId);
+ LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
+ client.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
+ @Override
+ public void onSuccess(LiBaseRestRequest liBaseRestRequest,
+ final LiGetClientResponse liClientResponse) {
+ if (!isAdded() || getActivity() == null) {
+ return;
+ }
+             
+ // check for a 401 Unauthorized error
+ if (null != liClientResponse) {
+ if (liClientResponse.getHttpCode() == HTTP_CODE_UNAUTHORIZED) {
+ getActivity().runOnUiThread(new Runnable() {
+ @Override
+ public void run() {
+ showUserNotLoggedIn();
+ }
+ });
+ return;
+ } else if (liClientResponse.getHttpCode() == HTTP_CODE_SERVER_ERROR) {
+ getActivity().runOnUiThread(new Runnable() {
+ @Override
+ public void run() {
+ //Show server error
+ }
+ });
+ return;
+ }
+  
+ response = liClientResponse.getResponse();
+ // show the UI based upon response in case of successful execution
+ }
+ }
+  
+ @Override
+ public void onError(Exception e) {
+ if (!isAdded() || getActivity() == null) {
+ return;
+ }
+ //Show server error
+ }
+ });
+} catch (LiRestResponseException exception) {
+ if (!isAdded() || getActivity() == null) {
+ return;
+ }
+ //Show server error
+}
+```
+Then you can use the following to begin the login flow for the anonymous user:
+
+```java
+try {
+ LiSDKManager.getInstance().initLoginFlow(getActivity(), ssoToken);
+} catch (URISyntaxException e) {
+ Log.d(LiSDKConstants.GENERIC_LOG_TAG, "Could not initiate login flow");
+ LiUIUtils.showInAppNotification(getActivity(), R.string.li_login_failure);
+}
+```
+
+# Working with messages
 This section provides a walkthrough of actions used when working with messages.
 
 * [Post a topic message](#post-a-topic-message)
