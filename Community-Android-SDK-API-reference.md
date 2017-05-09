@@ -261,7 +261,7 @@ Kudos the specified message on behalf of the current user.
 
 Create parameters with `LiKudoClientRequestParams(Context context, String messageId)`. Takes `context` and `messageId` as parameters. Pass the `messageId` of the message to kudo.
 
-Uses `LiPostKudoModel` build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+Uses `LiPostKudoModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 ### getMarkAbuseClient(LiClientRequestParams liClientRequestParams)
 **Added 1.0.2**
@@ -314,7 +314,7 @@ Removes kudos on the specified message on behalf of the current user.
 
 Create parameters with `LiUnKudoClientRequestParams(Context context, String messageId)`. Take `context` and `messageId` as parameters. Pass the `messageId` of the message to unkudo.
 
-Uses `LiPostKudoModel` build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+Uses `LiPostKudoModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 ### getUploadImageClient(LiClientRequestParams liClientRequestParams)
 Uploads an image to Community on behalf of the current user into the user's public album. 
