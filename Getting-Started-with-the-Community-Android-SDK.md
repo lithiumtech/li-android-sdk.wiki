@@ -3,7 +3,7 @@ This quick-start guide gets you up and running with the Lithium Community Androi
 This guide includes the following sections:
 
 * [Requirements](#requirements)
-* [Get initializstion credentials](#get-initialization-credentials)
+* [Get initialization credentials](#get-initialization-credentials)
 * [Add the SDK and dependencies to your project](#add-the-sdk-and-dependencies-to-your-project)
 * [Build the Core SDK manually](#build-the-core-sdk-manually)
 * [Initialize the SDK](#initialize-the-sdk)
