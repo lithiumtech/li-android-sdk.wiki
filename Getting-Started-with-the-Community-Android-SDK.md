@@ -3,7 +3,7 @@ This quick-start guide gets you up and running with the Lithium Community Androi
 This guide includes the following sections:
 
 * [Requirements](#requirements)
-* [Get authentication credentials](#get-authentication-credentials)
+* [Get initializstion credentials](#get-initialization-credentials)
 * [Add the SDK and dependencies to your project](#add-the-sdk-and-dependencies-to-your-project)
 * [Build the Core SDK manually](#build-the-core-sdk-manually)
 * [Initialize the SDK](#initialize-the-sdk)
@@ -16,7 +16,7 @@ Before starting, this guide assumes you have:
 * A Community user account with the following permissions granted in Community Admin:  Manage API Apps 
 * Android Studio 
 
-# Get authentication credentials
+# Get initialization credentials
 
 To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initialize-the-sdk). You create and manage credentials in **Community Admin > System > API Apps**.
 
