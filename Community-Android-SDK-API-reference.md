@@ -83,7 +83,7 @@ Below is the list of API general providers included with the Community Android S
   * getCreateMessageClient(LiClientRequestParams liClientRequestParams)
   * getCreateReplyClient(LiClientRequestParams liClientRequestParams)
   * getKudoClient(LiClientRequestParams liClientRequestParams)
-  * getMarkAbuseClient(LiClientRequestParams liClientRequestParams)
+  * getReportAbuseClient(LiClientRequestParams liClientRequestParams)
   * getMarkMessagePostClient(LiClientRequestParams liClientRequestParams)
   * getMarkMessagesPostClient(LiClientRequestParams liClientRequestParams)
   * getMarkTopicPostClient(LiClientRequestParams liClientRequestParams)
@@ -263,14 +263,14 @@ Create parameters with `LiKudoClientRequestParams(Context context, String messag
 
 Uses `LiPostKudoModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
-### getMarkAbuseClient(LiClientRequestParams liClientRequestParams)
+### getReportAbuseClient(LiClientRequestParams liClientRequestParams)
 **Added 1.0.2**
 
 Creates an abuse report on the specified message.
 
-Create parameters with `LiMarkAbuseClientRequestParams(Context context, String messageId, String userId, String body)`. Takes `context`, `messageId`, `userId` (the user reporting abuse), and `body` as parameters. 
+Create parameters with `LiReportAbuseClientRequestParams(Context context, String messageId, String userId, String body)`. Takes `context`, `messageId`, `userId` (the user reporting abuse), and `body` as parameters. 
 
-Uses the `LiMarkAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+Uses the `LiReportAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 Returns `LiClient`
 
@@ -345,7 +345,7 @@ For GET and POST requests provided with the general API providers, there are pre
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
 | LiAcceptSolutionModel | This model is used as the request body for accepting a message as a solution. |
-| LiMarkAbuseModel | This model is used as the request body for reporting a message as inappropriate. |
+| LiReportAbuseModel | This model is used as the request body for reporting a message as inappropriate. |
 | LiMarkMessageModel | This model is used as the request body for marking a message as read or unread. |
 | LiMarkMessagesModel | This model is used as the request body for marking multiple messages as read or unread. |
 | LiPostKudoModel | This model is used as the request body for kudoing a message. |
