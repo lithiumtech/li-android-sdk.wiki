@@ -1,7 +1,9 @@
 In [Getting started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK#get-initialization-credentials), we describe how to create an API app key and secret and other required credentials in Community Admin. We need to pass these credentials during initialization to make the SDK available to your app. Initialization is required to use our core features and our Support UI components.
 
-Initialization steps include:
+The SDK includes the following utility method on `LiSDKManager` for initialization:
+* `LiSDKManager.isEnvironmentInitialized()` - Check whether the SDK has been initialized
 
+Initialization steps include:
 * Adding your credentials
 * Adding initialization code
 
@@ -17,8 +19,9 @@ Add the client ID, client secret, tenant ID, and API proxy host name listed in *
 ```
 
 # Adding initialization code
+Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. 
 
-Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. To initialize the SDK, use the following snippet in the Main Activity (or wherever other app dependencies are initialized).
+Here is an example of app initialization. It sets the client ID, secret, Community URL, tenant ID, and API proxy host on the `LiAppCredentials` builder. To initialize the SDK, would use something like the following snippet in the Main Activity or wherever other app dependencies are initialized.
 
 ```java
 try {
