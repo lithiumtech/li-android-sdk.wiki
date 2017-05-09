@@ -450,7 +450,7 @@ builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
 Here's is the full example:
 ```java
 //LiQueryRequestParams is the class where we specify the WHERE clause , ORDER BY, and LIMIT parameters
-LiQueryRequestParams.Builder builder = QueryRequestParams.getBuilder(); 
+LiQueryRequestParams.Builder builder = LiQueryRequestParams.getBuilder(); 
 	//Specifies which client to use. 
         builder.setClient(LiClientManager.Client.LI_ARTICLES_CLIENT);
 	//Sets the limit 
