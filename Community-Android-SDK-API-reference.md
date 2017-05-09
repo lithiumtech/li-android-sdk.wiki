@@ -270,7 +270,7 @@ Creates an abuse report on the specified message.
 
 Create parameters with `LiReportAbuseClientRequestParams(Context context, String messageId, String userId, String body)`. Takes `context`, `messageId`, `userId` (the user reporting abuse), and `body` as parameters. 
 
-Uses the `LiReportAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
+Uses the `LiMarkAbuseModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
 Returns `LiClient`
 
