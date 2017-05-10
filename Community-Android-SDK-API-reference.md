@@ -19,7 +19,7 @@ The utility methods are on `LiSDKManager`.
 * getInstance()
 
 ### init(android.content.Context context, LiAppCredentials liAppCredentials)
-Used to initialize the SDK and initiate the login flow. See an example of initialization in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK).
+Used to initialize the SDK and initiate the login flow. See an example of initialization in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
 ### getInstance().isUserLoggedIn()
 **Added version 1.1.0**
 
@@ -245,7 +245,7 @@ Uses `LiAcceptSolution` to build the request body. The model is converted to a `
 ### getCreateMessageClient(LiClientRequestParams liClientRequestParams)
 Creates a new message. 
 
-Create parameters with `LiCreateMessageClientRequestParams(Context context, String subject, String body, String boardId, String imageId, String imageName)`. Pass the subject and body of the message, and the ID of the board in which to post the message. If you are creating a message with an image, the image ID and image name are also required. 
+Create parameters with `LiCreateMessageClientRequestParams(Context context, String subject, String body, String boardId, String imageId, String imageName)`. Pass the subject and body of the message and the ID of the board in which to post the message. If you are creating a message with an image, the image ID and image name are also required. 
 
 Uses `LiPostMessageModel` to build the request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
