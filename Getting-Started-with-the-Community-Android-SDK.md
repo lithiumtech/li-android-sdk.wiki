@@ -154,6 +154,7 @@ In [Getting app credentials](#getting-app-credentials), we generated a client ID
 Initialization steps include:
 * Adding your credentials
 * Adding initialization code
+
 We describe these steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK). Follow the instructions there, and then return to this guide.
 
 # Start your project
