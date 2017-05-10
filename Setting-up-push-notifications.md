@@ -7,13 +7,13 @@ This guide assumes:
 * You have connected the Firebase Console to Play Store Console
 * You have created your app configuration in Community Admin (See [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK#getting-app-credentials))
 
-This guide describes how to: 
+This guide includes the following: 
 
-* Link the Firebase to Lithium Community
-* Register your native app with Community to receive notifications
-* Customize the default notification layout and deep linking 
+* [Linking Firebase to Lithium Community](#linking-firebase-to-lithium-community)
+* [Registering your native app with Community](#registering-you-native-app-with-community)
+* [Customizing the notification layout](#customizing-the-notification-layout) 
 
-# Link Firebase to Lithium Community
+# Linking Firebase to Lithium Community
 This section describes how to create the bridge between Firebase and your Community application so that Firebase directs notifications from Community to your native app. You'll need to generate a server key in Firebase, and add that server key to Community Admin.
 
 **To generate the key:**
@@ -67,7 +67,7 @@ After the service is created, add the service in the Manifest XML to register th
 </service>
 ```
 
-# Customizing the notification layout, and deep linking within Community
+# Customizing the notification layout
 
 The default notification service displays a notification on the Android device, and opens your native application. Alternatively, you can customize the layout and what activity displays when the user taps the notification.
 To customize the notification from Community, override the default FirebaseMessagingService ([LiFirebaseMessagingService](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/notification/LiFirebaseMessagingService.html)) from the [li-android-sdk-core](https://lithiumtech.github.io/li-android-sdk-core/), and then override the default service in the Manifest XML. (We'll show you how to override in the XML later in this guide.)
