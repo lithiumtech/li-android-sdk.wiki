@@ -2,54 +2,54 @@ This quick-start guide gets you up and running with the Lithium Community Androi
 
 This guide includes the following sections:
 
-* [Requirements](#requirements)
-* [Get initialization credentials](#get-initialization-credentials)
-* [Add the SDK and dependencies to your project](#add-the-sdk-and-dependencies-to-your-project)
-* [Build the Core SDK manually](#build-the-core-sdk-manually)
-* [Initialize the SDK](#initialize-the-sdk)
+* [Prerequisites](#prerequisites)
+* [Getting app credentials](#getting-app-credentials)
+* [Adding the SDK and dependencies to your project](#adding-the-sdk-and-dependencies-to-your-project)
+* [Building the Core SDK manually](#building-the-core-sdk-manually)
+* [Initializing the SDK](#initializing-the-sdk)
 * [Next Steps](#next-steps)
 
-# Requirements
+# Prerequisites
 Before starting, this guide assumes you have:
 
 * Access to a Lithium Community instance running version 17.1 or later
 * A Community user account with the following permissions granted in Community Admin:  Manage API Apps 
 * Android Studio 
 
-# Get initialization credentials
+# Getting app credentials
 
-To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initialize-the-sdk). You create and manage credentials in **Community Admin > System > API Apps**.
+To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initializing-the-sdk), along with a few other details including your Community URL, your Community tenant ID, and your API proxy host name. You create and manage credentials in **Community Admin > System > API Apps**.
 
-When creating app credentials, you can also configure the following options:
+When creating app credentials in Community Admin, you can also configure:
 
-* Supported discussion styles (blog and forum) - for the optional Support UI, limit the messages returned to one of the supported types
-* Response limit for lists and threads (default 30 messages) - for the optional Support UI, configure the limit for messages returned in lists
-* Push notification provider key - your [Firebase Cloud Messaging (FCM) key](https://firebase.google.com/docs/cloud-messaging)
+* Which discussion styles to support when using the Community Android SDK Support UI 
+* The response limit for messages returned by LiQL queries used with the Support UI components
+* Your notification provider and provider key - we currently support [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging)
 
-**Note:** Credentials are environment-specific. We recommend generating credentials for your stage site during development. To point your app at your production community, generate credentials on your production Community instance and change the authentication credentials in `/res/values/strings.xml`, where you store your key and secret. (See [Adding your credentials](#adding-your-credentials) later in this document for details.)
+**Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) for complete instructions.)
 
-**To generate credentials:**
+**To generate app credentials:**
 
 1. Go to **Community Admin > System > API Apps**.
 1. Click **Create Android App**.
 1. Enter a **Display Name** for your app.
 1. Enter an **Authorization Redirect URL**. 
-    This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL. For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
-1. (Optional) By default, UI components for both forums and blogs are included when you create the app. If you want to disable either the Forums or Blogs discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
-1. (Optional) If desired, change the default **Response Limit**. The default is 30 per query. Note that this only is reflected in the SDK Components UI. This setting does not affect the API Providers.
+    This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL, appended with "://oauth2callback".  For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
+1. (Optional) By default, Support UI components for both forums and blogs are added when you create the app. If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
+1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is reflected in the Support UI components. This setting does not affect our [API Providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference).
 1. (Optional) If using a push notification server, select the **Push Notification Adapter** type you are using.
 1. (Optional) If using a push notification server, add your **Push Notification Server Key**. 
 1. Click **Save**.
 
-Your new app appears in the API Apps tab. Look at the Client ID and Client Secret columns to find your app's credentials. In addition, you'll see a tenant ID and API Proxy host name. You'll use these later when you initialize the SDK. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
+Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy host, and Community URL are listed next to the app entry. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
 <img src="https://raw.githubusercontent.com/wiki/lithiumtech/li-android-sdk-core/img/columnsInApiAppsTab.png" alt="Client ID, secret, tenant ID, and proxy host name" width="75%" height="75%">
 
-# Add the SDK and dependencies to your project
+# Adding the SDK and dependencies to your project
 
 If you haven't already, clone the `li-android-sdk-core` repository.  
 
-The easiest way to add the Community Android SDK AARs to your project is to pull them from JCenter. Simply add JCenter to your build script, and then add the SDK package as dependencies. Alternatively, you can build and publish the AARs yourself (see steps in the next section).
+The easiest way to add the Community Android SDK AARs to your project is to pull them from JCenter. Simply add JCenter to your build script, and then add the SDK package as a dependency. Alternatively, you can build and publish the AARs yourself. (We provide steps for this in the next section).
   
 **To add JCenter to the build script:**
 
@@ -74,11 +74,13 @@ allprojects {
 
 ## Add the Community Android SDK packages as dependencies
 
-1. In Android Studio, open the `build.gradle` file for your module.
-1. Add the following libraries as dependencies:
+In Android Studio, open the `build.gradle` file for your module.
+
+Add the following libraries as dependencies:
     * `compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'`
     * `compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0'` (Optional. Only required if you will use the Support UI library.)
-1. It should look like this:
+
+The entry should look like this:
     ```gradle
     dependencies {
         compile fileTree(dir: 'libs', include: ['*.jar'])
@@ -91,7 +93,8 @@ allprojects {
         androidTestCompile 'com.android.support.test:runner:0.5'
     }
     ```
-1. Continue with [Initialize the SDK](#initialize-the-sdk).
+
+Continue with [Initializing the SDK](#initializing-the-sdk).
  
 # Build the Core SDK manually
 
@@ -143,44 +146,16 @@ These steps are an alternative to pulling the Core SDK and Support UI packages f
     * compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'
     * compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0' (Optional. Only required if you will use the Support UI library.)
 1. Open a terminal and run this task to publish the AARs into the repository: `./gradlew clean assembleRelease uploadArchives`
-1. Continue with the steps in [Initialize the SDK](#initialize-the-sdk).
+1. Continue with the steps in [Initializing the SDK](#initializing-the-sdk).
 
-# Initialize the SDK
-Earlier, we generated an API app key and secret in Community Admin. We need to pass these credentials to make the SDK available to your app. This is required to use our core features and our Support UI components.
+# Initializing the SDK
+In [Getting app credentials](#getting-app-credentials), we generated a client ID and secret in Community Admin. We need to pass these credentials during app initialization to make the SDK available to your app. This is required to use our core features and our Support UI components.
 
 Initialization steps include:
 * [Adding your credentials](#adding-your-credentials)
 * [Adding initialization code](#adding-initialization-code)
 
-## Adding your credentials
-Add the client ID, client secret, tenant ID, and API proxy host name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you [initialize the SDK](#initialize-the-sdk).
-
-```xml
-<string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
-<string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
-<string name="communityURL">PLACE YOUR COMMUNITY URL HERE</string>
-<string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
-<string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
-```
-
-## Adding initialization code
-Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. To initialize the SDK, use the following snippet in the Main Activity (or wherever other app dependencies are initialized). 
-
-This example shows initialization for communities using Lithium Registration (our basic username/password authentication method). See [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for more details.
-
-```java
-try {
- LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
- .setClientKey(getString(R.string.clientId))
- .setClientSecret(getString(R.string.clientSecret))
- .setCommunityUri(getString(R.string.communityURL))
- .setTenantId(getString(R.string.communityTenantId))
- .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
- LiSDKManager.init(this, liAppCredentials);
-} catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
- Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
-} }
-```
+We describe these steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK). Follow the instructions there, and then return to this guide.
 
 # Start your project
 Click **Run** to build your project.
