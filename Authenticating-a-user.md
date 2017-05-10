@@ -5,8 +5,9 @@ As we describe in [Getting Started with the Community Android SDK](https://githu
 This guide includes:
 * [Lithium registration](#lithium-registration)
 * [Authentication options](#authentication-options)
-* [User authentication with SDK Core](#user-authentication-with-sdk-core)
-* [User authentication with SDK Support UI](#user-authentication-with-sdk-support-ui)
+* [Authentication utility methods](#authentication-utility-methods)
+* [Authenticate with SDK Support UI](#authenticate-with-the-support-ui)
+* [Authenticate with SDK Core](#authenticate-with-sdk-core)
 
 ## Authentication options
 The Community Android SDK supports the following user authentication options:
