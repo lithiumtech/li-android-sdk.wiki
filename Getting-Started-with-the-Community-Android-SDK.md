@@ -152,9 +152,8 @@ These steps are an alternative to pulling the Core SDK and Support UI packages f
 In [Getting app credentials](#getting-app-credentials), we generated a client ID and secret in Community Admin. We need to pass these credentials during app initialization to make the SDK available to your app. This is required to use our core features and our Support UI components.
 
 Initialization steps include:
-* [Adding your credentials](#adding-your-credentials)
-* [Adding initialization code](#adding-initialization-code)
-
+* Adding your credentials
+* Adding initialization code
 We describe these steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK). Follow the instructions there, and then return to this guide.
 
 # Start your project
