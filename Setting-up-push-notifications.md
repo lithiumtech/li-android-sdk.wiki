@@ -10,7 +10,7 @@ This guide assumes:
 This guide includes the following: 
 
 * [Linking Firebase to Lithium Community](#linking-firebase-to-lithium-community)
-* [Registering your native app with Community](#registering-you-native-app-with-community)
+* [Registering your native app with Community](#registering-your-native-app-with-community)
 * [Customizing the notification layout](#customizing-the-notification-layout) 
 
 # Linking Firebase to Lithium Community
