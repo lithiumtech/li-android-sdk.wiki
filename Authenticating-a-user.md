@@ -4,12 +4,12 @@ As we describe in [Getting Started with the Community Android SDK](https://githu
 
 This guide includes:
 * [Lithium registration](#lithium-registration)
-* [Authentication options](#authentication-options)
+* [About authentication options](#about-authentication-options)
 * [Authentication utility methods](#authentication-utility-methods)
 * [Authenticate with SDK Support UI](#authenticate-with-the-support-ui)
 * [Authenticate with SDK Core](#authenticate-with-sdk-core)
 
-## Authentication options
+## About authentication options
 The Community Android SDK supports the following user authentication options:
 * [Lithium registration](#lithium-registration)
 * [LithiumSSO token authentication](#lithiumsso-token-authentication)
