@@ -1,5 +1,4 @@
-
-The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) and custom API providers to interact with the Community API.
+The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference) and custom API providers to interact with the Community API.
 
 This page provides information about:
 * [The SDK packages](#packages)
@@ -12,7 +11,7 @@ The SDK includes an optional [Support UI library](https://github.com/lithiumtech
 
 For advanced integration scenarios, you can use the SDK to interact with the Lithium [Community API v1 & v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=docportalhome).
 
-The Lithium Community Android SDK supports Lithium Registration, LithiumSSO, and custom SSO [authentication](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) implementations. See the Community [Authentication guides](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on our Developer Documentation Portal for information about authentication options.
+The Lithium Community Android SDK supports Lithium Registration, LithiumSSO, and custom SSO [authentication](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user) implementations. See the Community [Authentication guides](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on our Developer Documentation Portal for information about authentication options.
 
 ## Packages
 The Community Android SDK includes both a core SDK library and the optional Support UI components package described above. How you use these libraries will depend on the goals of your application.
@@ -23,10 +22,10 @@ The `li-android-sdk-ui` Support UI package provides a general support experience
 
 | Package | Provides |
 | ------- | -------- |
-| li-android-sdk-core | Authentication<br>API Providers<br>Custom API Providers<br>Push Notification Support (Firebase GCM) |
+| li-android-sdk-core | Authentication<br>Inialization<br>API Providers<br>Custom API Providers<br>Push Notification Support (Firebase GCM) |
 | li-android-sdk-ui (optional)  | User and Subscriptions activities<br>Message List activity<br>Browse Navigation activity<br>Message View activity<br>Message Post activity<br>Keyword Search and Search Results activity<br>UI Components fragments |
 
-The SDK is written in Java, and is designed to bring Lithium Community functionality to your Android applications.
+The SDK is written in Java and is designed to bring Lithium Community functionality to your Android applications.
 
 ## Compatibility
 The Community Android SDK packages are compatible with Android API level 19 (4.4) and above.
@@ -44,9 +43,10 @@ The [Community Android SDK reference application](https://github.com/lithiumtech
 ## Documentation and resources
 
 * [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK) - provides a quick start for using the li-android-core-sdk package and an introduction to the Support UI components
-* [Community Android SDK providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers) - provides reference material for our providers and examples for using, customizing, and creating your own providers
-* [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) - describes the authentication options supported with the SDK
-* [Connecting Firebase Cloud Messaging](https://github.com/lithiumtech/li-android-sdk-core/wiki/Connecting-Firebase-Cloud-Messaging) - provides instructions for setting up push notifications for your Community integration
+* [Community Android SDK API reference](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference) - provides reference material for our provider and utility methods, and examples for using, customizing, and creating your own providers
+* [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) - provides initialization examples
+* [Authenticating a user](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user) - describes the authentication options supported by the SDK
+* [Setting up push notifications](https://github.com/lithiumtech/li-android-sdk-core/wiki/Setting-up-push-notifications) - provides instructions for setting up push notifications for your Community integration
 * [Tutorials](https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials) - provides tutorials on working with the API providers
 * [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/)
 
