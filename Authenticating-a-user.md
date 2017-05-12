@@ -11,6 +11,7 @@ As we describe in [Getting Started with the Community Android SDK](https://githu
 The Community Android SDK supports the following user authentication options:
 * [Lithium Registration](#lithium-registration)
 * [LithiumSSO token authentication](#lithiumsso-token-authentication)
+* Custom SSO - Contact Lithium Services for custom SSO integrations
 
 ### Lithium Registration 
 Lithium Registration is the most basic authentication method. It is configured in Community Admin.
