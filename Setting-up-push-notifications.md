@@ -5,6 +5,7 @@ This guide assumes:
 
 * You already have a Firebase project for your native Android app
 * You have connected the Firebase Console to Play Store Console
+* You have contacted Lithium via [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to request push notification configuration
 * You have created your app configuration in Community Admin (See [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK#getting-app-credentials))
 
 This guide includes the following: 
