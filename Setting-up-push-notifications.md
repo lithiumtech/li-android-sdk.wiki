@@ -10,9 +10,13 @@ This guide assumes:
 
 This guide includes the following: 
 
+* [Requesting push notification configuration](#requesting-push-notification-configuration)
 * [Linking Firebase to Lithium Community](#linking-firebase-to-lithium-community)
 * [Registering your native app with Community](#registering-your-native-app-with-community)
 * [Customizing the notification layout](#customizing-the-notification-layout) 
+
+# Requesting push notification configuration
+To enabling push notifications, Lithium must perform certain configuration tasks. Before starting push notification tasks in this guide, send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) requesting push notification enablement. 
 
 # Linking Firebase to Lithium Community
 This section describes how to create the bridge between Firebase and your Community application so that Firebase directs notifications from Community to your native app. You'll need to generate a server key in Firebase, and add that server key to Community Admin.
