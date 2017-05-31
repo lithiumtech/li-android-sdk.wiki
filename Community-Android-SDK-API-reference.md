@@ -360,7 +360,7 @@ Returns `LiSubscriptions`
 
 # About the data models
 
-For GET and POST requests provided with the general API providers, there are pre-defined data models for getting the data or creating the required request body. Below are the details of different models:
+There are pre-defined data models for getting data and creating a request body. Below are the details of different models:
 
 ## GET Models
 
@@ -375,7 +375,7 @@ For GET and POST requests provided with the general API providers, there are pre
 | LiUserContext         | This model maps to the Community API v2 [user-context](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
 
 
-## POST Models
+## POST/PUT Models
 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
@@ -554,7 +554,7 @@ These are the clients you can customize:
 * LI_MARK_TOPIC_POST_CLIENT
 
 # Creating custom API providers
-Our custom GET and POST providers enable you to make custom LIQL queries (when using GET) and send custom request bodies (when using POST).
+Our custom GET, POST, and PUT providers enable you to make custom LIQL queries (when using GET) and send custom request bodies (when using POST and PUT).
 
 **Note:** In the API and this document, the terms *custom* and *generic* are synonymous.
 
