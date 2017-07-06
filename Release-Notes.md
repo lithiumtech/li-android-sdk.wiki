@@ -1,3 +1,36 @@
+# Version 1.1.3
+* Set the client app name during initialization.
+
+  You now set the Client App Name during initialization. Pass the Display Name defined for the app in the **Display Name** field in the **Community Admin > System > API Apps** tab. If you do not pass the Client App name passed during initialization, it defaults to _communityId_-sdk.
+
+  Initialization now looks like this:
+
+  ```java
+  try {
+      LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
+              .setClientKey(getString(R.string.clientId))
+              .setClientSecret(getString(R.string.clientSecret))
+              .setCommunityUri(getString(R.string.communityURL))
+              .setTenantId(getString(R.string.communityTenantId))
+              .setApiProxyHost(getString(R.string.apiProxyHostname))
+              .setClientAppName(getString(R.string.clientAppName)
+              .build();
+      LiSDKManager.init(this, liAppCredentials);
+  } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
+      Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
+  }
+  ```
+
+  Define the name in `/res/values/strings`.
+  ```xml
+  <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
+  <string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
+  <string name="communityURL">PLACE YOUR COMMUNITY URL HERE</string>
+  <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
+  <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
+  <string name="clientAppName">PLACE CLIENT APP NAME HERE</string>
+  ```
+
 # Version 1.1.0
 * Anonymous browsing support
 
