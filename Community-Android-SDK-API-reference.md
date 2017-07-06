@@ -407,9 +407,8 @@ articlesClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
      List<LiBaseModel> response = articlesResponse.getResponse();
      // Getting an element from the list
      LiBaseModel clientResponseModel = response.get(0);
-     final LiMessage item = ((LiBaseMessageModel)
      // Casting to LiMessage model
-     clientResponseModel).getLiMessage();
+     final LiMessage item = ((LiBaseMessageModel) clientResponseModel).getLiMessage();
 
     }
     @Override
