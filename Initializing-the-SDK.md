@@ -8,7 +8,7 @@ Initialization steps include:
 * Adding initialization code
 
 # Adding your credentials
-Add the client ID, client secret, tenant ID, and API proxy host name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
+Add the client ID, client secret, tenant ID, API proxy host name, and app display name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
 
 ```xml
 <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
@@ -16,6 +16,7 @@ Add the client ID, client secret, tenant ID, and API proxy host name listed in *
 <string name="communityURL">PLACE YOUR COMMUNITY URL HERE</string>
 <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
 <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
+<string name="apiProxyHostname">PLACE CLIENT APP NAME HERE</string>
 ```
 
 # Adding initialization code
@@ -23,16 +24,20 @@ Every app that uses the Community Android SDK must initialize the SDK using `LiA
 
 Here is an example of app initialization. It sets the client ID, secret, Community URL, tenant ID, and API proxy host on the `LiAppCredentials` builder. To initialize the SDK, would use something like the following snippet in the Main Activity or wherever other app dependencies are initialized.
 
+**Note:** If you do not pass the Client App Name during initialization, it defaults to communityId-sdk.
+
 ```java
 try {
- LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
- .setClientKey(getString(R.string.clientId))
- .setClientSecret(getString(R.string.clientSecret))
- .setCommunityUri(getString(R.string.communityURL))
- .setTenantId(getString(R.string.communityTenantId))
- .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
- LiSDKManager.init(this, liAppCredentials);
+    LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
+            .setClientKey(getString(R.string.clientId))
+            .setClientSecret(getString(R.string.clientSecret))
+            .setCommunityUri(getString(R.string.communityURL))
+            .setTenantId(getString(R.string.communityTenantId))
+            .setApiProxyHost(getString(R.string.apiProxyHostname))
+            .setClientAppName(getString(R.string.clientAppName)
+            .build();
+    LiSDKManager.init(this, liAppCredentials);
 } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
- Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
-} }
+    Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
+}
 ```
