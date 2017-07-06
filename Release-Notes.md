@@ -1,7 +1,7 @@
 # Version 1.1.3
 * Set the client app name during initialization.
 
-  You now set the Client App Name during initialization. Pass the Display Name defined for the app in the **Display Name** field in the **Community Admin > System > API Apps** tab. If you do not pass the Client App name passed during initialization, it defaults to _communityId_-sdk.
+  You now set the Client App Name during initialization. Pass the Display Name defined for the app in the **Display Name** field in the **Community Admin > System > API Apps** tab. If you do not pass the Client App Name during initialization, it defaults to _communityId_-sdk.
 
   Initialization now looks like this:
 
