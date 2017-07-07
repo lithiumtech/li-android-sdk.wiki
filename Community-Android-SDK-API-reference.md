@@ -563,6 +563,7 @@ Our custom providers include:
 * getGenericPostClient(LiClientRequestParams liClientRequestParams)
 * getGenericPutClient(LiClientRequestParams liClientRequestParams)
 * getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams)
+* getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams)
 
 
 ## getGenericPostClient(LiClientRequestParams liClientRequestParams)
@@ -680,6 +681,7 @@ genericClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
 ```
 
 ## getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams) 
+**Added 1.1.1**
 
 There are three options to create the client request parameters
 
