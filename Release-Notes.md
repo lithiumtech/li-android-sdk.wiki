@@ -1,6 +1,6 @@
 This document includes a change log for the `li-android-sdk-core` package.
 
-* [Version 1.1.3](#version-1.1.3)
+* [Version 1.1.3](#version-1-1-3)
 * [Version 1.1.2](#version-1.1.2)
 * [Version 1.1.1](#version-1.1.1)
 * [Version 1.1.0](#version-1.1.0)
