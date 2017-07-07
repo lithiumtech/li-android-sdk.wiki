@@ -564,6 +564,7 @@ Our custom providers include:
 * getGenericPutClient(LiClientRequestParams liClientRequestParams)
 * getGenericLiqlGetClient(LiClientRequestParams liClientRequestParams)
 
+
 ## getGenericPostClient(LiClientRequestParams liClientRequestParams)
 Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`. 
 
@@ -675,5 +676,73 @@ genericClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
     public void onError(Exception e) {
 		//Handle error
     }
+});
+```
+
+## getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams) 
+
+There are three options to create the client request parameters
+
+  * Passing these parameters to the client request parameters object:
+    * Context
+    * CollectionType (MESSAGE or SUBSCRIPTION)
+    * the ID of the collectionType (messageId or subscriptionId)
+    * the sub-resource path (e.g. “/kudos”)
+    
+     This example removes a kudo from the specified message:
+ 
+    ```java
+    LiClientRequestParams.LiGenericDeleteClientRequestParams liGenericDeleteClientRequestParams = new 
+    LiClientRequestParams.LiGenericDeleteClientRequestParams(liClientRequestParams.getContext(), CollectionsType.MESSAGE, messageId, "/kudos");
+    ```
+ 
+  * Passing these parameters to the client request parameters object:
+    * Context
+    * CollectionType (MESSAGE or SUBSCRIPTION)
+    * the ID of the collectionType (messageId or subscriptionId)
+    * a map of request parameters, for example
+         `Map<String, String> requestParams = new HashMap<>();`
+         `requestParams.put("delete_message.include_replies", "true");`
+ 
+    ```java 
+    LiClientRequestParams.LiGenericDeleteClientRequestParams  liGenericDeleteClientRequestParams = new 
+    LiClientRequestParams.LiGenericDeleteClientRequestParams(liClientRequestParams.getContext(), CollectionsType.MESSAGE, 
+    messageId, requestParams);```
+ 
+  * Passing these parameters to the params object
+
+    * Context
+    * CollectionType (MESSAGE or SUBSCRIPTION)
+    * the ID of the collectionType (messageId or subscriptionId)
+    * the sub-resource path (e.g. “/kudos”) 
+    * a map of request parameters
+ 
+  ```java
+  LiClientRequestParams.LiGenericDeleteClientRequestParams  liGenericDeleteClientRequestParams = new 
+  LiClientRequestParams.LiGenericDeleteClientRequestParams(liClientRequestParams.getContext(), CollectionsType.MESSAGE, messageId, “/kudos”, requestParams);
+  ```
+
+Here is a working example.
+
+```java
+LiBaseDeleteClient liBaseDeleteClient = (LiBaseDeleteClient) getGenericQueryDeleteClient(liGenericDeleteClientRequestParams);
+liBaseDeleteClient.processAsync() {
+    new LiAsyncRequestCallback<LiDeleteClientResponse>() {
+            @Override
+            public void onSuccess(LiBaseRestRequest request, LiDeleteClientResponse response) throws LiRestResponseException {
+                LiBaseResponse deleteResponse = response.getResponse();
+                if (deleteResponse.getHttpCode()  == LiSDKConstants.HTTP_CODE_SUCCESSFUL) {
+                   // Handle successful delete
+                }
+                else {
+                    // Handle response errors
+                }
+            }
+
+            @Override
+            public void onError(Exception exception) {
+                // Handle exceptions
+            }
+        }
 });
 ```
