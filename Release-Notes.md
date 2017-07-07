@@ -45,6 +45,7 @@ Minor bug fixes and UI changes
 * Customer delete provider
   We added a new API provider to perform custom Delete actions 
   `getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams)`
+  For details, see the _Creating custom API providers_ section in <a href = "https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference#creating-custom-api-providers">Community Android SDK API reference</a>. 
 
 # Version 1.1.0
 * Anonymous browsing support
