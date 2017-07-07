@@ -6,6 +6,7 @@
 * [Setting up push notifications][pushnotifications]
 * [API reference][apireference]
 * [Tutorials][tutorials]
+* [Community primer][communityprimer]
 * [Release Notes][releasenotes]
 
 [home]: https://github.com/lithiumtech/li-android-sdk-core/wiki
@@ -15,4 +16,5 @@
 [pushnotifications]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Setting-up-push-notifications
 [apireference]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference
 [tutorials]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials
+[communityprimer]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-primer
 [releasenotes]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Release-Notes
