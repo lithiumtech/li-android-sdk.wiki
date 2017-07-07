@@ -1,3 +1,10 @@
+This document includes a change log for the `li-android-sdk-core` package.
+
+* [Version 1.1.3](#version-1.1.3)
+* [Version 1.1.2](#version-1.1.2)
+* [Version 1.1.1](#version-1.1.1)
+* [Version 1.1.0](#version-1.1.0)
+
 # Version 1.1.3
 * Set the client app name during initialization.
 
@@ -30,6 +37,14 @@
   <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
   <string name="clientAppName">PLACE CLIENT APP NAME HERE</string>
   ```
+
+# Version 1.1.2
+Minor bug fixes and UI changes
+
+# Version 1.1.1
+* Customer delete provider
+  We added a new API provider to perform custom Delete actions 
+  `getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams)`
 
 # Version 1.1.0
 * Anonymous browsing support
