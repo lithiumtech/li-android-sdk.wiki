@@ -166,7 +166,7 @@ Returns `LiBrowse`
 ### getUploadImageClient(LiClientRequestParams liClientRequestParams)
 Uploads an image to Community on behalf of the current user into the user's public album. 
 
-Create parameters with `LiUploadImageClientRequestParams(Context context, String title, String description, String imageName, String path)`. Takes `context`, `description`, `title`, and `path` (to the image) as parameters. 
+Create parameters with `LiUploadImageClientRequestParams(Context context, String title, String description, String imageName, String path)`. Takes `context`, `description`, `title`, `imageName`, and `path` (to the image) as parameters. Note that the image filename (`imageName`) and absolute path (`path`) parameter values must be the same. 
 
 Uses `LiUploadImageModel` to build request body. The model is converted to a `JsonObject`, which is then used in the POST call.
 
