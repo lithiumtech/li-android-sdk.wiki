@@ -234,7 +234,7 @@ To create a reply, we use `LiClientManager.getCreateReplyClient`. We’re passin
 // Build the request parameters
 LiClientRequestParams liClientRequestParams = new
                       LiClientRequestParams.LiCreateReplyClientRequestParams(getContext(),
-                      askQuestionBodyText, selectedMessageId, selectedImageId,
+                      askQuestionBodyText, selectedMessageSubject, selectedMessageId, selectedImageId,
                       selectedImageName);
 // Create the client
 LiClient replyMessageClient = LiClientManager.getCreateReplyClient(liClientRequestParams);
