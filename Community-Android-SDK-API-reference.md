@@ -32,13 +32,13 @@ Used to initialize the SDK. See an example of initialization in [Initializing th
 Returns `LiSDKManager`
 
 ### isUserLoggedIn()
-**Added version 1.1.0**
+**Added 1.1.0**
 
 Used to check whether a user is logged in or not. 
 
 Returns a boolean 
 ### isEnvironmentInitialized()
-**Added version 1.1.0**
+**Added 1.1.0**
 
 Confirms whether or not the SDK is initialized. 
 
@@ -302,7 +302,7 @@ Create parameters with one of the following:
 
 `LiPostSubscriptionParams(Context context, LiBaseModel target)`.  Takes `context` and `target` as parameters. `target` is the LiBaseModel for subscription target -- a message or board. If `LiBaseModel` is not available, pass the target ID and target type using the constructor below. 
 
-**Added version 1.2.0**
+**Added 1.2.0**
 `LiPostSubscriptionParams(Context context, String targetId, String targetType)`. Takes `context`, `targetId`, and `targetType` as parameters. Use this constructor if you do not have LiBaseModel available. The `targetId` is either a meessage ID or a board ID. The `targetType` is either `message` or `board`.
 
 ### getUnKudoClient(LiClientRequestParams liClientRequestParams) 
