@@ -1,9 +1,20 @@
 This document includes a change log for the `li-android-sdk-core` package.
 
-* [Version 1.1.3](#version-1-1-3)
+* [Version 1.2.0](#version-1.2.0)
+* [Version 1.1.3](#version-1.1.3)
 * [Version 1.1.2](#version-1.1.2)
 * [Version 1.1.1](#version-1.1.1)
 * [Version 1.1.0](#version-1.1.0)
+
+# Version 1.2.0
+
+* Device token ID for notification registration now passed when initiating the login flow
+  
+  Prior to 1.2.0, the SDK supported subscription notifications only through Firebase Cloud Messaging. We now enable customers to use other subscription notification services if desired. To use Lithium and Firebase for subscription notifications, developers now register a device for notification when initiating the login flow. Customer not using Firebase, do not pass a device token. See details in [Authenticating a user](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user/_edit#how-to-authenticate).    
+
+* New parameter constructor for `LiPostSubscriptionParams`
+
+  We added a second constructor to build parameters passed to the `getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)` provider. Our original constructor required `LiBaseModel`, which is not always available. Our new constructor takes the subscription target ID and type. See details in Javadoc for [LiClientRequestParams.LiPostSubscriptionParams](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/model/request/LiClientRequestParams.LiPostSubscriptionParams.html) for complete details. 
 
 # Version 1.1.3
 * Set the client app name during initialization.
