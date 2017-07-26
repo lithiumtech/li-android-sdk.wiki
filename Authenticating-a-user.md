@@ -32,21 +32,49 @@ The SDK includes the following utility method on [`LiSDKManager`](https://lithiu
 The Support UI login flow with Lithium Registration takes the user to the `LiLoginActivity` (`li_login_activity.xml)` where he or she enters a user name and password. When using SSO with the Support UI, authentication occurs in the background.
 
 ## How to authenticate
-You initiate the authentication/login flow using one of the following methods on `LiSDKManager`:
 
+You initiate the authentication/login flow using one of the `initLoginFlow` methods on `LiSDKManager`. If your community uses SSO, be sure to use a method that takes the SSO token.
+
+When using Firebase Cloud Messaging, you must pass the device token ID used to register that device for notification. Do not pass a device token ID if using any other notification service -- Lithium will simply register the subscription event and your subscription service will handle the notification.
+
+When using Firebase Cloud Messaging, authenticate using one of the following:
+* [`initLoginFlow(android.content.Context context, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+* [`initLoginFlow(android.content.Context context, java.lang.String ssoToken, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+
+
+When using any other subscription notification service, authenticate using one of these:
 * [`initLoginFlow(android.content.Context context)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 * [`initLoginFlow(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 
 The Core SDK and Support UI libraries use the same `initLoginFlow` methods.
 
-When using Lithium Registration, initiate this authentication flow with the following, passing the Android context like this:
+### Lithium Registration examples
+When using Lithium Registration, but not using Firebase for subscription notification, initiate the authentication flow like this:
 
 ```
 LiSDKManager.getInstance().initLoginFlow(this);
 ```
+When using Lithium Registration along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
 
-When using LithiumSSO, pass the SSO token generated using the instructions in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview), along wiht the Android context  like this: 
+``` LiSDKManager.getInstance().initLoginFlow(this, new LiDeviceTokenProvider() { 
+                @Override 
+                public String getDeviceId() { 
+                    return FirebaseInstanceId.getInstance().getToken(); 
+                } 
+            }); 
+``` 
+### LithiumSSO examples
+When using LithiumSSO, but not using Firebase for subscription notification, simply pass the SSO token generated using the instructions in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview), along with the Android context  like this: 
 
 ```
 LiSDKManager.getInstance().initLoginFlow(this, "<SSO Token>");
 ```
+When using LithiumSSO along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
+ ``` 
+        LiSDKManager.getInstance().initLoginFlow(this, "<SSO_TOKEN>", new LiDeviceTokenProvider() { 
+                @Override 
+                public String getDeviceId() { 
+                    return FirebaseInstanceId.getInstance().getToken(); 
+                } 
+            }); 
+``` 
