@@ -24,7 +24,7 @@ When creating app credentials in Community Admin, you can also configure:
 
 * Which discussion styles to support when using the Community Android SDK Support UI 
 * The response limit for messages returned by LiQL queries used with the Support UI components
-* Your notification provider and provider key - we currently support [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging)
+* Your notification provider and provider key, if using [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging)
 
 **Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) for complete instructions.)
 
@@ -37,8 +37,8 @@ When creating app credentials in Community Admin, you can also configure:
     This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL, appended with "://oauth2callback".  For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
 1. (Optional) By default, Support UI components for both forums and blogs are added when you create the app. If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
 1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is reflected in the Support UI components. This setting does not affect our [API Providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference).
-1. (Optional) If using a push notification server, select the **Push Notification Adapter** type you are using.
-1. (Optional) If using a push notification server, add your **Push Notification Server Key**. 
+1. (Optional) If using Firebase Cloud Messaging, select the **Push Notification Adapter** type you are using.
+1. (Optional) If using Firebase Cloud Messaging, add your **Push Notification Server Key**. 
 1. Click **Save**.
 
 Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy host, and Community URL are listed next to the app entry. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
@@ -87,7 +87,6 @@ The entry should look like this:
  
         compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'
         compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0'
-        compile 'com.google.firebase:firebase-messaging:10.0.1'
         testCompile 'junit:junit:4.12'
         androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2.2'
         androidTestCompile 'com.android.support.test:runner:0.5'
