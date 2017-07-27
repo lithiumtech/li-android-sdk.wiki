@@ -56,7 +56,8 @@ LiSDKManager.getInstance().initLoginFlow(this);
 ```
 When using Lithium Registration along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
 
-``` LiSDKManager.getInstance().initLoginFlow(this, new LiDeviceTokenProvider() { 
+``` 
+    LiSDKManager.getInstance().initLoginFlow(this, new LiDeviceTokenProvider() { 
                 @Override 
                 public String getDeviceId() { 
                     return FirebaseInstanceId.getInstance().getToken(); 
