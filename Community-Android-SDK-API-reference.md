@@ -378,7 +378,7 @@ There are pre-defined data models for getting data and creating a request body. 
 | LiSearch              | This model provides a one-to-one mapping with the `LiMessage model` within search results. |
 | LiSubscriptions       | This model maps to the Community API v2 subscriptions resource. This is used to store details of all the messages a user is subscribed to.
 | LiUser                | This model maps to the Community API v2 [users](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=users) resource. It is used to store all details of a user. |
-| LiUserContext         | This model maps to the Community API v2 [user-context](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
+| LiUserContext         | This model maps to the Community API v2 [user_context](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
 
 
 ## POST/PUT Models
