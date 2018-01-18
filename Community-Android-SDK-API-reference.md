@@ -19,6 +19,7 @@ The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/li-android
 * [Initialization methods](#initialization-methods)
      * init(android.content.Context context, LiAppCredentials liAppCredentials)
      * isEnvironmentInitialized()
+     * syncWithCommunity(final Context context)
 * [Authentication methods](authentication-methods)
     * initLoginFlow(android.content.Context context)
     * initLoginFlow(android.content.Context context, java.lang.String ssoToken)
@@ -43,6 +44,12 @@ Returns a boolean
 Confirms whether or not the SDK is initialized. 
 
 Returns a boolean
+### syncWithCommunity(final Context context)
+**Added 1.2.5**
+
+Syncs the app with the Community server. Call this _after_ `init(android.content.Context context, LiAppCredentials liAppCredentials)`, but _before_ any REST call made to the parent app. See an example in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occured as part of initialization.
+
+This method does not return anything.
 
 ## Authentication methods
 ### initLoginFlow(android.content.Context context)
