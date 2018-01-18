@@ -6,6 +6,7 @@ The SDK includes the following utility method on `LiSDKManager` for initializati
 Initialization steps include:
 * Adding your credentials
 * Adding initialization code
+* Syncing the app with the Community 
 
 # Adding your credentials
 Add the client ID, client secret, tenant ID, API proxy host name, and app display name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
@@ -24,7 +25,7 @@ Every app that uses the Community Android SDK must initialize the SDK using `LiA
 
 Here is an example of app initialization. It sets the client ID, secret, Community URL, tenant ID, and API proxy host on the `LiAppCredentials` builder. To initialize the SDK, would use something like the following snippet in the Main Activity or wherever other app dependencies are initialized.
 
-**Note:** If you do not pass the Client App Name during initialization, it defaults to communityId-sdk.
+**Note:** If you do not pass the Client App Name during initialization, it defaults to `communityId-sdk`.
 
 ```java
 try {
@@ -41,3 +42,10 @@ try {
     Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
 }
 ```
+Finally, at some point after initialization and before making any REST calls (to the Community API?), you’ll need to sync with the Community server using:
+ 
+`LiSDKManager.getInstance().syncWithCommunity(this);`
+ 
+You can do this directly after initialization or in a different part of the app.
+
+**Note:** If you are using a Community Andriod SDK version earlier than  1.2.5, synching with the Community is done as part of initialization and calling `syncWithCommunity()` is not required.
