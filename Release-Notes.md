@@ -1,10 +1,18 @@
 This document includes a change log for the `li-android-sdk-core` package.
 
+* [Version 1.2.5](#version-1.2.5)
 * [Version 1.2.0](#version-1.2.0)
 * [Version 1.1.3](#version-1.1.3)
 * [Version 1.1.2](#version-1.1.2)
 * [Version 1.1.1](#version-1.1.1)
 * [Version 1.1.0](#version-1.1.0)
+
+# Version 1.2.5
+* We have decoupled SDK initialization from synching the Android app with the Community server. Previously, the app synched with Community as part of `LiSDKManager init(android.content.Context context, LiAppCredentials liAppCredentials)`.
+ 
+    As of 1.2.5, you now sync the app with the community _after_ initialization but _before_ making any Community REST API calls using `LiSDKManager.getInstance().syncWithCommunity(context Context)` either directly after initialization or in a different part of the app.
+ 
+    To sync the app, make the following call: `LiSDKManager.getInstance().syncWithCommunity(this);`
 
 # Version 1.2.0
 
