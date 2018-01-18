@@ -4,12 +4,12 @@ The SDK includes the following utility method on `LiSDKManager` for initializati
 * `LiSDKManager.isEnvironmentInitialized()` - Check whether the SDK has been initialized
 
 Initialization steps include:
-* Adding your credentials
-* Adding initialization code
-* Syncing the app with the Community 
+* [Adding your credentials](#adding-your-credentials)
+* [Adding initialization code](#adding-initialization-code)
+* [Syncing the app with Community](#syncing-the-app-with-community)
 
 # Adding your credentials
-Add the client ID, client secret, tenant ID, API proxy host name, and app display name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
+Add the client ID, client secret, tenant ID, API proxy hostname, and app display name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
 
 ```xml
 <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
@@ -42,7 +42,10 @@ try {
     Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
 }
 ```
-Finally, at some point after initialization and before making any REST calls (to the Community API?), you’ll need to sync with the Community server using:
+
+# Syncing the app with Community
+
+At some point after initialization and before making any REST calls (to the Community API?), you’ll need to sync with the Community server using:
  
 `LiSDKManager.getInstance().syncWithCommunity(this);`
  
