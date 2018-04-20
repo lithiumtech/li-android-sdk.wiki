@@ -5,6 +5,7 @@ The SDK includes the following utility method on `LiSDKManager` for initializati
 * `LiSDKManager.isInitialized()` - To check if the the SDK is initialized correctly
 
 Initialization steps include:
+
 * [Adding your credentials](#adding-your-credentials)
 * [Adding initialization code](#adding-initialization-code)
 * [Syncing the app with Community](#syncing-the-app-with-community)
