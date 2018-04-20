@@ -79,7 +79,7 @@ Syncs the default settings of the SDK with the Community. Call this _after_ [ini
 
 ## Authentication methods
 
-### initLoginFlow(android.content.Context context)
+### initLoginFlow(Context)
 
 Initializes a login flow using Lithium Registration. Takes `context` as a parameter.
 
@@ -815,10 +815,9 @@ liBaseDeleteClient.processAsync(new LiAsyncRequestCallback<LiDeleteClientRespons
         }
     }
 
-        @Override
-        public void onError(Exception exception) {
+    @Override
+    public void onError(Exception exception) {
             // Handle exceptions
-        }
     }
 });
 ```
