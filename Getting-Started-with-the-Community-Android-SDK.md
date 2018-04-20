@@ -158,8 +158,8 @@ These steps are an alternative to pulling the Core SDK and Support UI packages f
         }
         ```
 5. Add the following dependencies to your module-level `build.gradle`:
-    * compile 'lithium.community.android.sdk:li-android-sdk-core:1.3.0'
-    * compile 'lithium.community.android.sdk:li-android-sdk-ui:1.3.0' (Optional. Only required if you will use the Support UI library.)
+    * compile `lithium.community.android.sdk:li-android-sdk-core:1.3.0`
+    * compile `lithium.community.android.sdk:li-android-sdk-ui:1.3.0` (Optional. Only required if you will use the Support UI library.)
 6. Open a terminal and run this task to publish the AARs into the repository: `./gradlew clean assembleRelease uploadArchives`
 7. Continue with the steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
 
