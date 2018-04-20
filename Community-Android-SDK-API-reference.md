@@ -31,13 +31,13 @@ The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/li-android
 
 ## Initialization methods
 
-### `initialize(Context, LiAppCredentials): Void`
+### `initialize(Context, LiAppCredentials): void`
 
 _Since 1.3.0_
 
 Initializes the SDK. If the initialization is successful `getInstance()` will return an initialized SDK Manager. This function may or may not create a new instance or reinitialize the SDK Manager with subsequent calls.
 
-### `init(Context, LiAppCredentials)`
+### `init(Context, LiAppCredentials): LiSDKManager`
 
 **Deprecated since v1.3.0 use [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void) instead**
 
@@ -71,7 +71,7 @@ Confirms whether or not the SDK is initialized.
 
 Returns a boolean
 
-### `syncWithCommunity(Context): Void`
+### `syncWithCommunity(Context): void`
 
 _Since 1.2.5_
 
