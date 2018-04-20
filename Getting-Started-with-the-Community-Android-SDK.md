@@ -94,16 +94,16 @@ allprojects {
 In Android Studio, open the `build.gradle` file for your module.
 
 Add the following libraries as dependencies:
-    * `compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'`
-    * `compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0'` (Optional. Only required if you will use the Support UI library.)
+    * `compile 'lithium.community.android.sdk:li-android-sdk-core:1.3.0'`
+    * `compile 'lithium.community.android.sdk:li-android-sdk-ui:1.3.0'` (Optional. Only required if you will use the Support UI library.)
 
 The entry should look like this:
     ```gradle
     dependencies {
         compile fileTree(dir: 'libs', include: ['*.jar'])
  
-        compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'
-        compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0'
+        compile 'lithium.community.android.sdk:li-android-sdk-core:1.3.0' // add core SDK
+        compile 'lithium.community.android.sdk:li-android-sdk-ui:1.3.0' // add UI SDK
         testCompile 'junit:junit:4.12'
         androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2.2'
         androidTestCompile 'com.android.support.test:runner:0.5'
