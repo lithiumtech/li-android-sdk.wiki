@@ -10,7 +10,8 @@ Initialization steps include:
 * [Syncing the app with Community](#syncing-the-app-with-community)
 
 # Adding your credentials
-Add the client ID, client secret, tenant ID, API proxy hostname, and app display name listed in **Community Admin > System > API Apps** to `/res/values/strings`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
+
+Add the credentials listed in **Community Admin > System > API Apps** to `/res/values/strings.xml`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
 
 ```xml
 <string name="clientAppName">CommunityApiAppNameHere</string>
@@ -33,7 +34,8 @@ try {
             getString(R.string.clientSecret),
             getString(R.string.communityTenantId),
             getString(R.string.communityURL),
-            getInstanceId()); // check ahead for more information on `getInstanceId(): String`
+            getInstanceId() /* check ahead for more information on `getInstanceId(): String` */
+    ); 
     LiSDKManager.initialize(this, credentials);
     LiSDKManager.getInstance().syncWithCommunity(this);
 } catch (LiInitializationException e) {
@@ -44,7 +46,7 @@ try {
 
 #### Regarding `getInstanceId()`
 
-A unique static identifier for this device. Use a GUID or Instance ID which is 'Single App' scoped with 'Install-reset' resettability and persistence. Example: `UUID.randomUUID().toString()` persisted in a Shared Preferences.
+A unique static identifier for this device. Use a GUID or Instance ID which is 'Single App' scoped with 'Install-reset' resettability and persistence. Example: `UUID.randomUUID().toString()` persisted in a Shared Preferences. Following is a reference implementation.
 
 ```java
 String getInstanceId() {
@@ -65,10 +67,8 @@ String getInstanceId() {
 
 # Syncing the app with Community
 
-At some point after initialization and before making any REST calls (to the Community API?), you’ll need to sync with the Community server using:
+After successful initialization and before making any REST calls (to the Community API?), you must update the SDK settings with the Community server using:
  
-`LiSDKManager.getInstance().syncWithCommunity(this);`
- 
-You can do this directly after initialization or in a different part of the app.
+`LiSDKManager.getInstance().syncWithCommunity(context);`
 
 **Note:** If you are using a Community Andriod SDK version earlier than  1.2.5, synching with the Community is done as part of initialization and calling `syncWithCommunity()` is not required.
