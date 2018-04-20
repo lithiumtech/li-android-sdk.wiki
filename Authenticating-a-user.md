@@ -61,31 +61,35 @@ The Core SDK and Support UI libraries use the same `initLoginFlow` methods.
 When using Lithium Registration, but not using Firebase for subscription notification, initiate the authentication flow like this:
 
 ```
-LiSDKManager.getInstance().initLoginFlow(this);
+LiSDKManager.getInstance().initLoginFlow(context);
 ```
 
 When using Lithium Registration along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
 
+``` java
+    LiSDKManager.getInstance().initLoginFlow(context, new LiDeviceTokenProvider() { 
+        @Override 
+        public String getDeviceId() { 
+            return FirebaseInstanceId.getInstance().getToken(); 
+        } 
+    }); 
 ``` 
-    LiSDKManager.getInstance().initLoginFlow(this, new LiDeviceTokenProvider() { 
-                @Override 
-                public String getDeviceId() { 
-                    return FirebaseInstanceId.getInstance().getToken(); 
-                } 
-            }); 
-``` 
+
 ### LithiumSSO examples
+
 When using LithiumSSO, but not using Firebase for subscription notification, simply pass the SSO token generated using the instructions in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview), along with the Android context  like this: 
 
+```java
+LiSDKManager.getInstance().initLoginFlow(context, "<SSO Token>");
 ```
-LiSDKManager.getInstance().initLoginFlow(this, "<SSO Token>");
-```
+
 When using LithiumSSO along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
- ``` 
-        LiSDKManager.getInstance().initLoginFlow(this, "<SSO_TOKEN>", new LiDeviceTokenProvider() { 
-                @Override 
-                public String getDeviceId() { 
-                    return FirebaseInstanceId.getInstance().getToken(); 
-                } 
-            }); 
+
+```java
+        LiSDKManager.getInstance().initLoginFlow(context, "<SSO_TOKEN>", new LiDeviceTokenProvider() { 
+            @Override 
+            public String getDeviceId() { 
+                return FirebaseInstanceId.getInstance().getToken(); 
+            } 
+        }); 
 ``` 
