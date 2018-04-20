@@ -1,6 +1,7 @@
 The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [API providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference) and custom API providers to interact with the Community API.
 
 This page provides information about:
+
 * [The SDK packages](#packages)
 * [Compatibility](#compatibility)
 * [License information](#license)
