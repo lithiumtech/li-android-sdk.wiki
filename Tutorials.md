@@ -31,53 +31,54 @@ If an anonymous user does not have permission to perform a certain action, such 
 
 ```java
 LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiMessagesByBoardIdClientRequestParams(getContext(), selectedBoardId);
- LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
- client.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
- @Override
- public void onSuccess(LiBaseRestRequest liBaseRestRequest,
- final LiGetClientResponse liClientResponse) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
-             
- // check for a 401 Unauthorized error
- if (null != liClientResponse) {
- if (liClientResponse.getHttpCode() == HTTP_CODE_UNAUTHORIZED) {
- getActivity().runOnUiThread(new Runnable() {
- @Override
- public void run() {
- showUserNotLoggedIn();
- }
- });
- return;
- } else if (liClientResponse.getHttpCode() == HTTP_CODE_SERVER_ERROR) {
- getActivity().runOnUiThread(new Runnable() {
- @Override
- public void run() {
- //Show server error
- }
- });
- return;
- }
-  
- response = liClientResponse.getResponse();
- // show the UI based upon response in case of successful execution
- }
- }
-  
- @Override
- public void onError(Exception e) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
- //Show server error
- }
- });
-} catch (LiRestResponseException exception) {
- if (!isAdded() || getActivity() == null) {
- return;
- }
- //Show server error
+LiClient client = LiClientManager.getMessagesByBoardIdClient(liClientRequestParams);
+client.processAsync(new LiAsyncRequestCallback < LiGetClientResponse > () {
+    @Override
+    public void onSuccess(LiBaseRestRequest liBaseRestRequest,
+        final LiGetClientResponse liClientResponse) {
+        if (!isAdded() || getActivity() == null) {
+            return;
+        }
+
+        // check for a 401 Unauthorized error
+        if (null != liClientResponse) {
+            if (liClientResponse.getHttpCode() == HTTP_CODE_UNAUTHORIZED) {
+                getActivity().runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        showUserNotLoggedIn();
+                    }
+                });
+                return;
+            } else if (liClientResponse.getHttpCode() == HTTP_CODE_SERVER_ERROR) {
+                getActivity().runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        //Show server error
+                    }
+                });
+                return;
+            }
+
+            response = liClientResponse.getResponse();
+            // show the UI based upon response in case of successful execution
+        }
+    }
+
+    @Override
+    public void onError(Exception e) {
+        if (!isAdded() || getActivity() == null) {
+            return;
+        }
+        //Show server error
+    }
+});
+}
+catch (LiRestResponseException exception) {
+    if (!isAdded() || getActivity() == null) {
+        return;
+    }
+    //Show server error
 }
 ```
 Then you can use the following to begin the login flow for the anonymous user:
