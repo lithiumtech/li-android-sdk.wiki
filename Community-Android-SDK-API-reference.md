@@ -33,50 +33,49 @@ The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/li-android
 
 ### initialize(Context, LiAppCredentials): Void
 
-**Since 1.3.0**
+_Since 1.3.0_
 
 Initializes the SDK. If the initialization is successful `getInstance()` will return an initialized SDK Manager. This function may or may not create a new instance or reinitialize the SDK Manager with subsequent calls.
 
 ### init(Context, LiAppCredentials)
 
-**Deprecated v1.3.0 use initialize(Context, LiAppCredentials) instead**
+**Deprecated v1.3.0 use [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void) instead**
 
 Used to initialize the SDK. See an example of initialization in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
 
 Returns `LiSDKManager`
 
-### isUserLoggedIn()
+### isUserLoggedIn(): boolean
 
-**Added 1.1.0**
+_Added 1.1.0_
 
 Used to check whether a user is logged in or not.
 
-Returns a boolean
+Returns `true` iff the user is logged in else `false.
 
-### isInitialized()
+### isInitialized(): boolean
 
-**Since 1.3.0**
+_Since 1.3.0_
 
-To check if the the SDK is initialized correctly. Should be used before invoking APIs of the SDK or components which depend on it.
+To check if the SDK is initialized correctly. Should be used before invoking APIs of the SDK or components which depend on it.
 
 Returns `true` iff SDK is fully initialized, otherwise `false`
 
-### isEnvironmentInitialized()
+### isEnvironmentInitialized(): boolean
 
-**Added 1.1.0**
-**Deprecated v1.3.0**
+_Added 1.1.0_
+
+**Deprecated v1.3.0 use [isInitialized()](#utility-method-index_initialization-methods_isinitialized) instead**
 
 Confirms whether or not the SDK is initialized.
 
 Returns a boolean
 
-### syncWithCommunity(Context)
+### syncWithCommunity(Context): Void
 
-**Added 1.2.5**
+_Added 1.2.5_
 
-Syncs the app with the Community server. Call this _after_ `init(android.content.Context context, LiAppCredentials liAppCredentials)`, but _before_ any REST call made to the parent app. See an example in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occured as part of initialization.
-
-This method does not return anything.
+Syncs the app with the Community server. Call this _after_ [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void), but _before_ any REST call made to the community. See an example in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occured as part of initialization.
 
 ## Authentication methods
 
