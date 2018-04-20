@@ -32,16 +32,17 @@ When creating app credentials in Community Admin, you can also configure:
 **To generate app credentials:**
 
 1. Go to **Community Admin > System > API Apps**.
-1. Click **Create Android App**.
-1. Enter a **Display Name** for your app.
-1. Enter an **Authorization Redirect URL**. 
+2. Click **Create Android App**.
+3. Enter a **Display Name** for your app.
+4. Enter an **Authorization Redirect URL**. 
 
-    This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL, appended with "://oauth2callback".  For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
+    This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL, appended with ://oauth2callback".  For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
+
 1. (Optional) By default, Support UI components for both forums and blogs are added when you create the app. If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
-1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is reflected in the Support UI components. This setting does not affect our [API Providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference).
-1. (Optional) If using Firebase Cloud Messaging, select the **Push Notification Adapter** type you are using.
-1. (Optional) If using Firebase Cloud Messaging, add your **Push Notification Server Key**. 
-1. Click **Save**.
+2. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is reflected in the Support UI components. This setting does not affect our [API Providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference).
+3. (Optional) If using Firebase Cloud Messaging, select the **Push Notification Adapter** type you are using.
+4. (Optional) If using Firebase Cloud Messaging, add your **Push Notification Server Key**. 
+5. Click **Save**.
 
 Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy host, and Community URL are listed next to the app entry. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
