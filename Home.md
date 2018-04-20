@@ -35,7 +35,7 @@ We recommend installing the SDK using [Gradle](https://gradle.org/)
 ## License
 Except as otherwise noted, the Community Android SDK and the Lithium Community Reference app are licensed under the Apache 2.0 License.
 
-Copyright 2017 Lithium Technologies
+Copyright 2018 Lithium Technologies
 
 ## Reference app
 The [Community Android SDK reference application](https://github.com/lithiumtech/li-android-sdk-example) is a basic implementation of the Community Android SDK. The reference application shows the fastest way to get a Lithium Community backed application running quickly. 
