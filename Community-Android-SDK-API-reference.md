@@ -79,23 +79,17 @@ Syncs the default settings of the SDK with the Community. Call this _after_ [ini
 
 ## Authentication methods
 
-### initLoginFlow(Context)
+### `initLoginFlow(Context): void`
 
 Initializes a login flow using Lithium Registration. Takes `context` as a parameter.
 
-### initLoginFlow(android.content.Context context, java.lang.String ssoToken)
+### `initLoginFlow(Context, String): void`
 
 Initializes a login flow using LithiumSSO. Takes `context` and the SSO token generated using the instructions in
 
-### isUserLoggedIn()
+### `logout(Context): void`
 
-Checks whether the user in context is logged into the community. Takes `context` as a parameter.
-
-Returns a boolean
-
-### logout(android.content.Context context)
-
-Logs the current user out of the community.
+Logs the current user out of the community and flushes auth state.
 
 # About the API providers
 
