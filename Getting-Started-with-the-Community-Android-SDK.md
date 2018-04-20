@@ -117,10 +117,9 @@ Continue with [Initializing the SDK](https://github.com/lithiumtech/li-android-s
 These steps are an alternative to pulling the Core SDK and Support UI packages from JCenter. They describe how to build the Core SDK AAR, publish the AAR to the repository, and add required dependencies.
 
 1. Clone the [li-android-sdk-core](https://github.com/lithiumtech/li-android-sdk-core) repository.
-1. Open the project in Android Studio.
-1. Run the build configuration (click **Run** in Android Studio).
-    The core SDK AAR will publish to your local Maven repository (.m2).
-1. In the project-level `build.gradle`, instruct Gradle, to look for the AARs in your local Maven repository. 
+2. Open the project in Android Studio.
+3. Run the build configuration (click **Run** in Android Studio). The core SDK AAR will publish to your local Maven repository (.m2).
+4. In the project-level `build.gradle`, instruct Gradle, to look for the AARs in your local Maven repository. 
     Your build script will look like this: 
     ```
     buildscript {
@@ -129,7 +128,7 @@ These steps are an alternative to pulling the Core SDK and Support UI packages f
             jcenter()
         }
         dependencies {
-            classpath 'com.android.tools.build:gradle:2.2.3'
+            classpath 'com.android.tools.build:gradle:2.3.3'
      
             // NOTE: Do not place your application dependencies here; they belong
             // in the individual module build.gradle files
@@ -158,11 +157,11 @@ These steps are an alternative to pulling the Core SDK and Support UI packages f
             }
         }
         ```
-1. Add the following dependencies to your module-level `build.gradle`:
-    * compile 'lithium.community.android.sdk:li-android-sdk-core:1.0'
-    * compile 'lithium.community.android.sdk:li-android-sdk-ui:1.0' (Optional. Only required if you will use the Support UI library.)
-1. Open a terminal and run this task to publish the AARs into the repository: `./gradlew clean assembleRelease uploadArchives`
-1. Continue with the steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
+5. Add the following dependencies to your module-level `build.gradle`:
+    * compile 'lithium.community.android.sdk:li-android-sdk-core:1.3.0'
+    * compile 'lithium.community.android.sdk:li-android-sdk-ui:1.3.0' (Optional. Only required if you will use the Support UI library.)
+6. Open a terminal and run this task to publish the AARs into the repository: `./gradlew clean assembleRelease uploadArchives`
+7. Continue with the steps in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
 
 # Initializing the SDK
 In [Getting app credentials](#getting-app-credentials), we generated a client ID and secret in Community Admin. We need to pass these credentials during app initialization to make the SDK available to your app. This is required to use our core features and our Support UI components.
