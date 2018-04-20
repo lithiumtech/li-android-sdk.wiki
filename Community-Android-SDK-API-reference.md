@@ -39,7 +39,7 @@ Initializes the SDK. If the initialization is successful `getInstance()` will re
 
 ### init(Context, LiAppCredentials)
 
-**Deprecated v1.3.0 use [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void) instead**
+**Deprecated since v1.3.0 use [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void) instead**
 
 Used to initialize the SDK. See an example of initialization in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
 
@@ -47,7 +47,7 @@ Returns `LiSDKManager`
 
 ### isUserLoggedIn(): boolean
 
-_Added 1.1.0_
+_Since 1.1.0_
 
 Used to check whether a user is logged in or not.
 
@@ -63,9 +63,9 @@ Returns `true` iff SDK is fully initialized, otherwise `false`
 
 ### isEnvironmentInitialized(): boolean
 
-_Added 1.1.0_
+**Deprecated since v1.3.0 use [isInitialized()](#utility-method-index_initialization-methods_isinitialized) instead**
 
-**Deprecated v1.3.0 use [isInitialized()](#utility-method-index_initialization-methods_isinitialized) instead**
+_Since 1.1.0_
 
 Confirms whether or not the SDK is initialized.
 
@@ -73,7 +73,7 @@ Returns a boolean
 
 ### syncWithCommunity(Context): Void
 
-_Added 1.2.5_
+_Since 1.2.5_
 
 Syncs the app with the Community server. Call this _after_ [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void), but _before_ any REST call made to the community. See an example in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occured as part of initialization.
 
