@@ -12,8 +12,9 @@ This guide includes the following sections:
 # Prerequisites
 Before starting, this guide assumes you have:
 
-* Access to a Lithium Community instance running version 17.1 or later
-* A Community user account with the following permissions granted in Community Admin:  Manage API Apps 
+* Access to a Lithium Community instance running version 18.4 or later
+* A Community user account with the following permissions granted in Community Admin:  
+    * Manage API Apps
 * Android Studio 
 
 # Getting app credentials
@@ -34,6 +35,7 @@ When creating app credentials in Community Admin, you can also configure:
 1. Click **Create Android App**.
 1. Enter a **Display Name** for your app.
 1. Enter an **Authorization Redirect URL**. 
+
     This is the redirect URL used for API authentication.For an Android integration, use the reverse of your community URL, appended with "://oauth2callback".  For example, if your community URL is lithium.community.com, the Authorization Redirect URL would be com.lithium.community://oauth2callback. 
 1. (Optional) By default, Support UI components for both forums and blogs are added when you create the app. If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
 1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is reflected in the Support UI components. This setting does not affect our [API Providers](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference).
