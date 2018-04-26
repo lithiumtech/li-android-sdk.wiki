@@ -1,11 +1,37 @@
 This document includes a change log for the `li-android-sdk-core` package.
 
+* [Version 1.3.0](#version-1.3.0)
 * [Version 1.2.5](#version-1.2.5)
 * [Version 1.2.0](#version-1.2.0)
 * [Version 1.1.3](#version-1.1.3)
 * [Version 1.1.2](#version-1.1.2)
 * [Version 1.1.1](#version-1.1.1)
 * [Version 1.1.0](#version-1.1.0)
+
+# Version 1.3.0
+
+We have made many improvements and enhancements to our core code including:
+
+* Better exception handling for REST API responses
+* Improved Javadoc
+* Reduced the size of the SDK
+* Improved initialization flow
+* Improved API performance
+
+**New methods**
+
+* `initialize(Context, LiAppCredentials): void`
+
+    Initializes the SDK. If the initialization is successful `getInstance()` will return an initialized SDK Manager. This function may or may not create a new instance or reinitialize the SDK Manager with subsequent calls. Replaces `init(Context, LiAppCredentials): LiSDKManager`.
+
+* `isInitialized(): boolean`
+
+    Used to check if the SDK is initialized correctly. Use before invoking the core SDK APIs components which depend on initialization. Returns true if the SDK is fully initialized, otherwise false. Replaces isEnvironmentInitialized(): boolean
+
+**Deprecated methods**
+
+* `init(Context, LiAppCredentials): LiSDKManager`
+* `isEnvironmentInitialized(): boolean`
 
 # Version 1.2.5
 * We have decoupled SDK initialization from synching the Android app with the Community server. Previously, the app synched with Community as part of `LiSDKManager init(android.content.Context context, LiAppCredentials liAppCredentials)`.
