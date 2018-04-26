@@ -14,9 +14,9 @@ We have made many improvements and enhancements to our core code including:
 
 * Better exception handling for REST API responses
 * Improved Javadoc
-* Reduced the size of the SDK
+* Reduced SDK size
 * Improved initialization flow
-* Improved API performance
+* Better API performance
 
 **New methods**
 
@@ -26,7 +26,7 @@ We have made many improvements and enhancements to our core code including:
 
 * `isInitialized(): boolean`
 
-    Used to check if the SDK is initialized correctly. Use before invoking the core SDK APIs components which depend on initialization. Returns true if the SDK is fully initialized, otherwise false. Replaces isEnvironmentInitialized(): boolean
+    Used to check whether the SDK is initialized correctly. Use this before invoking the core SDK APIs and components that depend on initialization. Returns `true` if the SDK is fully initialized, otherwise `false`. Replaces `isEnvironmentInitialized(): boolean`.
 
 **Deprecated methods**
 
