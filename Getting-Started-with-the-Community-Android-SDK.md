@@ -1,4 +1,4 @@
-This quick-start guide gets you up and running with the Lithium Community Android SDK. In addition to following this guide, we recommend reviewing the [example app](https://github.com/lithiumtech/li-android-sdk-example) before starting SDK development.
+This quick-start guide gets you up and running with the Lithium Community Android SDK.
 
 This guide includes the following sections:
 
@@ -28,7 +28,7 @@ When creating app credentials in Community Admin, you can also configure:
 * The response limit for messages returned by LiQL queries used with the Support UI components
 * Your notification provider and provider key, if using [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging)
 
-**Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) for complete instructions.)
+**Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](Initializing-the-SDK) for complete instructions.)
 
 **To generate app credentials:**
 
@@ -43,7 +43,7 @@ When creating app credentials in Community Admin, you can also configure:
 
 Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy host, and Community URL are listed next to the app entry. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.
 
-<img src="https://raw.githubusercontent.com/wiki/lithiumtech/li-android-sdk-core/img/columnsInApiAppsTab.png" alt="Client ID, secret, tenant ID, and proxy host name" width="75%" height="75%">
+<img src="https://raw.githubusercontent.com/wiki/lithiumtech/lia-sdk-android/img/columnsInApiAppsTab.png" alt="Client ID, secret, tenant ID, and proxy host name" width="75%" height="75%">
 
 # Adding the SDK and dependencies to your project
 
