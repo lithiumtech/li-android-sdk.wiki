@@ -6,7 +6,7 @@
 * [Authenticating a user](Authenticating-a-user)
 * [Setting up push notifications](Setting-up-push-notifications)
 * [API reference](Community-Android-SDK-API-reference)
-* [Tutorials][tutorials]
+* [Tutorials](Tutorials)
 * [Community primer](Community-primer)
 * [Release Notes](Release-Notes)
 
