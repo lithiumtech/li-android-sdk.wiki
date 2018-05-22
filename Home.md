@@ -4,7 +4,6 @@ The Lithium Community Android SDK helps application developers to integrate Lith
 * [The SDK modules](#Modules)
 * [Compatibility](#compatibility)
 * [License information](#license)
-* [Our reference app](#reference-app)
 * [Documentation and resources](#documentation-and-resources)
 
 ### Modules 
