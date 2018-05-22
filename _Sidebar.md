@@ -1,18 +1,12 @@
 # Table of Contents
+
 * [Home](Home)
 * [Getting Started](Getting-Started-with-the-Community-Android-SDK)
-* [Initializing the SDK][initializing]
-* [Authenticating a user][authenticating]
-* [Setting up push notifications][pushnotifications]
-* [API reference][apireference]
+* [Initializing the SDK](Initializing-the-SDK)
+* [Authenticating a user](Authenticating-a-user)
+* [Setting up push notifications](Setting-up-push-notifications)
+* [API reference](Community-Android-SDK-API-reference)
 * [Tutorials][tutorials]
-* [Community primer][communityprimer]
-* [Release Notes][releasenotes]
+* [Community primer](Community-primer)
+* [Release Notes](Release-Notes)
 
-[initializing]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK
-[authenticating]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user
-[pushnotifications]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Setting-up-push-notifications
-[apireference]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference
-[tutorials]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials
-[communityprimer]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-primer
-[releasenotes]: https://github.com/lithiumtech/li-android-sdk-core/wiki/Release-Notes
