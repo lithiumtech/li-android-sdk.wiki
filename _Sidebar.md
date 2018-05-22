@@ -1,4 +1,4 @@
-# Table of Contents
+#### Table of Contents
 
 * [Home](Home)
 * [Getting Started](Getting-Started-with-the-Community-Android-SDK)
