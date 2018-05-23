@@ -92,21 +92,21 @@ In Android Studio, open the `build.gradle` file for your module.
 
 Add the following libraries as dependencies:
 
-    * `compile 'com.lithium.community.android:lia-core:1.3.0'`
-    * `compile 'com.lithium.community.android:lia-ui:1.3.0'` (Optional. Only required if you will use the UI Support library.)
+    * `implementation 'com.lithium.community.android:lia-core:1.3.0'`
+    * `implementation 'com.lithium.community.android:lia-ui:1.3.0'` (Optional. Only required if you will use the UI Support library.)
 
 The entry should look like this:
 
     ```gradle
     dependencies {
-        compile fileTree(dir: 'libs', include: ['*.jar'])
+        implementation fileTree(dir: 'libs', include: ['*.jar'])
  
-        compile 'com.lithium.community.android:lia-core:1.3.0' // add core SDK
-        compile 'com.lithium.community.android:lia-ui:1.3.0' // add UI SDK
+        implementation 'com.lithium.community.android:lia-core:1.3.0' // add core SDK
+        implementation 'com.lithium.community.android:lia-ui:1.3.0' // add UI SDK
 
-        testCompile 'junit:junit:4.12'
-        androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2.2'
-        androidTestCompile 'com.android.support.test:runner:0.5'
+        testImplementation 'junit:junit:4.12'
+        androidTestImplementation 'com.android.support.test.espresso:espresso-core:2.2.2'
+        androidTestImplementation 'com.android.support.test:runner:0.5'
     }
     ```
 

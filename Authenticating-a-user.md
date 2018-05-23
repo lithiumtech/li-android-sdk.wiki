@@ -1,6 +1,6 @@
-The Lithium Community Android SDK supports Lithium Registration and LithiumSSO authentication options. After you authenticate, you can make calls to the Community REST APIs (v1 and v2) on behalf of the logged-in member or anonymous visitor. You must call the authentication flow explicitly in your code. An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action in our [Tutorial](https://github.com/lithiumtech/li-android-sdk-core/wiki/Tutorials) guide. 
+The Lithium Community Android SDK supports Lithium Registration and LithiumSSO authentication options. After you authenticate, you can make calls to the Community REST APIs (v1 and v2) on behalf of the logged-in member or anonymous visitor. You must call the authentication flow explicitly in your code. An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action in our [Tutorial](Tutorials) guide. 
 
-As we describe in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK), authentication must be launched explicitly in your code. You might include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) for initialization instructions.
+As we describe in [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK), authentication must be launched explicitly in your code. You might include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](Initializing-the-SDK) for initialization instructions.
 
 * [About authentication options](#about-authentication-options)
 * [Authentication utility methods](#authentication-utility-methods)
@@ -30,7 +30,7 @@ In addition to our SSO developer documentation mentioned above, also see our [Ad
 
 ## Authentication utility methods
 
-The SDK includes the following utility method on [`LiSDKManager`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html) for user authentication:
+The SDK includes the following utility method on [`LiSDKManager`](https://lithiumtech.github.io/lia-sdk-android/lia-core/lithium/community/android/sdk/manager/LiSDKManager.html) for user authentication:
 
 * `LiSDKManager.getInstance().isUserLoggedIn()` - Check whether the user is logged in
 
@@ -46,14 +46,14 @@ When using Firebase Cloud Messaging, you must pass the device token ID used to r
 
 When using Firebase Cloud Messaging, authenticate using one of the following:
 
-* [`initLoginFlow(android.content.Context context, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
-* [`initLoginFlow(android.content.Context context, java.lang.String ssoToken, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+* [`initLoginFlow(android.content.Context context, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+* [`initLoginFlow(android.content.Context context, java.lang.String ssoToken, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 
 
 When using any other subscription notification service, authenticate using one of these:
 
-* [`initLoginFlow(android.content.Context context)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
-* [`initLoginFlow(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+* [`initLoginFlow(android.content.Context context)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
+* [`initLoginFlow(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 
 The Core SDK and Support UI libraries use the same `initLoginFlow` methods.
 

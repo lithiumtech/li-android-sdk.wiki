@@ -1,6 +1,6 @@
-This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples of using, customizing, and creating providers. See the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) for additional details.
+This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples of using, customizing, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
 
-See our [reference application](https://github.com/lithiumtech/li-android-sdk-example) for working examples.
+See our [reference application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo) for working examples.
 
 Topics include:
 
@@ -15,7 +15,7 @@ Topics include:
 
 # About the utility methods
 
-The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html) are used for app initialization and user authentication. See [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK) for initialization examples. See [Authenticating a user](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user) for details about user authentication.
+The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/lia-sdk-android/com/lithium/community/android/manager/LiSDKManager.html) are used for app initialization and user authentication. See [Initializing the SDK](Initializing-the-SDK) for initialization examples. See [Authenticating a user](Authenticating-a-user) for details about user authentication.
 
 # Utility method index
 
@@ -41,7 +41,7 @@ Initializes the SDK. If the initialization is successful `getInstance()` will re
 
 **Deprecated since v1.3.0 use [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void) instead**
 
-Used to initialize the SDK. See an example of initialization in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK).
+Used to initialize the SDK. See an example of initialization in [Initializing the SDK](Initializing-the-SDK).
 
 Returns `LiSDKManager`
 
@@ -75,7 +75,7 @@ Returns a boolean
 
 _Since 1.2.5_
 
-Syncs the default settings of the SDK with the Community. Call this _after_ [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void), but _before_ any REST call made to the community. See an example in [Initializing the SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occurred as part of initialization.
+Syncs the default settings of the SDK with the Community. Call this _after_ [initialize(Context, LiAppCredentials)](#utility-method-index_initialization-methods_initialize-context-liappcredentials-void), but _before_ any REST call made to the community. See an example in [Initializing the SDK](Initializing-the-SDK#syncing-the-app-with-community). This call is not required in Community Android SDK versions prior to 1.2.5. Before 1.2.5, synching occurred as part of initialization.
 
 ## Authentication methods
 
@@ -93,19 +93,19 @@ Logs the current user out of the community and flushes auth state.
 
 # About the API providers
 
-When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/li-android-sdk-ui), or you can build your own Community integration.
+When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-ui), or you can build your own Community integration.
 
 To help you build your own Community experience, we supply a set of API providers on `LiClientManager`. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; they are convenience methods to support your app development.
 
 The providers fall into the following general categories:
 
-* [Category and Board providers](#category-and-board-providers)
-* [Image providers](#image-providers)
-* [Message providers](#message-providers)
-* [Message Action providers](#message-action-providers)
-* [Search providers](#search-providers)
-* [User providers](#user-providers)
-* [Custom providers](#creating-custom-api-providers)
+* [Category and Board providers](#api-provider-index_category-and-board-providers)
+* [Image providers](#api-provider-index_image-providers)
+* [Message providers](#api-provider-index_message-providers)
+* [Message Action providers](#api-provider-index_message-action-providers)
+* [Search providers](#api-provider-index_search-providers)
+* [User providers](#api-provider-index_user-providers)
+* [Custom providers](#api-provider-index_creating-custom-api-providers)
 
 Each provider returns a [data model](#about-the-data-models). The models provide GET and POST calls to use the data returned from the provider.
 
@@ -137,15 +137,15 @@ Remember that each client has a specific LiClientRequestParams method that match
 
 # API provider index
 
-Below is the list of API general providers included with the Community Android SDK `li-android-sdk-core` package, including descriptions of the providers and the data model each returns. See the [li-android-sdk-core Javadoc](https://lithiumtech.github.io/li-android-sdk-core/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
+Below is the list of API general providers included with the Community Android SDK `liak-core` package, including descriptions of the providers and the data model each returns. See the [lia-core Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
 
-* [Category and Board providers](#category-and-board-providers)
+* [Category and Board providers](#api-provider-index_category-and-board-providers)
      * getBoardsByDepthClient(LiClientRequestParams)
      * getCategoryBoardsClient(LiClientRequestParams)
      * getCategoryClient(LiClientRequestParams)
-* [Image providers](#image-providers)
+* [Image providers](#api-provider-index_image-providers)
      * getUploadImageClient(LiClientRequestParams)
-* [Message providers](#message-providers)
+* [Message providers](#api-provider-index_message-providers)
      * getCreateMessageClient(LiClientRequestParams)
      * getCreateReplyClient(LiClientRequestParams)
      * getFloatedMessagesClient(LiClientRequestParams)
@@ -155,7 +155,7 @@ Below is the list of API general providers included with the Community Android S
      * getMessagesByIdsClient(LiClientRequestParams)
      * getMessagesClient(LiClientRequestParams)
      * getRepliesClient(LiClientRequestParams)
-* [Message Action providers](#message-action-providers)
+* [Message Action providers](#api-provider-index_message-action-providers)
      * getAcceptSolutionClient(LiClientRequestParams)
      * getKudoClient(LiClientRequestParams)
      * getMarkMessagePostClient(LiClientRequestParams)
@@ -165,15 +165,15 @@ Below is the list of API general providers included with the Community Android S
      * getSubscriptionDeleteClient(LiClientRequestParams)
      * getSubscriptionPostClient(LiClientRequestParams)
      * getUnKudoClient(LiClientRequestParams)
-* [Search providers](#search-providers)
+* [Search providers](#api-provider-index_search-providers)
     * getSearchClient(LiClientRequestParams)
-* [User providers](#user-providers)
+* [User providers](#api-provider-index_user-providers)
     * getCreateUserClient(LiClientRequestParams)
     * getUpdateUserClient(LiClientRequestParams)
     * getUserDetailsClient(LiClientRequestParams)
     * getUserMessagesClient(LiClientRequestParams)
     * getUserSubscriptionsClient(LiClientRequestParams)
-* [Custom providers](#creating-custom-api-providers)
+* [Custom providers](#api-provider-index_creating-custom-api-providers)
     * getGenericLiqlGetClient(LiClientRequestParams)
     * getGenericPostClient(LiClientRequestParams)
     * getGenericPutClient(LiClientRequestParams)

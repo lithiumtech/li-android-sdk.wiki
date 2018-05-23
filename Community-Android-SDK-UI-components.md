@@ -1,4 +1,4 @@
-This page summarizes the out-of-the-box Support user interface (UI) elements included with the Community Android SDK `lia-ui` module. For an overview of our API Providers, see [Community Android SDK API providers](https://github.com/lithiumtech/lia-sdk-android/wiki/Community-Android-SDK-API-providers). See [Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
+This page summarizes the out-of-the-box Support user interface (UI) elements included with the Community Android SDK `lia-ui` module. For an overview of our API Providers, see [Community Android SDK API providers](Community-Android-SDK-API-reference#about-the-api-providers). See [Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
 
 **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The SDK Support UI components will not display content or allow actions not granted to the user.
 
@@ -21,9 +21,9 @@ This page summarizes the out-of-the-box Support user interface (UI) elements inc
 * [LiSearchFragment](#lisearchfragment)
 
 ## Activities
-The SDK provides the following default activities. All activities are included in the `li-android-sdk-ui` package.
+The SDK provides the following default activities. All activities are included in the `lia-ui` module.
 
-**Note:** Our Login component (LiLoginActivity) is included in the `li-android-sdk-core` package.
+**Note:** Our Login component (LiLoginActivity) is included in the `lia-core` package.
 
 ### LiSupportHomeActivity
 This is the main entry point for Community Support UI actions. The activity includes a header with search, an options menu, and two tabs. The Articles tab includes a navigation component to browse community categories and boards, message post actions, and recent messages posted to the community in descending order. The My Activities tab displays messages posted by the user, as well messages from the user's subscriptions, messages the user kudoed or selected as a solution.

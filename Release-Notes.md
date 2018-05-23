@@ -1,4 +1,4 @@
-This document includes a change log for the `li-android-sdk-core` package.
+This document includes a change log for the `lia-core` module.
 
 * [Version 1.3.0](#version-1.3.0)
 * [Version 1.2.5](#version-1.2.5)
@@ -44,11 +44,11 @@ We have made many improvements and enhancements to our core code including:
 
 * Device token ID for notification registration now passed when initiating the login flow
   
-  Prior to 1.2.0, the SDK supported subscription notifications only through Firebase Cloud Messaging. We now enable customers to use other subscription notification services if desired. To use Lithium and Firebase for subscription notifications, developers now register a device for notification when initiating the login flow. Customer not using Firebase, do not pass a device token. See details in [Authenticating a user](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authenticating-a-user/_edit#how-to-authenticate).    
+  Prior to 1.2.0, the SDK supported subscription notifications only through Firebase Cloud Messaging. We now enable customers to use other subscription notification services if desired. To use Lithium and Firebase for subscription notifications, developers now register a device for notification when initiating the login flow. Customer not using Firebase, do not pass a device token. See details in [Authenticating a user](Authenticating-a-user/_edit#how-to-authenticate).    
 
 * New parameter constructor for `LiPostSubscriptionParams`
 
-  We added a second constructor to build parameters passed to the `getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)` provider. Our original constructor required `LiBaseModel`, which is not always available. Our new constructor takes the subscription target ID and type. See details in Javadoc for [LiClientRequestParams.LiPostSubscriptionParams](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/model/request/LiClientRequestParams.LiPostSubscriptionParams.html) for complete details. 
+  We added a second constructor to build parameters passed to the `getSubscriptionPostClient(LiClientRequestParams liClientRequestParams)` provider. Our original constructor required `LiBaseModel`, which is not always available. Our new constructor takes the subscription target ID and type. See details in Javadoc for [LiClientRequestParams.LiPostSubscriptionParams](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/model/request/LiClientRequestParams.LiPostSubscriptionParams.html) for complete details. 
 
 # Version 1.1.3
 * Set the client app name during initialization.
@@ -90,12 +90,12 @@ Minor bug fixes and UI changes
 * Customer delete provider
   We added a new API provider to perform custom Delete actions 
   `getGenericQueryDeleteClient(LiClientRequestParams liClientRequestParams)`
-  For details, see the _Creating custom API providers_ section in <a href = "https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-reference#creating-custom-api-providers">Community Android SDK API reference</a>. 
+  For details, see the _Creating custom API providers_ section in <a href = "https://github.com/lithiumtech/lia-sdk-android/wiki/Community-Android-SDK-API-reference#creating-custom-api-providers">Community Android SDK API reference</a>. 
 
 # Version 1.1.0
 * Anonymous browsing support
 
-    We now allow anonymous browsing via the Android SDK. If the action called cannot be performed by an anonymous user, the SDK returns a 401 error (Unauthorized). See [Authentication with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for an example for handling a 401 error.
+    We now allow anonymous browsing via the Android SDK. If the action called cannot be performed by an anonymous user, the SDK returns a 401 error (Unauthorized). See [Authentication with the Community Android SDK](Authentication-with-the-Community-Android-SDK) for an example for handling a 401 error.
 * Changes to initialization
 
     We have changed how to initialize the core SDK. To support anonymous browsing, you now set the tenant ID and API proxy host with `LiAppCredentials`.
@@ -164,11 +164,11 @@ Minor bug fixes and UI changes
    
 
 # Version 1.0.2
-* New API provider: [getMarkAbuseClient(String messageId, String userId, String body)](https://github.com/lithiumtech/li-android-sdk-core/wiki/Community-Android-SDK-API-providers#api-provider-index)
+* New API provider: [getMarkAbuseClient(String messageId, String userId, String body)](Community-Android-SDK-API-providers#api-provider-index)
 * Changes to the authentication flow 
     * You no longer pass the SSO token to the `LiAppCredentials` builder during authentication
     * You no longer use `setDeferredLogin` the `LiAppCredentials` builder during authentication
-* Changes to starting the login flow without using the UI package (li-android-sdk-ui). See [https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Authentication-with-the-Community-Android-SDK) for example.
+* Changes to starting the login flow without using the UI module (lia-ui). See [Authentication-with-the-Community-Android-SDK](Authentication-with-the-Community-Android-SDK) for example.
 * Removed the `allowBackup` attribute from package manifest (AndroidManifest.xml)
 
 
