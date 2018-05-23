@@ -1,4 +1,4 @@
-This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples of using, customizing, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
+This guide provides reference information for the Lithium Community Android SDK API providers, as well as examples of using, customising, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
 
 See our [reference application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo) for working examples.
 
@@ -15,7 +15,7 @@ Topics include:
 
 # About the utility methods
 
-The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/lia-sdk-android/com/lithium/community/android/manager/LiSDKManager.html) are used for app initialization and user authentication. See [Initializing the SDK](Initializing-the-SDK) for initialization examples. See [Authenticating a user](Authenticating-a-user) for details about user authentication.
+The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/lia-sdk-android/com/lithium/community/android/manager/LiSDKManager.html) are used for app initialisation and user authentication. See [Initialising the SDK](Initialising-the-SDK) for initialisation examples. See [Authenticating a user](Authenticating-a-user) for details about user authentication.
 
 # Utility method index
 
