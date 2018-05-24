@@ -22,7 +22,34 @@ There are major changes and enhancements in. Here is a list of major changes:
 * Better API performance
 * Fixed crashes and bugs in the UI Support Library
 * Improved the usability of the demo application
+* Changed the variable names to make them more meaningful - 
+`Initialization now looks like this:
 
+  ```java
+  try {
+      LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
+              .setClientKey(getString(R.string.clientId))
+              .setClientSecret(getString(R.string.clientSecret))
+              .setCommunityUri(getString(R.string.communityUrl))
+              .setTenantId(getString(R.string.tenantId))
+              .setApiProxyHost(getString(R.string.apiProxyHostname))
+              .setClientAppName(getString(R.string.clientName)
+              .build();
+      LiSDKManager.init(this, liAppCredentials);
+  } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
+      Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
+  }
+  ```
+
+  Define the name in `/res/values/strings`.
+  ```xml
+  <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
+  <string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
+  <string name="communityUrl">PLACE YOUR COMMUNITY URL HERE</string>
+  <string name="tenantId">PLACE COMMUNITY TENANT ID HERE</string>
+  <string name="clientName">PLACE CLIENT APP NAME HERE</string>
+  ```
+`
 **New methods**
 
 * `initialize(Context, LiAppCredentials): void`
@@ -81,10 +108,10 @@ There are major changes and enhancements in. Here is a list of major changes:
       LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
               .setClientKey(getString(R.string.clientId))
               .setClientSecret(getString(R.string.clientSecret))
-              .setCommunityUri(getString(R.string.communityUrl))
-              .setTenantId(getString(R.string.tenantId))
+              .setCommunityUri(getString(R.string.communityURL))
+              .setTenantId(getString(R.string.communityTenantId))
               .setApiProxyHost(getString(R.string.apiProxyHostname))
-              .setClientAppName(getString(R.string.clientName)
+              .setClientAppName(getString(R.string.clientAppName)
               .build();
       LiSDKManager.init(this, liAppCredentials);
   } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
@@ -96,9 +123,9 @@ There are major changes and enhancements in. Here is a list of major changes:
   ```xml
   <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
   <string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
-  <string name="communityUrl">PLACE YOUR COMMUNITY URL HERE</string>
-  <string name="tenantId">PLACE COMMUNITY TENANT ID HERE</string>
-  <string name="clientName">PLACE CLIENT APP NAME HERE</string>
+  <string name="communityURL">PLACE YOUR COMMUNITY URL HERE</string>
+  <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
+  <string name="clientAppName">PLACE CLIENT APP NAME HERE</string>
   ```
 
 # Version 1.1.2
