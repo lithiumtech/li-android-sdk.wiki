@@ -18,7 +18,7 @@ This page summarizes the out-of-the-box Support user interface (UI) elements inc
 * [LiConversationFragment](#fragments_liconversationfragment)
 * [LiOnArticleRowClickListener](#fragments_lionarticlerowclicklistener)
 * [LiUserActivityFragment](#fragments_liuseractivityfragment)
-* [LiSearchFragment](#lfragments_isearchfragment)
+* [LiSearchFragment](#lfragments_lisearchfragment)
 
 ## Activities
 The SDK provides the following default activities. All activities are included in the `lia-ui` module.
