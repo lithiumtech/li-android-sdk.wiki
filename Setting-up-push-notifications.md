@@ -2,10 +2,10 @@ The Lithium Community Android SDK supports Firebase Cloud Messaging (FCM) for pu
 
 This guide assumes:
 
-* You already have a Firebase project for your native Android app
+* You already have a Firebase project for your native Android application
 * You have connected the Firebase Console to Play Store Console
-* You have contacted Lithium via [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to request push notification configuration
-* You have created your app configuration in Community Admin (See [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK#getting-app-credentials))
+* You have contacted Lithium via [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to request enabling push notification configuration
+* You have created an Android API App in Community Admin (See [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK#getting-app-credentials))
 
 This guide includes the following: 
 
@@ -15,20 +15,21 @@ This guide includes the following:
 * [Customizing the notification layout](#customizing-the-notification-layout) 
 
 # Requesting push notification configuration
-To enabling push notifications, Lithium must perform certain configuration tasks. Before starting push notification tasks in this guide, send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) requesting push notification enablement. 
+
+To enable push notifications on your community Lithium executes certain configuration tasks. Before continuing with this guide please send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to enable push notification.
 
 # Linking Firebase to Lithium Community
+
 This section describes how to create the bridge between Firebase and your Community application so that Firebase directs notifications from Community to your native app. You'll need to generate a server key in Firebase, and add that server key to Community Admin.
 
 **To generate the key:**
 
 1. In the Firebase console, go to **Settings > Cloud Messaging** for your app.
-1. Look for the **Legacy Server Key**.
+1. Look for the **Server Key**.
     <img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/firebaseConsoleLegacyServerKey.png" alt="Legacy Server Key Field" width="75%" height="75%">
 1. Log into Community and open **Community Admin > System > API Apps**.
 1. Click **Edit** to edit your app configuration (or click **Create** if you have not yet set up your app in Community Admin).
-1. Select the **Options** checkbox.
-1. In the **Push Notification Server Key** field, enter the legacy server key from the Firebase Console.
+1. In the **Push Notification Server Key** field, enter the server key from the Firebase Console.
     <img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/pushNotificaionFieldCommAdmin.png" alt="Push Notification Server Key Field" width="55%" height="55%">  
 1. Click **Save**.
     Firebase push notifications are now enabled for your Community integration.
