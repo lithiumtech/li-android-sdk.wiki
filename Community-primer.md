@@ -1,4 +1,4 @@
-If you are new to Lithium Community, it will help to become acquainted with some key concepts. This primer links you to helpful documentation about Community and the Community REST API. 
+If you are new to Lithium Community, this is the right place to seek answers. This page will help you to become acquainted with some key concepts. This primer links you to helpful documentation about Community and the Community REST API. 
 
  **Note:** The Community Android SDK uses Community API v2 data models. It does not use API v1. 
 
