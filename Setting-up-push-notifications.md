@@ -18,7 +18,7 @@ This guide includes the following:
 
 To enable push notifications on your community Lithium executes certain configuration tasks. Before continuing with this guide please send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to enable push notification.
 
-# Linking Firebase to Lithium Community
+### Linking Firebase to Lithium Community
 
 This section describes how to create the bridge between Firebase and your Community application so that Firebase directs notifications from Community to your native app. You'll need to generate a server key in Firebase, and add that server key to Community Admin.
 
@@ -34,7 +34,7 @@ This section describes how to create the bridge between Firebase and your Commun
 1. Click **Save**.
     Firebase push notifications are now enabled for your Community integration.
 
-# Registering your native app with Community
+### Registering your native app with Community
 
 You must register your native app (using a Firebase refresh token) with Community in order for Community notifications to be delivered. To do this, create an Android Service that extends [FirebaseInstanceIdService](https://firebase.google.com/docs/reference/android/com/google/firebase/iid/FirebaseInstanceIdService) to receive token refresh events. You can see an example service (LiFirebaseInstanceIdService) in our [example application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo). You must also register the service in the Manifest XML. (We'll show you an example of this later.)
 
@@ -72,7 +72,7 @@ After the service is created, add the service in the Manifest XML to register th
 </service>
 ```
 
-# Customizing the notification layout
+### Customizing the notification layout
 
 The default notification service displays a notification on the Android device, and opens your native application. Alternatively, you can customize the layout and what activity displays when the user taps the notification.
 To customize the notification from Community, override the default FirebaseMessagingService ([LiFirebaseMessagingService](https://lithiumtech.github.io/lia-sdk-android/com/lithium/community/android/notification/LiFirebaseMessagingService.html)) from the [lia-core](https://lithiumtech.github.io/lia-sdk-android/), and then override the default service in the Manifest XML. (We'll show you how to override in the XML later in this guide.)
