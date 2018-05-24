@@ -3,22 +3,22 @@ This page summarizes the out-of-the-box Support user interface (UI) elements inc
 **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The SDK Support UI components will not display content or allow actions not granted to the user.
 
 **Activities**
-* [LiSupportHomeActivity](#lisupporthomeactivity)
-* [LiMessageListActivity](#limessagelistactivity)
-* [LiConversationActivity](#liconversationactivity)
-* [LiCreateMessageActivity](#licreatemessageactivity)
-* [LiBrowseActivity](#librowseactivity)
-* [LiSearchActivity](#lisearchactivity)
+* [LiSupportHomeActivity](#activities_lisupporthomeactivity)
+* [LiMessageListActivity](#activities_limessagelistactivity)
+* [LiConversationActivity](#activities_liconversationactivity)
+* [LiCreateMessageActivity](#activities_licreatemessageactivity)
+* [LiBrowseActivity](#activities_librowseactivity)
+* [LiSearchActivity](#activities_lisearchactivity)
 
 **Fragments**
-* [LiMessageListFragment](#limessagelistfragment)
-* [LiCreateMessageFragment](#licreatemessagefragment)
-* [LiBaseFragment](#libasefragment)
-* [LiBrowseFragment](#librowsefragment)
-* [LiConversationFragment](#liconversationfragment)
-* [LiOnArticleRowClickListener](#lionarticlerowclicklistener)
-* [LiUserActivityFragment](#liuseractivityfragment)
-* [LiSearchFragment](#lisearchfragment)
+* [LiMessageListFragment](#fragments_limessagelistfragment)
+* [LiCreateMessageFragment](#fragments_licreatemessagefragment)
+* [LiBaseFragment](#fragments_libasefragment)
+* [LiBrowseFragment](#fragments_librowsefragment)
+* [LiConversationFragment](#fragments_liconversationfragment)
+* [LiOnArticleRowClickListener](#fragments_lionarticlerowclicklistener)
+* [LiUserActivityFragment](#fragments_liuseractivityfragment)
+* [LiSearchFragment](#lfragments_isearchfragment)
 
 ## Activities
 The SDK provides the following default activities. All activities are included in the `lia-ui` module.
