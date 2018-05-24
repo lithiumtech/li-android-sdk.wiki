@@ -26,14 +26,14 @@ There are major changes and enhancements in. Here is a list of major changes:
 
   ```java
   try {
-      LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
-              .setClientKey(getString(R.string.clientId))
-              .setClientSecret(getString(R.string.clientSecret))
-              .setCommunityUri(getString(R.string.communityUrl))
-              .setTenantId(getString(R.string.tenantId))
-              .setApiProxyHost(getString(R.string.apiProxyHostname))
-              .setClientAppName(getString(R.string.clientName)
-              .build();
+      LiAppCredentials credentials = new LiAppCredentials(
+                        getString(R.string.clientName),
+                        getString(R.string.clientId),
+                        getString(R.string.clientSecret),
+                        getString(R.string.tenantId),
+                        getString(R.string.communityUrl),
+                        getInstanceId(this)
+                        );
       LiSDKManager.init(this, liAppCredentials);
   } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
       Log.e(LOG_TAG, "Couldn't initialize Lithium SDK");
