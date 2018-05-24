@@ -35,8 +35,22 @@ There are major changes and enhancements in. Here is a list of major changes:
 
 **Deprecated methods**
 
-* `init(Context, LiAppCredentials): LiSDKManager`
-* `isEnvironmentInitialized(): boolean`
+* LiSDKManager
+    * `init(Context, LiAppCredentials): LiSDKManager`
+    * `isEnvironmentInitialized(): boolean`
+    * `getCoreSDKVersion(): String`
+    * `getApiGatewayHost(): String`
+    * `getCommunityUrl(): String`
+    * `getLiAppCredentials(): LiAppCredentials`
+    * `getNewAuthToken(): String`
+    * `getProxyHost(): String`
+    * `getTenant(): String`
+
+* LiAppCredentials
+    * `getApiProxyHost(): String`
+    * `getClientAppName(): String`
+
+* LiAppCredentials.Builder
 
 # Version 1.2.5
 * We have decoupled SDK initialization from synching the Android app with the Community server. Previously, the app synched with Community as part of `LiSDKManager init(android.content.Context context, LiAppCredentials liAppCredentials)`.
