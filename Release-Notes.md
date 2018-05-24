@@ -22,8 +22,7 @@ There are major changes and enhancements in. Here is a list of major changes:
 * Better API performance
 * Fixed crashes and bugs in the UI Support Library
 * Improved the usability of the demo application
-* Changed the variable names to make them more meaningful - 
-`Initialization now looks like this:
+* Changed the variable names to make them more meaningful - Initialization now looks like this:
 
   ```java
   try {
@@ -49,7 +48,7 @@ There are major changes and enhancements in. Here is a list of major changes:
   <string name="tenantId">PLACE COMMUNITY TENANT ID HERE</string>
   <string name="clientName">PLACE CLIENT APP NAME HERE</string>
   ```
-`
+
 **New methods**
 
 * `initialize(Context, LiAppCredentials): void`
