@@ -15,11 +15,11 @@ Initialization steps include:
 Add the credentials listed in **Community Admin > System > API Apps** to `/res/values/strings.xml`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
 
 ```xml
-<string name="clientAppName">CommunityApiAppNameHere</string>
+<string name="clientName">CommunityApiAppNameHere</string>
 <string name="clientId">CommunityClientIdHere</string>
 <string name="clientSecret">SecretKeyHere</string>
-<string name="communityTenantId">qwerty</string>
-<string name="communityURL">https://your.community.name.here</string>
+<string name="tenantId">qwerty</string>
+<string name="communityUrl">https://your.community.name.here</string>
 ```
 
 # Adding initialization code
@@ -30,11 +30,11 @@ Here is an example of app initialization. To initialize the SDK, would use somet
 ```java
 try {
     LiAppCredentials credentials = new LiAppCredentials(
-            getString(R.string.clientAppName),
+            getString(R.string.clientName),
             getString(R.string.clientId),
             getString(R.string.clientSecret),
-            getString(R.string.communityTenantId),
-            getString(R.string.communityURL),
+            getString(R.string.tenantId),
+            getString(R.string.communityUrl),
             getInstanceId() /* check ahead for more information on `getInstanceId(): String` */
     ); 
     LiSDKManager.initialize(this, credentials);
