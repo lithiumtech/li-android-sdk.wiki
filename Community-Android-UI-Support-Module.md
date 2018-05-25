@@ -1,104 +1,47 @@
-The `li-android-sdk-ui` package (the Support UI) is an optional UI library that includes a support-focused Community workflow. It includes a set of activities and fragments supporting message lists, message posting, community browsing and navigation, and keyword search.
+The `lia-ui` module is an optional UI support library that includes a support-focused Community workflow. It includes a set of Activities and Fragments supporting message lists, message posting, community browsing and navigation, and keyword search. The module depends on `lia-core`.
 
-The Support UI components package requires the [`li-android-sdk-core`](https://github.com/lithiumtech/li-android-sdk-core) library, and is compatible with Android Level 19 (4.4) and above.
-
-See [Community Android SDK UI components](https://github.com/lithiumtech/android-sdk-ui-components/wiki/Community-Android-SDK-UI-components) for descriptions of our activities and fragments.
-
-Find Javadoc [here](https://lithiumtech.github.io/li-android-sdk-ui/).
+See [Community Android SDK UI components](Community-Android-SDK-UI-components) for descriptions of the activities and fragments.
 
 # Get the Support UI package
 
-If you have not already done so, clone the `li-android-sdk-ui package`. Follow the instructions for adding the SDK project and dependencies in [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK#add-the-sdk-and-dependencies-to-your-project). If you choose to build the AARs yourself instead of pulling them from JCenter – as described in the guide – add the following as dependencies, required by the Support UI, in the `build.gradle` file for your module:
+The easiest way to to use the `lia-ui` library is to include it as a dependency in your project.
 
-* compile 'com.android.support:customtabs:25.1.0'
-* compile 'com.squareup.picasso:picasso:2.5.2'
+```
+  compile 'com.lithium.community.android:lia-ui:1.3.0'
+```
 
 # Getting Started with the Support UI
 
-The following example shows how to start our Support UI. It is similar to what you'll see in our [example app](https://github.com/lithiumtech/li-android-sdk-example). We recommend reviewing our example app before starting SDK development.
+Please go through the following sections before continuing
 
-The code in this example creates a button to start the Support UI flow. We also show you where to add required elements to your theme needed by the Support UI. We'll build our credentials and perform initialization when the user taps a "Help and Support" button on our `MainActivity` (the app's Home page). The button will take the user to the `LiSupportHomeActivity` provided in the Support UI library.
+* [Getting Started](Getting-Started-with-the-Community-Android-SDK)
+* [Initializing the SDK](Initializing-the-SDK)
 
-**Note:** The following steps assume that you have generated your OAuth credentials in Community Admin and that the SDK has been initialized. See [Getting Started with the Community Android SDK](https://github.com/lithiumtech/li-android-sdk-core/wiki/Getting-Started-with-the-Community-Android-SDK) for instructions. 
-
-# Launch the UI 
-
-The following code shows how to launch the UI, including:
-
-* Drawing the `MainActivity`
-* Creating a button in the UI to trigger `LiSupportHomeActivity.class`
-* Creating and executing an intent to invoke `LiSupportHomeActivity.class`
-* Building initialization credentials and initialize the app
-
-**Note:** The initialization we show here uses Lithium Registration.
+Once the SDK is initialized and a user is logged in the SDK broadcasts the login success message. Register to this broadcast event using a `BroadcastReceiver` and in the callback start the [LiSupportHomeActivity](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-ui/src/main/java/com/lithium/community/android/ui/components/activities/LiSupportHomeActivity.java)
 
 ```java
-public class MainActivity extends AppCompatActivity {
-  
-    // Create the intent for the LiSupportHomeActivity.
-    // This is the activity to render when the user taps the Help and Support button on the MainActivity.
-    // Build the intent for LiSupportHomeActivity.class
-    private void startHelpAndSupport() {
-        Intent i = new Intent(this, LiSupportHomeActivity.class);
-        this.startActivity(i);
-    }  
-   
-    // Draw MainActivity.
-    // A Help and Support button in the layout that takes the user to LiSupportHomeActivity.
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-          
-        // Create a Help and Support button
-        Button help_and_support = (Button) findViewById(R.id.help_and_support);
-        help_and_support.setOnClickListener(new View.OnClickListener() {
-  
-            // Execute the intent
-            // Make a callback to invoke the LiSupportHomeActivity when the user touches the button.
-            // App initialization called here. Note that credentials are built differently when using SSO.
-            @Override
-            public void onClick(View view) {
-                startHelpAndSupport();
+    private BroadcastReceiver receiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            boolean result = intent.getBooleanExtra(LiCoreSDKConstants.LOGIN_RESULT, false);
+            if (result) {
+                if (LiSDKManager.isInitialized()) {
+                    Intent intent = new Intent(this, LiSupportHomeActivity.class);
+                    intent.putExtra(LiSupportHomeActivity.EXTRA_PARAM_TITLE, getString(R.string.app_name));
+                    this.startActivity(intent);
+                } else {
+                    ToastUtils.notInitialized(this);
+                }
+            } else {
+                Toast.makeText(context, "Login failed", Toast.LENGTH_LONG).show();
             }
-        });
-  
-        // Create the intialization credentials
-        try {
-             LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
-                 .setClientKey(getString(R.string.clientId))
-                 .setClientSecret(getString(R.string.clientSecret))
-                 .setCommunityUri(getString(R.string.communityURL))
-                 .setTenantId(getString(R.string.communityTenantId))
-                 .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
-                 LiSDKManager.init(this, liAppCredentials);
-        } catch (MalformedURLException | URISyntaxException e) {
-            Log.e("lithosphere", e.getMessage());
         }
-    }
-}
+    };
 ```
 
-# Add UI Elements 
-The `onCreate` we created in `MainActivity.java` creates a `help_and_support` button, but we need to define that button in the UI.
+For a complete reference implementation please checkout [LoginActivity](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/LoginActivity.java) of the demo app
 
-First, we'll create a text string for the button title. Open `res/values/strings.xml` and add this:
-
-```xml
-<string name="help_and_support_button_text">Help and Support</string>
-```
-
-Now, we'll add the button to the layout used with `MainActivity`. Open `/res/layout/activity_main.xml`.
-Replace the default TextView element with the following Button element:
-
-```xml
-<!-- Button to go to Help & Support page (LiSupportHomeActivity) -->
-<Button
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:id="@+id/help_and_support"
-    android:text="@string/help_and_support_button_text"/>
-```
+**Note:** The initialization we show here uses Lithium Registration.
 
 ## Add required elements to your theme
 
@@ -163,10 +106,12 @@ Add the following to `/res/values/styles.xml`:
 </resources>
 ```
 
+
+#### Next Steps
+
 At this point, you can build and run your app. 
 
 The Help and Support button on screen launches a flow to browse the community, post messages, search for content, and view your activity.
 
-# Next Steps
-See [Community Android SDK UI components](https://github.com/lithiumtech/android-sdk-ui-components/wiki/Community-Android-SDK-UI-components) for descriptions of our activities and fragments.
+See [Community Android SDK UI components](Community-Android-SDK-UI-components) for descriptions of our activities and fragments.
 
