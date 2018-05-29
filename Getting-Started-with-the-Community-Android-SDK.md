@@ -1,6 +1,4 @@
-This quick-start guide gets you up and running with the Lithium Community Android SDK.
-
-This guide includes the following sections:
+This quick-start guide will get you up and running with the Lithium Community Android SDK.
 
 * [Prerequisites](#prerequisites)
 * [Getting app credentials](#getting-app-credentials)
@@ -11,7 +9,7 @@ This guide includes the following sections:
 
 # Prerequisites
 
-Before starting, this guide assumes you have:
+This guide assumes you have:
 
 * Access to a Lithium Community instance running version 18.4 or later
 * A Community user account with the following permissions granted in Community Admin:  
