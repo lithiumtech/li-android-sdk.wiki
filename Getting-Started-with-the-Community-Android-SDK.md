@@ -12,19 +12,18 @@ This quick-start guide will get you up and running with the Lithium Community An
 This guide assumes you have:
 
 * Access to a Lithium Community instance running version 18.4 or later
-* A Community user account with the following permissions granted in Community Admin:  
-    * Manage API Apps
+* A Community user account with the **Manage API Apps** permission granted in Community Admin 
 * Android Studio 
 
 # Getting app credentials
 
-To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initializing-the-sdk), along with a few other details including your Community URL, your Community tenant ID. You create and manage credentials in **Community Admin > System > API Apps**.
+To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initializing-the-sdk), along with a few other details including your Community URL and your Community tenant ID. You create and manage credentials in **Community Admin > System > API Apps**.
 
 When creating app credentials in Community Admin, you can also configure:
 
 * Which discussion styles to support when using the Community Android SDK Support UI 
 * The response limit for messages returned by LiQL queries used with the Support UI components
-* Your notification provider and provider key, if using [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging)
+* Your notification provider and provider key, if using [push notifications](https://firebase.google.com/docs/cloud-messaging)
 
 **Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](Initializing-the-SDK) for complete instructions.)
 
