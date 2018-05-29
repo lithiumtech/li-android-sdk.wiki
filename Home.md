@@ -10,17 +10,17 @@ The Lithium Community Android SDK helps application developers integrate Lithium
 
 * Core Library
     
-    This is the *lia-core* module which all native Lithium Community implementations will use. This library delivers the basic capabilities of authenticating and interacting with a community while adding support for third-party push notification providers. 
+    This is the **lia-core** module which all native Lithium Community implementations will use. This library delivers the basic capabilities of authenticating and interacting with a community while adding support for third-party push notification providers. 
 
     > For advanced and/or custom integrations, you can use the SDK to interact with a Lithium community using the [Community API v1](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv1) & [Community API v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2).
 
 * UI Support Library
 
-    The *lia-ui* module is an optional UI module that provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, including browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based) for Forum and Blog discussion styles. 
+    The **lia-ui** module is an optional UI module that provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, including browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based) for Forum and Blog discussion styles. 
 
 * Demo Application
 
-    The *lia-demo* module is a sample application to test drive the Community Android SDKs capabilities.
+    The **lia-demo** module is a sample application to test drive the Community Android SDKs capabilities.
 
 | Module | Features |
 | ------- | -------- |
