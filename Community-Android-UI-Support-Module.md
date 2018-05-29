@@ -41,7 +41,7 @@ Once the SDK is initialized and a user is logged in the SDK broadcasts the login
 
 For a complete reference implementation please checkout [LoginActivity](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/LoginActivity.java) of the demo app
 
-> **Note:** This initialization example uses Lithium Registration.
+> **Note:** This example uses Lithium Registration.
 
 ## Add required elements to your theme
 
