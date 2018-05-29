@@ -1,6 +1,6 @@
 This page summarizes the out-of-the-box user interface (UI) components included with the Community Android SDK's `lia-ui` module. For an overview of our API, see [Community Android SDK API providers](Community-Android-SDK-API-reference#about-the-api-providers). See [Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
 
-> **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The SDK UI Support components will not display content or allow actions not granted to the user.
+> **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The Support UI components will not display content or allow actions not granted to the user.
 
 **Activities**
 
@@ -26,7 +26,7 @@ This page summarizes the out-of-the-box user interface (UI) components included 
 
 The SDK provides the following default activities. All activities are included in the `lia-ui` module.
 
-**Note:** Our Login component (LiLoginActivity) is included in the `lia-core` package.
+> **Note:** Our Login component (LiLoginActivity) is included in the `lia-core` package.
 
 ### LiSupportHomeActivity
 
