@@ -1,4 +1,4 @@
-In [Getting started with the Community Android SDK](https://github.com/lithiumtech/lia-sdk-android/wiki/Getting-Started-with-the-Community-Android-SDK#get-initialization-credentials), we describe how to create an API app key and secret and other required credentials in Community Admin. We need to pass these credentials during initialization to make the SDK available to your app. Initialization is required to use our core features and our Support UI components.
+In [Getting started with the Community Android SDK](https://github.com/lithiumtech/lia-sdk-android/wiki/Getting-Started-with-the-Community-Android-SDK#get-initialization-credentials), we describe how to create an API app key and secret and other required credentials in Community Admin. You pass these credentials during initialization to make the SDK available to your app. Initialization is required to use our core features and our Support UI components.
 
 The SDK includes the following utility method on `LiSDKManager` for initialization:
 
@@ -12,7 +12,7 @@ Initialization steps include:
 
 # Adding your credentials
 
-Add the credentials listed in **Community Admin > System > API Apps** to `/res/values/strings.xml`. Also, add your community URL. These will be used by `LiAppCredentials` when you initialize the SDK.
+Add the credentials listed in **Community Admin > System > API Apps** and your community URL to `/res/values/strings.xml`. `LiAppCredentials` uses these strings when you initialize the SDK.
 
 ```xml
 <string name="clientName">CommunityApiAppNameHere</string>
@@ -25,7 +25,8 @@ Add the credentials listed in **Community Admin > System > API Apps** to `/res/v
 # Adding initialization code
 Every app that uses the Community Android SDK must initialize the SDK using `LiAppCredentials`. 
 
-Here is an example of app initialization. To initialize the SDK, would use something like the following snippet in the Main Activity or wherever other app dependencies are initialized.
+Here is an example of app initialization. To initialize the SDK, use something like the following snippet in the Main Activity or wherever other app dependencies are initialized. Notice that the snippet uses a method called `getInstanceId()`. We will talk more about this method in the next section.  
+
 
 ```java
 try {
@@ -45,9 +46,11 @@ try {
 }
 ```
 
-#### Regarding `getInstanceId()`
+## About `getInstanceId()`
 
-A unique static identifier for this device. Use a GUID or Instance ID which is 'Single App' scoped with 'Install-reset' resettability and persistence. Example: `UUID.randomUUID().toString()` persisted in a Shared Preferences. Following is a reference implementation.
+Our example initialization code uses a method called `getInstanceId()`. This method is a unique static identifier for the device. Use a globally-unique identifier (GUID) or instance ID scoped to 'Single app' with 'Install-reset' resettability and persistence. Example: `UUID.randomUUID().toString()` persisted in a Shared Preferences. 
+
+Here is a reference implementation:
 
 ```java
 String getInstanceId() {
@@ -59,7 +62,7 @@ String getInstanceId() {
 
     if (TextUtils.isEmpty(instanceId)) { // if it is null
         instanceId = UUID.randomUUID().toString();  // create a new instance id
-        preferences.edit().putString(INSTANCE_ID, instanceId).apply(); // save it in shared preferences
+        preferences.edit().putString(INSTANCE_ID, instanceId).apply(); // save it in Shared Preferences
     }
 
     return instanceId;
@@ -68,8 +71,8 @@ String getInstanceId() {
 
 # Syncing the app with Community
 
-After successful initialization and before making any REST calls (to the Community API?), you must update the SDK settings with the Community server using:
+After successful initialization, and before making any REST calls to the Community API, you must update the SDK settings with Community server using:
  
 `LiSDKManager.getInstance().syncWithCommunity(context);`
 
-**Note:** If you are using a Community Andriod SDK version earlier than  1.2.5, synching with the Community is done as part of initialization and calling `syncWithCommunity()` is not required.
+> **Note:** If you are using a Community Android SDK version earlier than  1.2.5, synching with the Community is done as part of initialization and calling `syncWithCommunity()` is not required.
