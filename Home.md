@@ -1,4 +1,4 @@
-The Lithium Community Android SDK helps application developers to integrate Lithium Community into Android applications, providing support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](Community-Android-SDK-API-reference) to interact with the Community's APIs.
+The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications. The SDK provides support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](Community-Android-SDK-API-reference) to interact with Community's APIs.
 
 * [Getting Started](Getting-Started-with-the-Community-Android-SDK)
 * [The SDK modules](#Modules)
@@ -6,46 +6,46 @@ The Lithium Community Android SDK helps application developers to integrate Lith
 * [License information](#license)
 * [Documentation and resources](#documentation-and-resources)
 
-### Modules 
+# Modules 
 
 * Core Library
     
     This is the *lia-core* module which all native Lithium Community implementations will use. This library delivers the basic capabilities of authenticating and interacting with a community while adding support for third-party push notification providers. 
 
-    > For advanced and or custom integration you can use the SDK to interact with the Lithium Community using the [Community API v1 & v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=docportalhome).
+    > For advanced and/or custom integrations, you can use the SDK to interact with a Lithium community using the [Community API v1](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv1) & Community API v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2).
 
 * UI Support Library
 
-    The *lia-ui* module is an optional UI support module which provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, such as browse based navigation, keyword search, message posting, and message lists (both board-level and subscription-based), supporting Forum and Blog discussion styles. 
+    The *lia-ui* module is an optional UI module that provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, including browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based) for Forum and Blog discussion styles. 
 
 * Demo Application
 
-    The *lia-demo* module is a sample application to test drive the LIA Android SDKs capabilities.
+    The *lia-demo* module is a sample application to test drive the Community Android SDKs capabilities.
 
-| Modules | Provides |
+| Module | Features |
 | ------- | -------- |
 | lia-core | Authentication<br>Inialization<br>API Providers<br>Custom API Providers<br>Push Notification Support (Firebase GCM) |
-| lia-ui (optional)  | User and Subscriptions activities<br>Message List activity<br>Browse Navigation activity<br>Message View activity<br>Message Post activity<br>Keyword Search and Search Results activity<br>UI Components fragments |
+| lia-ui (optional)  | User and Subscriptions activities<br>Message List activity<br>Browse Navigation activity<br>Message View activity<br>Message Post activity<br>Keyword Search and Search Results activity<br>UI Component fragments |
 
 The SDK is written in Java and is designed to bring Lithium Community functionality to your Android applications. How you use these modules will depend on the goals of your application.
 
 > The Lithium Community Android SDK also supports Lithium Registration, LithiumSSO, and custom SSO [authentication](Authenticating-a-user) implementations. See the Community [Authentication guides](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on our Developer Documentation Portal for information about authentication options.
 
 
-### Compatibility
+# Compatibility
 
-The Community Android SDK packages are compatible with Android API level 19 (4.4) and above. We recommend using the SDK via [Gradle](https://gradle.org/). Checkout the [Getting Started](Getting-Started-with-the-Community-Android-SDK#adding-the-sdk-and-dependencies-to-your-project) for more details.
+The Community Android SDK packages are compatible with Android API level 19 (4.4) and above. We recommend using the SDK via [Gradle](https://gradle.org/). See [Getting Started](Getting-Started-with-the-Community-Android-SDK#adding-the-sdk-and-dependencies-to-your-project) for more details.
 
-### License
+# License
 
-Except as otherwise noted, the Community Android SDK and the Lithium Community Reference app are licensed under the Apache 2.0 License.
+Except where otherwise noted, the Community Android SDK and the Lithium Community Reference app are licensed under the Apache 2.0 License.
 
 Copyright 2018 Lithium Technologies
 
-### Documentation and resources
+# Documentation and resources
 
-* [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK) - provides a quick start.
-* [Community Android SDK API reference](Community-Android-SDK-API-reference) - provides reference material for the API, utility methods, and examples for using, customizing, and creating your own APIs.
+* [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK) - provides a quick start guide
+* [Community Android SDK API reference](Community-Android-SDK-API-reference) - provides reference material for the API, utility methods, and examples for using, customizing, and creating your own APIs
 * [Initializing the SDK](Initializing-the-SDK) - provides initialization examples
 * [Authenticating a user](Authenticating-a-user) - describes the authentication options supported by the SDK
 * [Setting up push notifications](Setting-up-push-notifications) - provides instructions for setting up push notifications for your Community integration
