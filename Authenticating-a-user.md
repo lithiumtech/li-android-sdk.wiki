@@ -40,7 +40,7 @@ The SDK includes the following utility method on [`LiSDKManager`](https://lithiu
 
 ## Authentication UI
 
-The Support UI login flow with Lithium Registration takes the user to the `LiLoginActivity` (`li_login_activity.xml)` where he or she enters a username and password. When using SSO with the Support UI, authentication occurs in the background.
+The Support UI (`lia-ui`) login flow with Lithium Registration takes the user to the `LiLoginActivity` (`li_login_activity.xml)` where he or she enters a username and password. When using SSO with the Support UI, authentication occurs in the background.
 
 ## How to authenticate
 
@@ -59,7 +59,7 @@ When using any other subscription notification service, authenticate using one o
 * [`initLoginFlow(android.content.Context context)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 * [`initLoginFlow(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 
-The Core SDK and Support UI libraries use the same `initLoginFlow` methods.
+The `lia-core` and `lia-ui` libraries use the same `initLoginFlow` methods.
 
 ### Lithium Registration examples
 When using Lithium Registration, but not using Firebase for subscription notification, initiate the authentication flow like this:
