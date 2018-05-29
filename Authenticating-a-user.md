@@ -24,13 +24,13 @@ The Community Android SDK supports the following user authentication options:
 Lithium Registration is the most basic authentication method and is configured in Community Admin.
 A Community user creates an account by providing an email, username, and password. Lithium stores all account information. Password management actions such as Forgot Password or Password Reset are done through the platform.
 
-A username, email, and password are required when creating an account, although Lithium Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on the Lithium Developer Documentation Portal and [Set registration options](https://community.lithium.com/t5/General-system-setup/Set-registration-options/ta-p/108529) in our Community Documentation Knowledge Base.
+A username, email, and password are required when creating an account, although Lithium Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on the Lithium Developer Documentation Portal and [Set registration options](https://community.lithium.com/t5/General-system-setup/Set-registration-options/ta-p/108529) in the [Li Docs Knowledge Base](https://community.lithium.com/t5/Li-Docs/ct-p/communitydoc).
 
 ### LithiumSSO token authentication
 
 LithiumSSO uses a token created using the Community API `LithiumSSOClient` class. (See [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) in the Developer Documentation Portal for sample token-generation code.) After creating the token, store the token as a String in a variable. 
 
-In addition to the SSO developer documentation mentioned above, also see [About Single Sign-On](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and [Configure SSO options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in the Community Documentation Knowledge Base.
+In addition to the SSO developer documentation mentioned above, also see [About Single Sign-On](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and [Configure SSO options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in the [Li Docs Knowledge Base](https://community.lithium.com/t5/Li-Docs/ct-p/communitydoc).
 
 ## Authentication utility methods
 
