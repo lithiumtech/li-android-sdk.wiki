@@ -43,7 +43,7 @@ For a complete reference implementation please checkout [LoginActivity](https://
 
 > **Note:** This example uses Lithium Registration.
 
-## Add required elements to your theme
+# Add required elements to your theme
 
 In order to customize and theme the Support UI, you must define these style attributes in the app's `style.xml`. 
 Add the following to `/res/values/styles.xml`:
@@ -107,7 +107,7 @@ Add the following to `/res/values/styles.xml`:
 ```
 
 
-#### Next Steps
+# Next Steps
 
 At this point, you can build and run your app. 
 
