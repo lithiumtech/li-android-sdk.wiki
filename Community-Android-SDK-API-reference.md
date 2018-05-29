@@ -434,7 +434,7 @@ Returns `LiSubscriptions`
 
 # About the data models
 
-There are pre-defined data models for getting data and creating a request body. Below are the details of different models:
+There are pre-defined data models for getting data and creating a request body. Below are the details of different models.
 
 ## GET Models
 
@@ -629,7 +629,7 @@ These are the clients you can customize:
 # Creating custom API providers
 Our custom GET, POST, and PUT providers enable you to make custom LIQL queries (when using GET) and send custom request bodies (when using POST and PUT).
 
-**Note:** In the API and this document, the terms *custom* and *generic* are synonymous.
+> **Note:** In the API and this document, the terms *custom* and *generic* are synonymous.
 
 Unlike the API providers described earlier in this guide, the custom API providers are not dependent on specific models. Instead, you pass a request body that includes a Community REST API endpoint or LiQL query.
 
