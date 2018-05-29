@@ -23,7 +23,7 @@ When creating app credentials in Community Admin, you can also configure:
 
 * Which discussion styles to support when using the Community Android SDK Support UI 
 * The response limit for messages returned by LiQL queries used with the Support UI components
-* Your notification provider and provider key, if using [push notifications](https://firebase.google.com/docs/cloud-messaging)
+* Your notification provider and provider key, if using [push notifications](Setting-up-push-notifications)
 
 **Important:** Credentials are environment-specific. We recommend generating app credentials in your stage site during development. To point your app at your production community, generate new credentials on your production Community instance, and then change the app credentials in `/res/values/strings.xml`, where credentials are stored. (See [Initializing the SDK](Initializing-the-SDK) for complete instructions.)
 
