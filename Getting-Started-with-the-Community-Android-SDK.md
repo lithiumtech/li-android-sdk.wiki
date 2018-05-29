@@ -107,7 +107,7 @@ The entry should look like this:
     }
     ```
 
-Continue with [Initializing the SDK](Initializing-the-SDK).
+Continue with [Initializing the SDK](#initializing-the-sdk).
 
 # Initializing the SDK
 
@@ -130,7 +130,7 @@ At this point, you're up and running with the Community Android SDK. Next:
 
 * Check out the demo app bundled with the project to see the SDK and UI Support library in action.
 * Reading about the Core SDK and Support UI features:
-    * [Setting up push notifications](Connecting-Firebase-Cloud-Messaging)
+    * [Setting up push notifications](Setting-up-push-notifications)
     * [Community Android SDK UI Components](Community-Android-SDK-UI-components)
     * [Community Android SDK API providers](Community-Android-SDK-API-reference)
     * [Javadoc](https://lithiumtech.github.io/lia-sdk-android/)
