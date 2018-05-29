@@ -1,8 +1,10 @@
-Our Community Android SDK supports browsing through Lithium Communities irrespective of, a user being logged-in or a guest anonymous user. But to actively participate in the community activities like posting a query, blog, forum...etc or replying to a post or kudo-ing a post...etc operations one needs to be logged-in as a registered user. 
+The Community Android SDK supports browsing through Lithium Communities irrespective of a user being logged-in or an anonymous guest. However, to participate in the community activities like posting a question, writing a blog article, replying to a post, giving a post kudos, a user must be a signed-in, registered community member. 
 
-For Authentication, our SDK supports Registration and Single Sign-On authentication options. After a user authenticates through one of these options and gets the right access keys, SDK makes calls to the Community REST APIs (v1 and v2) on behalf of the logged-in user using those keys. Authentication flow must be triggered explicitly in your code. An anonymous user will receive a 401 error (Unauthorised) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorised action in our [Tutorial](Tutorials) guide. 
+The SDK supports Lithium Registration and LithiumSSO authentication options. After a user authenticates through one of these options and receives the corresponding access keys, the SDK makes calls to the Community REST APIs on behalf of the logged-in user using those keys.  
 
-As we've described in [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK), authentication must be launched explicitly in your code. You might include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](Initializing-the-SDK) for initialization instructions.
+An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action in our [Tutorial](Tutorials) guide. 
+
+As we've described in [Getting Started with the Community Android SDK](Getting-Started-with-the-Community-Android-SDK), the authentication flow is launched explicitly in your code. You may include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](Initializing-the-SDK) for initialization instructions.
 
 * [About authentication options](#about-authentication-options)
 * [Authentication utility methods](#authentication-utility-methods)
@@ -19,16 +21,16 @@ The Community Android SDK supports the following user authentication options:
 
 ### Lithium Registration 
 
-Lithium Registration is the most basic authentication method. It is configured in Community Admin.
-A community user creates an account by providing an email, username, and password. Lithium stores all account information. Password management actions such as Forgot Password or Password Reset are done through the platform.
+Lithium Registration is the most basic authentication method and is configured in Community Admin.
+A Community user creates an account by providing an email, username, and password. Lithium stores all account information. Password management actions such as Forgot Password or Password Reset are done through the platform.
 
-A username, email, and password are required when creating an account, although Lithium Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on the Lithium Developer Documentation Portal.
+A username, email, and password are required when creating an account, although Lithium Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on the Lithium Developer Documentation Portal and [Set registration options](https://community.lithium.com/t5/General-system-setup/Set-registration-options/ta-p/108529) in our Community Documentation Knowledge Base.
 
 ### LithiumSSO token authentication
 
 LithiumSSO uses a token created using the Community API `LithiumSSOClient` class. (See [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso) for sample token-generation code.) After creating the token, store the token as a String in a variable. 
 
-In addition to our SSO developer documentation mentioned above, also see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
+In addition to the SSO developer documentation mentioned above, also see our [Administrator's Guide](https://community.lithium.com/t5/Single-Sign-On-SSO/About-Single-Sign-On-SSO/ta-p/108917) and our [article about configuration options](https://community.lithium.com/t5/Single-Sign-On-SSO/Configure-SSO-options/ta-p/108915) in Community Admin.
 
 ## Authentication utility methods
 
