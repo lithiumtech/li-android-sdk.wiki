@@ -16,7 +16,7 @@ This guide includes the following:
 
 ### Requesting push notification configuration
 
-To enable push notifications on your community Lithium executes certain configuration tasks. Before continuing with this guide please send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to enable push notification.
+To enable push notifications on your community, Lithium executes certain configuration tasks. Before continuing with this guide please send an email to [asdkonboarding@lithium.com](mailto:asdkonboarding@lithium.com) to enable push notification. This is a one-time step.
 
 ### Linking Firebase to Lithium Community
 
