@@ -38,7 +38,7 @@ This section describes how to create the bridge between Firebase and your Commun
 
 You must register your native app (using a Firebase refresh token) with Community in order for Community notifications to be delivered. To do this, create an Android Service that extends [FirebaseInstanceIdService](https://firebase.google.com/docs/reference/android/com/google/firebase/iid/FirebaseInstanceIdService) to receive token refresh events.
 
-The Firebase application will call [getToken()](https://firebase.google.com/docs/reference/android/com/google/firebase/iid/FirebaseInstanceIdService.html#onTokenRefresh()) and the new device token should be registered with the Community. 
+The Firebase application will call [getToken()](https://firebase.google.com/docs/reference/android/com/google/firebase/iid/FirebaseInstanceIdService.html#onTokenRefresh()) and the new device token should be registered with the Community. You can see an example of this service (LiFirebaseInstanceIdService) in the [demo application](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/services/LiFirebaseInstanceIdService.java).
 
 ```java 
 public class LiaFirebaseInstanceIdService extends FirebaseInstanceIdService {
@@ -65,9 +65,7 @@ public class LiaFirebaseInstanceIdService extends FirebaseInstanceIdService {
 }
 ```
 
-You can see an example of this service (LiFirebaseInstanceIdService) in the [demo application](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/services/LiFirebaseInstanceIdService.java). You must also register the service in the Manifest XML.
-
-Register the service in the AndroidManifest.
+You must also register the service in the Manifest XML. Register the service in the AndroidManifest.
 
 ```xml
 <service android:name="com.lithium.community.android.example.services.LiFirebaseInstanceIdService">
@@ -81,9 +79,9 @@ Register the service in the AndroidManifest.
 
 The default notification service displays a notification on the Android device and opens your native application. Alternatively, you can customize the layout and what activity is displayed when the user taps the notification.
 
-To customize the notification override the default FirebaseMessagingService. The default implementation packaged with the SDK is [LiFirebaseMessagingService](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-core/src/main/java/com/lithium/community/android/notification/LiFirebaseMessagingService.java) and another custom implementation can be found in the demo app ([RefAppNotificationService](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/services/RefAppNotificationService.java)).
+To customize the notification override the default `FirebaseMessagingService`. The default implementation packaged with the SDK is [LiFirebaseMessagingService](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-core/src/main/java/com/lithium/community/android/notification/LiFirebaseMessagingService.java) and another custom implementation can be found in the demo app ([RefAppNotificationService](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-demo/src/main/java/com/lithium/community/android/example/services/RefAppNotificationService.java)).
 
-The following example overrides the default behavior. It takes the user to the LiConversationActivity when the user taps the notification.
+The following example overrides the default behavior. It takes the user to the `LiConversationActivity` when the user taps the notification.
  
 To complete the customization, we override the default service in the Manifest XML:
 
@@ -96,7 +94,7 @@ To complete the customization, we override the default service in the Manifest X
             </intent-filter>
         </service>
 
-        <!-- remove the above firebase messaging service to use SDKs default implementation -->
+        <!-- Remove the above Firebase Messaging Service to use SDKs default implementation -->
         
         <!--<service
             android:name="com.lithium.community.android.notification.LiFirebaseMessagingService"
