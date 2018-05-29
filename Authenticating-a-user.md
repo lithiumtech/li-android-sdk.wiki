@@ -1,4 +1,4 @@
-The Community Android SDK supports browsing through Lithium Communities irrespective of a user being logged-in or an anonymous guest. However, to participate in the community activities like posting a question, writing a blog article, replying to a post, giving a post kudos, a user must be a signed-in, registered community member. 
+The Community Android SDK supports browsing through Lithium Communities irrespective of being a logged-in or an anonymous guest. However, to participate in the community activities like posting a question, writing a blog article, replying to a post, giving a post kudos, a user must be a signed-in, registered community member. 
 
 The SDK supports Lithium Registration and LithiumSSO authentication options. After a user authenticates through one of these options and receives the corresponding access keys, the SDK makes calls to the Community REST APIs on behalf of the logged-in user using those keys.  
 
