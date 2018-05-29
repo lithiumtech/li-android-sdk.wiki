@@ -134,5 +134,3 @@ At this point, you're up and running with the Community Android SDK. Next:
     * [Community Android SDK UI Components](Community-Android-SDK-UI-components)
     * [Community Android SDK API providers](Community-Android-SDK-API-reference)
     * [Javadoc](https://lithiumtech.github.io/lia-sdk-android/)
-
-These documents provide an overview of the Core, UI Support libraries.
