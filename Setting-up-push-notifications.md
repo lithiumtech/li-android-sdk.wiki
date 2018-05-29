@@ -25,8 +25,8 @@ This section describes how to create the bridge between Firebase and your Commun
 **To generate the key:**
 
 1. In the Firebase console, go to **Settings > Cloud Messaging** for your app.
-1. Look for the **Server Key**.
-    <img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/firebaseConsoleLegacyServerKey.png" alt="Legacy Server Key Field" width="75%" height="75%">
+1. Look for the **Server Key**.<br>
+    <img src="https://s3-us-west-2.amazonaws.com/lithium-android-sdk/docs/img/firebaseConsoleLegacyServerKey.png" alt="Legacy Server Key Field" width="75%" height="75%"><br>
 1. Log into Community and open **Community Admin > System > API Apps**.
 1. Click **Edit** to edit your app configuration (or click **Create** if you have not yet set up your app in Community Admin).
 1. In the **Push Notification Server Key** field, enter the server key from the Firebase Console.
