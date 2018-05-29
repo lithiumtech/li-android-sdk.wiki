@@ -40,7 +40,7 @@ The SDK includes the following utility method on [`LiSDKManager`](https://lithiu
 
 ## Authentication UI
 
-The Support UI (`lia-ui`) login flow with Lithium Registration takes the user to the `LiLoginActivity` (`li_login_activity.xml)` where he or she enters a username and password. When using SSO with the Support UI, authentication occurs in the background.
+The Support UI login flow with Lithium Registration takes the user to the `LiLoginActivity` (`li_login_activity.xml)` where he or she enters a username and password. When using SSO with the Support UI, authentication occurs in the background.
 
 ## How to authenticate
 
@@ -52,7 +52,6 @@ When using Firebase Cloud Messaging, authenticate using one of the following:
 
 * [`initLoginFlow(android.content.Context context, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
 * [`initLoginFlow(android.content.Context context, java.lang.String ssoToken, LiDeviceTokenProvider liDeviceTokenProvider)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#initLoginFlow-android.content.Context-)
-
 
 When using any other subscription notification service, authenticate using one of these:
 
@@ -81,7 +80,7 @@ When using Lithium Registration along with Firebase for subscription notificatio
 
 ### LithiumSSO examples
 
-When using LithiumSSO, but not using Firebase for subscription notification, simply pass the SSO token generated using the instructions in [Authentication Overview﻿](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview), along with the Android context  like this: 
+When using LithiumSSO, but not using Firebase for subscription notification, simply pass the SSO token generated using the instructions in [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso), along with the Android context  like this: 
 
 ```java
 LiSDKManager.getInstance().initLoginFlow(context, "<SSO Token>");
