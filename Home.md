@@ -6,31 +6,17 @@ The Lithium Community Android SDK helps application developers integrate Lithium
 * [License information](#license)
 * [Documentation and resources](#documentation-and-resources)
 
-# Modules 
+# Modules    
 
-* Core Library
-    
-    This is the **lia-core** module which all native Lithium Community implementations will use. This library delivers the basic capabilities of authenticating and interacting with a community while adding support for third-party push notification providers. 
-
-    > For advanced and/or custom integrations, you can use the SDK to interact with a Lithium community using the [Community API v1](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv1) & [Community API v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2).
-
-* UI Support Library
-
-    The **lia-ui** module is an optional UI module that provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, including browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based) for Forum and Blog discussion styles. 
-
-* Demo Application
-
-    The **lia-demo** module is a sample application to test drive the Community Android SDKs capabilities.
-
-| Module | Features |
-| ------- | -------- |
-| lia-core | Authentication<br>Inialization<br>API Providers<br>Custom API Providers<br>Push Notification Support (Firebase GCM) |
-| lia-ui (optional)  | User and Subscriptions activities<br>Message List activity<br>Browse Navigation activity<br>Message View activity<br>Message Post activity<br>Keyword Search and Search Results activity<br>UI Component fragments |
+| Module | Description | Features |
+| ------- | -------- | ---------- |
+| lia-core | This is the module that all native Lithium Community implementations will use. This library delivers the basic capabilities of authenticating and interacting with a community while adding support for third-party push notification providers. For advanced and/or custom integrations, you can use the SDK to interact with a Lithium community using the [Community API v1](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv1) & [Community API v2](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2). | Authentication<br>Inialization<br>API Providers<br>Custom API Providers<br>Push Notification Support (Firebase GCM) |
+| lia-ui (optional)  | This is an optional UI module that provides a general support experience with self-service components helping users post messages, search for solutions and content, and browse your community. This package provides the fastest path to using Lithium Community within your Android application. This UI provides customer support-focused components, including browse-based navigation, keyword search, message posting, and message lists (both board-level and subscription-based) for Forum and Blog discussion styles.  | User and Subscriptions activities<br>Message List activity<br>Browse Navigation activity<br>Message View activity<br>Message Post activity<br>Keyword Search and Search Results activity<br>UI Component fragments |
+| lia-demo) | This module is a sample application to test drive the Community Android SDKs capabilities. |  |
 
 The SDK is written in Java and is designed to bring Lithium Community functionality to your Android applications. How you use these modules will depend on the goals of your application.
 
-> The Lithium Community Android SDK also supports Lithium Registration, LithiumSSO, and custom SSO [authentication](Authenticating-a-user) implementations. See the Community [Authentication guides](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on our Developer Documentation Portal for information about authentication options.
-
+The Lithium Community Android SDK also supports Lithium Registration, LithiumSSO, and custom SSO [authentication](Authenticating-a-user) implementations. See the Community [Authentication guides](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=authoverview) on our Developer Documentation Portal for information about authentication options.
 
 # Compatibility
 
