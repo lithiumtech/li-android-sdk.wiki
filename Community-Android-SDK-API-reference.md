@@ -57,9 +57,9 @@ Returns `true` iff the user is logged in else `false.
 
 _Since 1.3.0_
 
-To check if the SDK is initialized correctly. Should be used before invoking APIs of the SDK or components which depend on it.
+Used to check whether the SDK is initialized correctly. Should be used before invoking APIs of the SDK or components which depend on it.
 
-Returns `true` iff SDK is fully initialized, otherwise `false`
+Returns `true` if the SDK is fully initialized, otherwise `false`
 
 ### `isEnvironmentInitialized(): boolean`
 
@@ -89,13 +89,13 @@ Initializes a login flow using LithiumSSO. Takes `context` and the SSO token gen
 
 ### `logout(Context): void`
 
-Logs the current user out of the community and flushes auth state.
+Logs the current user out of the community and flushes the authentication state.
 
 # About the API providers
 
-When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-ui), or you can build your own Community integration.
+When using the Community Android SDK, you can use our [Support UI](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-ui) or you can build your own Community integration.
 
-To help you build your own Community experience, we supply a set of API providers on `LiClientManager`. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; they are convenience methods to support your app development.
+To help you build your own Community experience, we supply a set of API providers on `LiClientManager`. These providers bundle lower-level APIs along with additional logic to get and set data in Community. The providers themselves do not supply user interface devices; the providers are convenience methods to support your app development.
 
 The providers fall into the following general categories:
 
@@ -109,9 +109,9 @@ The providers fall into the following general categories:
 
 Each provider returns a [data model](#about-the-data-models). The models provide GET and POST calls to use the data returned from the provider.
 
-Our API providers are designed to meet the general needs of a Community integration. If our API providers don't meet your needs, you can create your own using our [custom API providers](#creating-custom-api-providers), which provide the flexibility of using custom LiQL queries and request bodies. Our API providers support the blog and forum conversation styles. You can also customize our API providers to use a [custom filter and sort clauses](#customizing-queries-in-the-api-providers).
+Our API providers are designed to meet the general needs of a Community integration. If our API providers don't meet your needs, you can create your own using our [custom API providers](#creating-custom-api-providers), which provide the flexibility of using custom LiQL queries and request bodies. Our API providers support the Blog and Forum conversation styles. You can also customize our API providers to use [custom filter and sort clauses](#customizing-queries-in-the-api-providers).
 
-**Note:** All providers respect the permissions assigned to the user in context based on their role(s) in Community.
+> **Note:** All providers respect the permissions assigned to the user in context based on their role(s) in Community.
 
 # Building the client request
 
