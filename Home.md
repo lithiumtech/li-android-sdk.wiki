@@ -1,4 +1,4 @@
-The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications. The SDK provides support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](Community-Android-SDK-API-reference) to interact with Community's APIs.
+The Lithium Community Android SDK helps application developers integrate Lithium Community into Android applications. The SDK provides support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](API-Reference) to interact with Community's APIs.
 
 * [Getting Started](Getting-Started)
 * [Community Android SDK modules](#community-android-sdk-modules)
@@ -22,7 +22,7 @@ The Lithium Community Android SDK also supports Lithium Registration, LithiumSSO
 
 # Compatibility
 
-The Community Android SDK packages are compatible with Android API level 19 (4.4) and above. We recommend using the SDK via [Gradle](https://gradle.org/). See [Getting Started](Getting-Started-with-the-Community-Android-SDK#adding-the-sdk-and-dependencies-to-your-project) for more details.
+The Community Android SDK packages are compatible with Android API level 19 (4.4) and above. We recommend using the SDK via [Gradle](https://gradle.org/). See [Getting Started](Getting-Started#adding-the-sdk-and-dependencies-to-your-project) for more details.
 
 # License
 
@@ -33,7 +33,7 @@ Copyright 2018 Lithium Technologies
 # Documentation and resources
 
 * [Getting Started](Getting-Started) - provides a quick start guide
-* [API reference](Community-Android-SDK-API-reference) - provides reference material for the API, utility methods, and examples for using, customizing, and creating your own APIs
+* [API reference](API-Reference) - provides reference material for the API, utility methods, and examples for using, customizing, and creating your own APIs
 * [Initializing the SDK](Initializing-the-SDK) - provides initialization examples
 * [Authenticating a user](Authenticating-a-user) - describes the authentication options supported by the SDK
 * [Setting up push notifications](Setting-up-push-notifications) - provides instructions for setting up push notifications for your Community integration

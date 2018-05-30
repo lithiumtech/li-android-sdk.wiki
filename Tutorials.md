@@ -19,7 +19,7 @@ We’ll give you a quick introduction to them here, as you’ll be seeing these 
 
 `LiClientManager` is the class that includes all of the Community Android SDK API providers to interact with Community.You’ll be using this class to make POST, PUT, and GET actions for things like posting a message, giving a kudo, adding an image, creating a user, and so on. This class also includes methods for you to make custom POST, PUT, and GET actions. For custom POST and PUT actions, you will provide a Community API v2 endpoint path and a request body. For custom GET actions, you will provide a LiQL query.
 
-`LiClientRequestParams` is a class that includes all of the request parameter builders used with our API providers. Each provider has a unique set of parameters, but all of them require the Android context. See [Community Android SDK API reference](Community-Android-SDK-API-reference) and Javadoc for details. 
+`LiClientRequestParams` is a class that includes all of the request parameter builders used with our API providers. Each provider has a unique set of parameters, but all of them require the Android context. See [Community Android SDK API reference](API-Reference) and Javadoc for details. 
 
 `LiPostClientResponse` represents the response to a POST action. The class includes methods to get the response, and to get specific details about the response like the HTTP code and status, and the JSON object if one is included.
 

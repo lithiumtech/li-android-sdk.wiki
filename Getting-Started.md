@@ -34,7 +34,7 @@ When creating app credentials in Community Admin, you can also configure:
 1. Enter a **Display Name** for your app.
 
 1. (Optional) If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
-1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is only reflected in the UI Support library components. This setting does not affect our core [APIs](Community-Android-SDK-API-reference).
+1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is only reflected in the UI Support library components. This setting does not affect our core [APIs](API-Reference).
 1. (Optional) If using Firebase Cloud Messaging or APNS, select the **Push Notification Adapter** type you are using and add your **Push Notification Server Key**.
 1. Click **Save**.
 
@@ -131,6 +131,6 @@ At this point, you're up and running with the Community Android SDK. Next:
 * Check out the demo app bundled with the project to see the SDK and UI Support library in action.
 * Reading about the Core SDK and Support UI features:
     * [Setting up push notifications](Setting-up-push-notifications)
-    * [Community Android SDK UI Components](Community-Android-SDK-UI-components)
-    * [Community Android SDK API providers](Community-Android-SDK-API-reference)
+    * [Community Android SDK UI Components](Support-UI-Components)
+    * [Community Android SDK API providers](API-Reference)
     * [Javadoc](https://lithiumtech.github.io/lia-sdk-android/)

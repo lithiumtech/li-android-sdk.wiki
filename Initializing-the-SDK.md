@@ -1,4 +1,4 @@
-In [Getting started with the Community Android SDK](https://github.com/lithiumtech/lia-sdk-android/wiki/Getting-Started-with-the-Community-Android-SDK#get-initialization-credentials), we describe how to create an API app key and secret and other required credentials in Community Admin. You pass these credentials during initialization to make the SDK available to your app. Initialization is required to use our core features and our Support UI components.
+In [Getting started with the Community Android SDK](https://github.com/lithiumtech/lia-sdk-android/wiki/Getting-Started#get-initialization-credentials), we describe how to create an API app key and secret and other required credentials in Community Admin. You pass these credentials during initialization to make the SDK available to your app. Initialization is required to use our core features and our Support UI components.
 
 The SDK includes the following utility method on `LiSDKManager` for initialization:
 

@@ -1,6 +1,6 @@
 The `lia-ui` module is an optional UI support library that includes a support-focused Community workflow. It includes a set of Activities and Fragments supporting message lists, message posting, community browsing and navigation, and keyword search. The module depends on `lia-core`.
 
-See [Community Android SDK UI components](Community-Android-SDK-UI-components) for descriptions of the activities and fragments.
+See [Community Android SDK UI components](Support-UI-Components) for descriptions of the activities and fragments.
 
 # Get the Support UI package
 
@@ -14,7 +14,7 @@ The easiest way to to use the `lia-ui` library is to include it as a dependency 
 
 Please go through the following sections before continuing
 
-* [Getting Started](Getting-Started-with-the-Community-Android-SDK)
+* [Getting Started](Getting-Started)
 * [Initializing the SDK](Initializing-the-SDK)
 
 Once the SDK is initialized and a user is logged in the SDK broadcasts the login success message. Register to this broadcast event using a `BroadcastReceiver` and in the callback start the [LiSupportHomeActivity](https://github.com/lithiumtech/lia-sdk-android/blob/master/lia-ui/src/main/java/com/lithium/community/android/ui/components/activities/LiSupportHomeActivity.java)
@@ -113,5 +113,5 @@ At this point, you can build and run your app.
 
 The Help and Support button on screen launches a flow to browse the community, post messages, search for content, and view your activity.
 
-See [Community Android SDK UI components](Community-Android-SDK-UI-components) for descriptions of our activities and fragments.
+See [Community Android SDK UI components](Support-UI-Components) for descriptions of our activities and fragments.
 
