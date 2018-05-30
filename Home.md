@@ -26,7 +26,7 @@ The Community Android SDK packages are compatible with Android API level 19 (4.4
 
 # License
 
-Except where otherwise noted, the Community Android SDK and the Lithium Community Reference app are licensed under the Apache 2.0 License.
+Except where otherwise noted, the Community Android SDK and the Lithium Community Demo application are licensed under the Apache 2.0 License.
 
 Copyright 2018 Lithium Technologies
 

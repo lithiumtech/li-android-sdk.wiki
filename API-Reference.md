@@ -1,6 +1,6 @@
 This guide provides reference information for the Lithium API providers, as well as examples of using, customizing, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
 
-See our [reference application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo) for working examples.
+See our [demo application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo) for working examples.
 
 Topics include:
 
