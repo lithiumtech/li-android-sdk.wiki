@@ -48,9 +48,8 @@ For ex: a MessageTarget is created to subscribe for a Message post.
 LiPostClientResponse instance is returned on success which contains 
             a json body 
 
-`
-
-{
+        
+        {
 "status": "success",
 "message": "",
 "http_code": 200,
@@ -74,10 +73,8 @@ LiPostClientResponse instance is returned on success which contains
 },
 "metadata": {}
 }
-
-`
-
-
+        
+        
 #Getting all subscriptions
 
 To get all the subscriptions a user is subscribed to
