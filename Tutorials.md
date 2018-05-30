@@ -3,6 +3,7 @@ This guide provides tutorials for working with the Community Android SDK API  pr
 * [Intro to the Client classes](#intro-to-the-client-classes)
 * [Handling a 401 authentication error](#handling-a-401-authentication-error)
 * [Working with messages](#working-with-messages)
+* [Subscriptions](#subscriptions)
 
 # Intro to the Client classes
 When you work with our API providers and utility methods to interact with Lithium Community entities like users, messages, kudos, and images, you’ll generally be working with these classes:
@@ -244,3 +245,7 @@ replyMessageClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse>
 ```
            
 Just like when creating a topic message, we will use `LiPostClientResponse.getResponse().getHttpCode()` to get the HTTP response code to display the appropriate message post confirmation message and take the next actions. 
+
+#Subscriptions
+
+A detailed discussion about how to subscribe to a message, board or in general a post is discussed under [Guide to Subscriptions](Guide-to-Subscriptions)
