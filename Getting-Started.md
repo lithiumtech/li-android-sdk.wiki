@@ -131,6 +131,6 @@ At this point, you're up and running with the Community Android SDK. Next:
 * Check out the demo app bundled with the project to see the SDK and UI Support library in action.
 * Reading about the Core SDK and Support UI features:
     * [Setting up push notifications](Setting-up-push-notifications)
-    * [Community Android SDK UI Components](Support-UI-Components)
-    * [Community Android SDK API providers](API-Reference)
+    * [SDK UI Components](Support-UI-Components)
+    * [API providers](API-Reference#about-the-api-providers)
     * [Javadoc](https://lithiumtech.github.io/lia-sdk-android/)

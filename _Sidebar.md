@@ -10,5 +10,5 @@
 * [API reference](API-Reference)
 * [Tutorials](Tutorials)
 * [Community primer](Community-primer)
-* [Release Notes](Release-notes)
+* [Release notes](Release-notes)
 
