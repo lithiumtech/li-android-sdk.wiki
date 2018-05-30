@@ -3,7 +3,7 @@ It is ideal for anybody in a community to subscribe to something important - be 
 A message, a board or in general a post is considered as a 'target', to which one subscribes or unsubscribes.
 Each 'target' is represented by an unique identifier - 'id'.
 
-By the way all calls made to subscriptions are authenticated, Anonymous calls are not honoured. Make sure user is logged in through LiSDKManager. i.e,
+By the way, all the calls made to subscriptions are authenticated, Anonymous calls are not honoured. Make sure user is logged in through LiSDKManager. i.e,
 
         
         LiSDKManager.getInstance().isUserLoggedIn() == true
