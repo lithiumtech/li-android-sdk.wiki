@@ -4,7 +4,7 @@ A message, a board or a post is considered as a 'target' to which one subscribes
 Each 'target' is represented by an unique identifier - 'id'.
 
 #Subscribing to a post
-Create a target - 
+### Create a target - 
 For ex: a MessageTarget is created to subscribe for a Message post.
 `
 
@@ -13,20 +13,20 @@ For ex: a MessageTarget is created to subscribe for a Message post.
 
 `
 
-Create a subscription POST model -
+### Create a subscription POST model -
 `
 
         LiSubscriptionPostModel postModel = new LiSubscriptionPostModel(target);
 
 `
-Create a subscription parameter - 
-`
+### Create a subscription parameter - 
 
+`
 
         LiClientRequestParams.LiPostSubscriptionParams params = new LiClientRequestParams.LiPostSubscriptionParams(mContext, target);
 
 `
-Now Create a post client and make a request - 
+### Create a post client and make a request - 
 `
 
         liClient = LiClientManager.getSubscriptionPostClient(params);
