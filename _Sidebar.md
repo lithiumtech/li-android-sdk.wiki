@@ -7,7 +7,6 @@
 * [Setting up push notifications](Setting-up-push-notifications)
 * [Support UI Module](Support-UI-Module)
 * [Support UI Components](Support-UI-Components)
-* [Guide to Subscriptions](Guide-to-Subscriptions)
 * [API reference](API-Reference)
 * [Tutorials](Tutorials)
 * [Community primer](Community-primer)
