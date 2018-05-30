@@ -4,7 +4,7 @@ The SDK supports Lithium Registration and LithiumSSO authentication options. Aft
 
 An anonymous user will receive a 401 error (Unauthorized) if the user attempts to perform an action that he or she does not have permission to do. We show an example of how to check for a 401 error and how to start the login flow when attempting to perform an unauthorized action in our [Tutorial](Tutorials) guide. 
 
-As we've described in [Getting Started](Getting-Started), the authentication flow is launched explicitly in your code. You may include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](Initializing-the-SDK) for initialization instructions.
+As we've described in [Getting Started](Getting-Started), the authentication flow is launched explicitly in your code. You may include it in your initialization code, or trigger the flow at some point after you have initialized the SDK, such as when the user attempts to perform an action like replying to a message or giving a kudo. See [Initializing the SDK](Initializing-the-SDK) for the initialization instructions.
 
 * [About authentication options](#about-authentication-options)
 * [Authentication utility methods](#authentication-utility-methods)
