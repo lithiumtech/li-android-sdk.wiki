@@ -145,7 +145,7 @@ Which is a list of the items similar to the ones got when subscribed.
    
 #Un-subscribing from a post
 
-To unsubscribe from an already subscribed post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#Getting_all_subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#Subscribing_to_a_post) call.
+To unsubscribe from an already subscribed post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#getting-all-subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#subscribing-to-a-post) call.
 
 ###Create a subscription delete client parameter - 
 
