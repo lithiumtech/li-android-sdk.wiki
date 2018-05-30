@@ -1,7 +1,7 @@
 #### Table of Contents
 
 * [Home](Home)
-* [Getting Started](Getting-Started-with-the-Community-Android-SDK)
+* [Getting Started](Getting-Started)
 * [Initializing the SDK](Initializing-the-SDK)
 * [Authenticating a user](Authenticating-a-user)
 * [Setting up push notifications](Setting-up-push-notifications)
