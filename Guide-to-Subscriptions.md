@@ -6,33 +6,33 @@ Each 'target' is represented by an unique identifier - 'id'.
 #Subscribing to a post
 ### Create a target - 
 For ex: a MessageTarget is created to subscribe for a Message post.
-`
+
 
         String messageId = "message:test";
         LiSubscriptionPostModel.Target target = new LiSubscriptionPostModel.MessageTarget(messageId);
 
-`
+
 
 ### Create a subscription POST model -
-`
+
 
         LiSubscriptionPostModel postModel = new LiSubscriptionPostModel(target);
 
-`
+
 ### Create a subscription parameter - 
 
-`
+
 
         LiClientRequestParams.LiPostSubscriptionParams params = new LiClientRequestParams.LiPostSubscriptionParams(mContext, target);
 
-`
+
 ### Create a post client and make a request - 
-`
+
 
         liClient = LiClientManager.getSubscriptionPostClient(params);
         liClient.processAsync(callback);
 
-`
+
 
 #Getting all subscriptions
 
