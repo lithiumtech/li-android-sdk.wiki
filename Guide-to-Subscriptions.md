@@ -45,8 +45,8 @@ For ex: a MessageTarget is created to subscribe for a Message post.
 
 ###Processing the response -
 
-LiPostClientResponse instance is returned on success which contains 
-            a json body 
+LiPostClientResponse instance is returned on success which contains a json body - 
+example : 
 
 `        
 {
@@ -74,7 +74,8 @@ LiPostClientResponse instance is returned on success which contains
 "metadata": {}
 }
  `       
-        
+It necessarily should return a target(Message or board or any post) and a subscriber(a user), an most importantly and 'id' which is considered as subscription-id for any further subscription references, as in while unsubscribing the calls would need this 'id'.
+
 #Getting all subscriptions
 
 To get all the subscriptions a user is subscribed to
@@ -92,10 +93,75 @@ To get all the subscriptions a user is subscribed to
             
 ###Processing the response - 
 
-            
+On success the response json would look like - 
+`{
+  "status" : "success",
+  "message" : "",
+  "http_code" : 200,
+  "data" : {
+    "type" : "subscriptions",
+    "list_item_type" : "subscription",
+    "size" : 2,
+    "items" : [ {
+      "type" : "subscription",
+      "id" : "32",
+      "href" : "/subscriptions/32",
+      "target" : {
+        "type" : "message",
+        "id" : "568",
+        "href" : "/messages/568",
+        "view_href" : "/t5/abc/A-new-question/m-p/568#M271"
+      },
+      "subscriber" : {
+        "type" : "user",
+        "id" : "583464189",
+        "href" : "/users/583464189",
+        "view_href" : "/t5/user/viewprofilepage/user-id/583464189",
+        "login" : "Naren"
+      }
+    }, {
+      "type" : "subscription",
+      "id" : "30",
+      "href" : "/subscriptions/30",
+      "target" : {
+        "type" : "message",
+        "id" : "571",
+        "href" : "/messages/571",
+        "view_href" : "/t5/Cross-Device-Demo/A-new-question/m-p/571#M44"
+      },
+      "subscriber" : {
+        "type" : "user",
+        "id" : "583464189",
+        "href" : "/users/583464189",
+        "view_href" : "/t5/user/viewprofilepage/user-id/583464189",
+        "login" : "Naren"
+      }
+    } ]
+  },
+  "metadata" : { }
+}`
+         
+Which is a list of the items similar to the ones got when subscribed.
+   
 #Un-subscribing from a post
 
-To unsubscribe from an already subscribed post 
+To unsubscribe from an already subscribed post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](#Getting_all_subscriptions) or a single subscription obtained as a response to [subscribe](Subscribing to a post) call.
 
 ###Create a subscription delete client parameter - 
 
+            
+             String subscriptionId = "";
+             LiClientRequestParams params = new LiClientRequestParams.LiDeleteSubscriptionParams(getContext(), subscriptionId);
+             
+
+###Create a delete subscription client and process - 
+
+             
+             LiClient client = new LiClientManager.getSubscriptionDeleteClient(params);
+             client.processAsync(callback);
+            
+
+### Process the response - 
+On success, the response would necessarily look like
+
+`{"status":"success","message":"","http_code":200,"data":{},"metadata":{}}`
