@@ -24,26 +24,26 @@ For ex: a MessageTarget is created to subscribe for a Message post.
 
 
 
-###Create a subscription POST model -
+* Create a subscription POST model -
 
 
         LiSubscriptionPostModel postModel = new LiSubscriptionPostModel(target);
 
 
-###Create a subscription parameter - 
+* Create a subscription parameter - 
 
 
 
         LiClientRequestParams.LiPostSubscriptionParams params = new LiClientRequestParams.LiPostSubscriptionParams(mContext, target);
 
 
-###Create a post client and make a request - 
+* Create a post client and make a request - 
 
 
         liClient = LiClientManager.getSubscriptionPostClient(params);
         liClient.processAsync(callback);
 
-###Processing the response -
+* Processing the response -
 
 LiPostClientResponse instance is returned on success which contains a json body - 
 example : 
@@ -80,18 +80,18 @@ It necessarily should return a target(Message or board or any post) and a subscr
 
 To get all the subscriptions a user is subscribed to
 
-###Create a subscription parameter -
+* Create a subscription parameter -
 
             LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiUserSubscriptionsClientRequestParams(mContext);
 
 
-###Create a get client and make a request - 
+* Create a get client and make a request - 
 
             
             LiClient subscriptionsClient = LiClientManager.getUserSubscriptionsClient(liClientRequestParams);
             subscriptionsClient.processAsync(callback...);
             
-###Processing the response - 
+* Processing the response - 
 
 On success the response json would look like - 
 `{
@@ -147,21 +147,21 @@ Which is a list of the items similar to the ones got when subscribed.
 
 To unsubscribe from an already subscribed post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#getting-all-subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#subscribing-to-a-post) call.
 
-###Create a subscription delete client parameter - 
+* Create a subscription delete client parameter - 
 
             
              String subscriptionId = "";
              LiClientRequestParams params = new LiClientRequestParams.LiDeleteSubscriptionParams(getContext(), subscriptionId);
              
 
-###Create a delete subscription client and process - 
+* Create a delete subscription client and process - 
 
              
              LiClient client = new LiClientManager.getSubscriptionDeleteClient(params);
              client.processAsync(callback);
             
 
-### Process the response - 
+* Process the response - 
 On success, the response would necessarily look like
 
 `{"status":"success","message":"","http_code":200,"data":{},"metadata":{}}`
