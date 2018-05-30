@@ -36,4 +36,16 @@ For ex: a MessageTarget is created to subscribe for a Message post.
 
 #Getting all subscriptions
 
+To get all the subscriptions a user is subscribed to
+
+### Create a subscription parameter -
+
+            LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiUserSubscriptionsClientRequestParams(getActivity());
+
+
+### Create a get client and make a request - 
+
+            LiClient subscriptionsClient = LiClientManager.getUserSubscriptionsClient(liClientRequestParams);
+
+
 #Un-subscribing from a post
