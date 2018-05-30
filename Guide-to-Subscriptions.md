@@ -11,8 +11,8 @@ By the way, all the calls made to subscriptions are authenticated, Anonymous cal
 Once that is set. Subscription API calls also work similar to any other API calls made through SDK APIs.
 * Create a respective API-method client parameter,
 * Create a respective API-method client,
-* process the client request it synchronously or asynchronously as needed, and finally
-* process the response.
+* Process the client request it synchronously or asynchronously as needed, and finally
+* Process the response.
 
 #Subscribing to a post
 ###Create a target - 
