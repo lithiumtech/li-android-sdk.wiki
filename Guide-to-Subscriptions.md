@@ -1,20 +1,28 @@
-It is ideal for anybody in a community to subscribe to something important - be it a message, board, category...etc. This document helps to integrate subscription operations into an Android application through Community SDK APIs.
+Subscriptions are a powerful way for users to stay engaged with a community. A subscription to a conversation, a board, a category, or even a label, alerts users to activity important to them.
+ 
+This tutorial will teach you how to integrate subscription operations into an Android application through Community SDK APIs.
 
-A message, a board or in general a post is considered as a 'target', to which one subscribes or unsubscribes.
-Each 'target' is represented by an unique identifier - 'id'.
+A subscription operates on a `target` -- the community, a category, a board, a message, or a label. Each target is represented by an unique identifier - `id`. Users subscribe or unsubscribe to a single target for each subscription they create in the community. 
 
-By the way, all the calls made to subscriptions are authenticated, Anonymous calls are not honoured. Make sure user is logged in through LiSDKManager. i.e,
+Subscription API calls also work similar to any other API calls made through SDK APIs. In this tutorial, you'll learn how to:
 
-        
-        LiSDKManager.getInstance().isUserLoggedIn() == true
-        
-Once that is set. Subscription API calls also work similar to any other API calls made through SDK APIs.
+* Verify that the user making the subscription is logged in
 * Create a respective API-method client parameter,
 * Create a respective API-method client,
 * Process the client request it synchronously or asynchronously as needed, and finally
 * Process the response.
 
-#Subscribing to a post
+# Verify that the user making the subscription is logged in
+
+All calls to our subscriptions API are authenticated. Anonymous users cannot create or delete subscriptions.
+
+Before you make any calls to our Subscription APIs, ensure that the current user is logged using this call on `LiSDKManager`:
+        
+        ```LiSDKManager.getInstance().isUserLoggedIn() == true```
+        
+
+
+# Subscribing to a post
 ###Create a target - 
 For ex: a MessageTarget is created to subscribe for a Message post.
 
