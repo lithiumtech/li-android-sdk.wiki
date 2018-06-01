@@ -35,7 +35,7 @@ Let's walk through creating a subscription to a message. Note that users subscri
 
 The first thing we're going to do is create a subscription target using `LiSubscriptionPostModel.MessageTarget(messageId)`, passing the message ID of the topic we're subscribing to. 
 
-`LiSubscriptionPostModel` also supports: **QUESTION: What other target type objects do we have? Can we point them to Javadoc?**
+`LiSubscriptionPostModel` also supports: **QUESTION: What other target type objects do we have? Can we point them to Javadoc?** **ANSWER: There is LiSubscriptionPostModel.BoardTarget as well**
 
         ```
         String messageId = "message:test";
@@ -59,7 +59,7 @@ Now, we create the parameters for the subscription that we will pass with our cl
 
 #### Create a post client and make a request
  
-Finally, we're ready to create the POST client and make our request using `LiClientManager.getSubscriptionPostClient(LiClientRequestParams)`. You can read more about getSubscriptionPostClient(LiClientRequestParams) in our [API Reference guide](API-Reference#api-provider-index_message-action-providers) and Javadoc. **QUESTION: I'm not seeing getSubscriptionPostClient in Javadoc. Should I? I'd like to link to it**
+Finally, we're ready to create the POST client and make our request using `LiClientManager.getSubscriptionPostClient(LiClientRequestParams)`. You can read more about getSubscriptionPostClient(LiClientRequestParams) in our [API Reference guide](API-Reference#api-provider-index_message-action-providers_getsubscriptionpostclient-liclientrequestparams) and Javadoc. **QUESTION: I'm not seeing getSubscriptionPostClient in Javadoc. Should I? I'd like to link to it** **ANSWER: Should be generated along with Javadoc**
 
 Then we make an asynchronous request.
 
@@ -99,7 +99,7 @@ A successful response contains an instance of `LiPostClientResponse`, which cont
 }
 ```      
 
-The response returns a `target` (in this case, a message) and a `subscriber` (a user), and most important, the unique `id` of the subscription. You'll see how to use the value of `id` later when we look at how to unsubscribe from a target.  **QUESTION: Is it subscription-id or subscriptionId?**
+The response returns a `target` (in this case, a message) and a `subscriber` (a user), and most important, the unique `id` of the subscription. You'll see how to use the value of `id` later when we look at how to unsubscribe from a target.  **QUESTION: Is it subscription-id or subscriptionId?** **ANSWER: it is just 'id' as seen in "data" entry of the reponse json above**
 
 # Retrieving a user's subscriptions
 
@@ -167,7 +167,7 @@ On success, the response JSON will look something like the following. You'll see
    
 # Unsubscribing from a target
 
-**QUESTION: Could I use the phrase '_deleting_ a subscription' here, or is unsubscribing more accurate**
+**QUESTION: Could I use the phrase '_deleting_ a subscription' here, or is unsubscribing more accurate** **QUESTION : The action is popularly known as unsubscribe**
 
 In this example, we're going to unsubscribe from the post we subscribed to earlier. To unsubscribe from a post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#getting-all-subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#subscribing-to-a-post) call.
 
