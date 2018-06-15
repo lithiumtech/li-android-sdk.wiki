@@ -35,7 +35,7 @@ When creating app credentials in Community Admin, you can also configure:
 
 1. (Optional) If you want to disable either the Forum or Blog discussion styles, uncheck the associated **Enabled Discussion Styles** checkbox.  
 1. (Optional) If desired, change the default **Response Limit** of items returned from LiQL queries sent by Support UI components. The default is 30 per query. Note that this limit only is only reflected in the UI Support library components. This setting does not affect our core [APIs](API-Reference).
-1. (Optional) If using Firebase Cloud Messaging or APNS, select the **Push Notification Adapter** type you are using and add your **Push Notification Server Key**.
+1. (Optional) If using Firebase Cloud Messaging, select the **Push Notification Adapter** type you are using and add your **Push Notification Server Key**.
 1. Click **Save**.
 
 Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy host, and Community URL are listed next to the app entry. Click **Edit** to edit the app configuration. Click **Delete** to delete your app.

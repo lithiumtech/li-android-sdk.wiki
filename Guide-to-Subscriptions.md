@@ -1,100 +1,123 @@
-It is ideal for anybody in a community to subscribe to something important - be it a message, board, category...etc. This document helps to integrate subscription operations into an Android application through Community SDK APIs.
+Subscriptions are a powerful way for users to stay engaged with a community. A subscription to a conversation, a board, a category, or even a label, alerts users to activity important to them.
+ 
+This tutorial will teach you how to integrate subscription operations into an Android application through Community SDK APIs.
 
-A message, a board or in general a post is considered as a 'target', to which one subscribes or unsubscribes.
-Each 'target' is represented by an unique identifier - 'id'.
+A subscription operates on a target -- the community, a category, a board, a topic message, or a label -- and each target is represented by an unique identifier. Users subscribe or unsubscribe to a single target for each subscription they create in the community. 
 
-By the way, all the calls made to subscriptions are authenticated, Anonymous calls are not honoured. Make sure user is logged in through LiSDKManager. i.e,
+In this tutorial, you'll learn how to:
 
+* Subscribe to a post
+* Retrieve a user's subscriptions
+* Unsubscribe from a target
+
+Subscription API calls work similar to any other API calls made through SDK APIs. Each of the example tasks in this section include the following tasks:
+
+* Creating a respective API-method client parameter
+* Creating a respective API-method client
+* Processing the client request, synchronously or asynchronously as needed
+* Processing the response
+
+# Verifying that a user is logged in
+
+All calls to our subscriptions API require authentication. Anonymous users cannot create or delete subscriptions.
+
+Before you make any calls to the Subscription API, ensure that the current user is logged using this call on `LiSDKManager`:
         
+        ```
         LiSDKManager.getInstance().isUserLoggedIn() == true
+        ```
         
-Once that is set. Subscription API calls also work similar to any other API calls made through SDK APIs.
-* Create a respective API-method client parameter,
-* Create a respective API-method client,
-* Process the client request it synchronously or asynchronously as needed, and finally
-* Process the response.
+# Subscribing to a topic message
 
-#Subscribing to a post
-###Create a target - 
-For ex: a MessageTarget is created to subscribe for a Message post.
+Let's walk through creating a subscription to a message. Note that users subscribe to topic messages, not to replies or comments.
 
+#### Create a target  
 
+The first thing we're going to do is create a subscription target using `LiSubscriptionPostModel.MessageTarget(messageId)`, passing the message ID of the topic we're subscribing to. 
+
+`LiSubscriptionPostModel` also supports: **QUESTION: What other target type objects do we have? Can we point them to Javadoc?** **ANSWER: There is LiSubscriptionPostModel.BoardTarget as well**
+
+        ```
         String messageId = "message:test";
         LiSubscriptionPostModel.Target target = new LiSubscriptionPostModel.MessageTarget(messageId);
+        ```
 
+#### Create a subscription POST model
+Next, were going to create a subscription POST model. This steps puts the details for the subscription into the proper model for ingestion by the API when we make our POST call. We pass the target we created in the previous step. 
 
-
-* Create a subscription POST model -
-
-
+        ```
         LiSubscriptionPostModel postModel = new LiSubscriptionPostModel(target);
+        ```
 
+#### Create a subscription parameter 
 
-* Create a subscription parameter - 
+Now, we create the parameters for the subscription that we will pass with our client request:
 
-
-
+        ```
         LiClientRequestParams.LiPostSubscriptionParams params = new LiClientRequestParams.LiPostSubscriptionParams(mContext, target);
+        ```
 
+#### Create a post client and make a request
+ 
+Finally, we're ready to create the POST client and make our request using `LiClientManager.getSubscriptionPostClient(LiClientRequestParams)`. You can read more about getSubscriptionPostClient(LiClientRequestParams) in our [API Reference guide](API-Reference#api-provider-index_message-action-providers_getsubscriptionpostclient-liclientrequestparams) and Javadoc. **QUESTION: I'm not seeing getSubscriptionPostClient in Javadoc. Should I? I'd like to link to it** **ANSWER: Should be generated along with Javadoc**
 
-* Create a post client and make a request - 
+Then we make an asynchronous request.
 
-
+        ```
         liClient = LiClientManager.getSubscriptionPostClient(params);
         liClient.processAsync(callback);
+        ```
 
-* Processing the response -
+#### Processing the response
 
-LiPostClientResponse instance is returned on success which contains a json body - 
-example : 
+A successful response contains an instance of `LiPostClientResponse`, which contains a JSON body. It will look something like this: 
 
-`        
+```        
 {
-"status": "success",
-"message": "",
-"http_code": 200,
-"data": {
-"type": "subscription",
-"id": "0",
-"href": "/subscriptions/0",
-"target": {
-"type": "message",
-"id": "571",
-"href": "/messages/571",
-"view_href": "https://triumph.qa.lithium.com/t5/Cross-Device-Demo/A-new-question/m-p/571#M44"
-},
-"subscriber": {
-"type": "user",
-"id": "583464189",
-"href": "/users/583464189",
-"view_href": "https://triumph.qa.lithium.com/t5/user/viewprofilepage/user-id/583464189",
-"login": "Naren"
+    "status": "success",
+    "message": "",
+    "http_code": 200,
+    "data": {
+        "type": "subscription",
+        "id": "0",
+        "href": "/subscriptions/0",
+        "target": {
+            "type": "message",
+            "id": "571",
+            "href": "/messages/571",
+            "view_href": "https://triumph.qa.lithium.com/t5/Cross-Device-Demo/A-new-question/m-p/571#M44"
+        },
+        "subscriber": {
+            "type": "user",
+            "id": "583464189",
+            "href": "/users/583464189",
+            "view_href": "https://triumph.qa.lithium.com/t5/user/viewprofilepage/user-id/583464189",
+            "login": "Naren"
+        }
+    },
+    "metadata": {}
 }
-},
-"metadata": {}
-}
- `       
-It necessarily should return a target(Message or board or any post) and a subscriber(a user), an most importantly and 'id' which is considered as subscription-id for any further subscription references, as in while unsubscribing the calls would need this 'id'.
+```      
 
-#Getting all subscriptions
+The response returns a `target` (in this case, a message) and a `subscriber` (a user), and most important, the unique `id` of the subscription. You'll see how to use the value of `id` later when we look at how to unsubscribe from a target.  **QUESTION: Is it subscription-id or subscriptionId?** **ANSWER: it is just 'id' as seen in "data" entry of the reponse json above**
 
-To get all the subscriptions a user is subscribed to
+# Retrieving a user's subscriptions
 
-* Create a subscription parameter -
+To retrieve all of a user's subscriptions, we're going to follow some familiar steps.
 
-            LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiUserSubscriptionsClientRequestParams(mContext);
-
-
-* Create a get client and make a request - 
-
-            
-            LiClient subscriptionsClient = LiClientManager.getUserSubscriptionsClient(liClientRequestParams);
+    ```
+    // We create the subscription parameters to use with the request
+     LiClientRequestParams liClientRequestParams = new LiClientRequestParams.LiUserSubscriptionsClientRequestParams(mContext);
+    // We create a GET client and make the request
+    LiClient subscriptionsClient = LiClientManager.getUserSubscriptionsClient(liClientRequestParams);
             subscriptionsClient.processAsync(callback...);
             
-* Processing the response - 
+#### Processing the response 
 
-On success the response json would look like - 
-`{
+On success, the response JSON will look something like the following. You'll see items similar to the ones returned from our earlier POST example. 
+
+```
+{
   "status" : "success",
   "message" : "",
   "http_code" : 200,
@@ -139,15 +162,16 @@ On success the response json would look like -
     } ]
   },
   "metadata" : { }
-}`
-         
-Which is a list of the items similar to the ones got when subscribed.
+}
+```
    
-#Un-subscribing from a post
+# Unsubscribing from a target
 
-To unsubscribe from an already subscribed post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#getting-all-subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#subscribing-to-a-post) call.
+**QUESTION: Could I use the phrase '_deleting_ a subscription' here, or is unsubscribing more accurate** **QUESTION : The action is popularly known as unsubscribe**
 
-* Create a subscription delete client parameter - 
+In this example, we're going to unsubscribe from the post we subscribed to earlier. To unsubscribe from a post necessarily needs a subscription-id which is obtained from the subscription. Subscriptions can be synced through [Getting all subscriptions](Guide-to-Subscriptions#getting-all-subscriptions) or a single subscription obtained as a response to [subscribe](Guide-to-Subscriptions#subscribing-to-a-post) call.
+
+* Create a subscription delete client parameter  
 
             
              String subscriptionId = "";
