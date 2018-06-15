@@ -46,7 +46,9 @@ Your new app appears in the API Apps tab. Your credentials, tenant ID, API proxy
 
 If you haven't already, clone this repository.
 
-The easiest way to add the Community Android SDK to your project is to pull them from JCenter. Simply add `jcenter` and `google` to the repositories in the root level `build.gradle` file, and then add the SDK as a dependency.
+The easiest way to add the Community Android SDK to your project is to pull them from JCenter. Simply add `jcenter` and `google` to the repositories in the root level `build.gradle` file, and then add the SDK as a dependency. 
+
+While adding `jcenter` repository do mention the overloaded jcenter declaration with the url - 'https://dl.bintray.com/lithiumtech/lia-sdk-android' otherwise proper binaries will not be imported.
   
 **To add JCenter to the build script:**
 
@@ -55,7 +57,10 @@ In Android Studio, open the `build.gradle` file for your Android project (the is
 ```gradle
 // Top-level build file where you can add configuration options common to all sub-projects/modules. 
 buildscript { 
-    repositories { 
+    repositories {
+        jcenter{
+            url 'https://dl.bintray.com/lithiumtech/lia-sdk-android'
+        } 
         jcenter() 
         maven {
             url 'https://maven.google.com/'
@@ -73,6 +78,9 @@ buildscript {
  
 allprojects {
     repositories {
+        jcenter{
+            url 'https://dl.bintray.com/lithiumtech/lia-sdk-android'
+        }
         jcenter()
         maven {
             url 'https://maven.google.com/'
