@@ -27,11 +27,11 @@ There are major changes and enhancements in. Here is a list of major changes:
   ```java
   try {
       LiAppCredentials credentials = new LiAppCredentials(
-                        getString(R.string.clientName),
-                        getString(R.string.clientId),
-                        getString(R.string.clientSecret),
-                        getString(R.string.tenantId),
-                        getString(R.string.communityUrl),
+                        getString(R.string.li_client_name),
+                        getString(R.string.li_client_id),
+                        getString(R.string.li_client_secret),
+                        getString(R.string.li_tenant_id),
+                        getString(R.string.li_community_url),
                         getInstanceId(this)
                         );
       LiSDKManager.init(this, liAppCredentials);
@@ -42,11 +42,11 @@ There are major changes and enhancements in. Here is a list of major changes:
 
   Define the name in `/res/values/strings`.
   ```xml
-  <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
-  <string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
-  <string name="communityUrl">PLACE YOUR COMMUNITY URL HERE</string>
-  <string name="tenantId">PLACE COMMUNITY TENANT ID HERE</string>
-  <string name="clientName">PLACE CLIENT APP NAME HERE</string>
+  <string name="li_client_id">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
+  <string name="li_client_secret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
+  <string name="li_community_url">PLACE YOUR COMMUNITY URL HERE</string>
+  <string name="li_tenant_id">PLACE COMMUNITY TENANT ID HERE</string>
+  <string name="li_client_name">PLACE CLIENT APP NAME HERE</string>
   ```
 
 **New methods**
@@ -105,8 +105,8 @@ There are major changes and enhancements in. Here is a list of major changes:
   ```java
   try {
       LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
-              .setClientKey(getString(R.string.clientId))
-              .setClientSecret(getString(R.string.clientSecret))
+              .setClientKey(getString(R.string.li_client_id))
+              .setClientSecret(getString(R.string.li_client_secret))
               .setCommunityUri(getString(R.string.communityURL))
               .setTenantId(getString(R.string.communityTenantId))
               .setApiProxyHost(getString(R.string.apiProxyHostname))
@@ -120,8 +120,8 @@ There are major changes and enhancements in. Here is a list of major changes:
 
   Define the name in `/res/values/strings`.
   ```xml
-  <string name="clientId">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
-  <string name="clientSecret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
+  <string name="li_client_id">PLACE YOUR COMMUNITY CLIENT ID HERE</string>
+  <string name="li_client_secret">PLACE YOUR COMMUNITY CLIENT SECRET HERE</string>
   <string name="communityURL">PLACE YOUR COMMUNITY URL HERE</string>
   <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
   <string name="clientAppName">PLACE CLIENT APP NAME HERE</string>
@@ -147,8 +147,8 @@ Minor bug fixes and UI changes
     ```
     try {
       LiAppCredentials liAppCredentials = new LiAppCredentials.Builder()
-          .setClientKey(getString(R.string.clientId))
-          .setClientSecret(getString(R.string.clientSecret))
+          .setClientKey(getString(R.string.li_client_id))
+          .setClientSecret(getString(R.string.li_client_secret))
           .setCommunityUri(getString(R.string.communityURL))
           .setTenantId(getString(R.string.communityTenantId))
           .setApiProxyHost(getString(R.string.apiProxyHostname)).build();
