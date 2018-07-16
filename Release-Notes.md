@@ -10,13 +10,12 @@ This document includes a change log for the `lia-core` module.
 
 # Version 1.3.0
 
-There are major changes and enhancements in. Here is a list of major changes:
+Version 1.3.0 of the Lithium Community Android SDK includes major updates and enhancements. Major changes include:
 
-* Moving to a new repository. The new home for LIAs Android SDK is [here](https://github.com/lithiumtech/lia-sdk-android)
-* Add the UI support library and example app as modules of this repository instead of separate repositories
-* Changed the root package name from `lithium.community.android.sdk` to `com.lithium.community.android`
+* A new repository located [here](https://github.com/lithiumtech/lia-sdk-android). We consolidated the three original the SDK repositories (core, ui, and example) into a single location.
+* A new root package name (`lithium.community.android.sdk` to `com.lithium.community.android`)
 * Better exception handling for REST API responses
-* Improved Javadoc
+* Improved Javadoc documentation
 * Reduced SDK size
 * Improved initialization flow
 * Better API performance
