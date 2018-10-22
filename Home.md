@@ -38,5 +38,5 @@ Copyright 2018 Lithium Technologies
 * [Authenticating a user](Authenticating-a-user) - describes the authentication options supported by the SDK
 * [Setting up push notifications](Setting-up-push-notifications) - provides instructions for setting up push notifications for your Community integration
 * [Tutorials](Tutorials) - provides tutorials on working with the API providers
-* [Javadoc](https://lithiumtech.github.io/lia-sdk-android/)
+* [Javadoc](https://lithiumtech.github.io/li-android-sdk/)
 
