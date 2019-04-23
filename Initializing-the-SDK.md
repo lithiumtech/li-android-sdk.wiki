@@ -12,14 +12,16 @@ Initialization steps include:
 
 # Adding your credentials
 
-Add the credentials listed in **Community Admin > System > API Apps** and your community URL to `/res/values/strings.xml`. `LiAppCredentials` uses these strings when you initialize the SDK.
+Add the credentials listed in **Community Admin > System > API Apps** and your community URL to `/res/values/credentials.xml`. `LiAppCredentials` uses these strings when you initialize the SDK.
+If you are using Community v19.1 and above, there is an option to download these credentials from the **Community Admin > System > API Apps** page as credentials.xml, which can be placed directly under res/values folder of your Android project.
 
 ```xml
-<string name="clientName">CommunityApiAppNameHere</string>
-<string name="clientId">CommunityClientIdHere</string>
-<string name="clientSecret">SecretKeyHere</string>
-<string name="tenantId">qwerty</string>
-<string name="communityUrl">https://your.community.name.here</string>
+    <string name="li_sender_id"><!--The project ID from the Firebase project settings --></string>
+    <string name="li_client_id"><!--Client ID from Api Apps--></string>
+    <string name="li_client_secret"><!--Client Secret from Api Apps--></string>
+    <string name="li_community_url"><!--Community URL--></string>
+    <string name="li_tenant_id"><!--Community tenant ID--></string>
+    <string name="li_client_name"><!--The app name from Api Apps--></string>
 ```
 
 # Adding initialization code
@@ -31,11 +33,11 @@ Here is an example of app initialization. To initialize the SDK, use something l
 ```java
 try {
     LiAppCredentials credentials = new LiAppCredentials(
-            getString(R.string.clientName),
-            getString(R.string.clientId),
-            getString(R.string.clientSecret),
-            getString(R.string.tenantId),
-            getString(R.string.communityUrl),
+            getString(R.string.li_client_name),
+            getString(R.string.li_client_id),
+            getString(R.string.li_client_secret),
+            getString(R.string.li_tenant_id),
+            getString(R.string.li_community_url),
             getInstanceId() /* check ahead for more information on `getInstanceId(): String` */
     ); 
     LiSDKManager.initialize(this, credentials);
