@@ -47,14 +47,6 @@ The Support UI login flow with Lithium Registration takes the user to the `LiLog
 You initiate the authentication/login flow using one of the `login` methods on `LiSDKManager`. If your community uses SSO, be sure to use a method that takes the SSO token.
 
 When using Firebase Cloud Messaging, you must pass the device token ID used to register that device for notification. Do not pass a device token ID if using any other notification service -- Lithium will simply register the subscription event and your subscription service will handle the notification.
-
-When using Firebase Cloud Messaging, authenticate using one of the following:
-
-* [`login(android.content.Context context)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#login-android.content.Context-)
-* [`login(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#login-android.content.Context-)
-
-When using any other subscription notification service, authenticate using one of these:
-
 * [`login(android.content.Context context)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#login-android.content.Context-)
 * [`login(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#login-android.content.Context-)
 
