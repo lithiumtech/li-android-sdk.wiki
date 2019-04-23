@@ -66,3 +66,13 @@ When using LithiumSSO
 ```java
 LiSDKManager.getInstance().login(context, "<SSO Token>");
 ```
+
+## Logout Option
+If a user needs to switch the login or log out of the community, there is an option to logout, which necessarily stops any notifications being sent to that device for that particular user.
+
+Logout is done using
+
+```java
+LiSDKManager.getInstance().logout(context, callback);
+```
+This is an asynchronous call, the result is sent back to the callback object.
