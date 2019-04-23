@@ -61,28 +61,16 @@ When using any other subscription notification service, authenticate using one o
 The `lia-core` and `lia-ui` libraries use the same `login` methods.
 
 ### Lithium Registration examples
-When using Lithium Registration, but not using Firebase for subscription notification, initiate the authentication flow like this:
+When using Lithium Registration
 
 ```
 LiSDKManager.getInstance().login(context);
 ```
 
-When using Lithium Registration along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
-
-``` java
-    LiSDKManager.getInstance().login(context); 
-``` 
-
 ### LithiumSSO examples
 
-When using LithiumSSO, but not using Firebase for subscription notification, simply pass the SSO token generated using the instructions in [LithiumSSO token authentication](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=sso), along with the Android context  like this: 
+When using LithiumSSO
 
 ```java
 LiSDKManager.getInstance().login(context, "<SSO Token>");
 ```
-
-When using LithiumSSO along with Firebase for subscription notification, initiate the authentication flow like this. If the device token ID is not passed, the SDK will not register the device for notification.
-
-```java
-        LiSDKManager.getInstance().login(context, "<SSO_TOKEN>"); 
-``` 
