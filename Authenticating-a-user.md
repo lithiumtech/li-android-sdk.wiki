@@ -51,7 +51,17 @@ When using Firebase Cloud Messaging, you must pass the device token ID used to r
 * [`login(android.content.Context context, java.lang.String ssoToken)`](https://lithiumtech.github.io/lia-sdk-android/lithium/community/android/sdk/manager/LiSDKManager.html#login-android.content.Context-)
 
 The `lia-core` and `lia-ui` libraries use the same `login` methods.
-
+### Callback after Login
+When making the below calls, as callback after login operation being successful or failure, A BroardcastReceiver needs to be registered with "lithium.sdk.auth.HANDLE_AUTHORIZATION_RESPONSE" action in the Intent Filter.
+And in the onReceive of the receiver.
+```
+boolean result = intent.getBooleanExtra(LiCoreSDKConstants.LOGIN_RESULT, false);
+if (result) {
+// Login success
+} else {
+// Login failed
+}
+```
 ### Lithium Registration examples
 When using Lithium Registration
 
