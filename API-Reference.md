@@ -1,4 +1,4 @@
-This guide provides reference information for the Lithium API providers, as well as examples of using, customizing, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
+This guide provides reference information for the Khoros API providers, as well as examples of using, customizing, and creating providers. See the [lia-sdk-android Javadoc](https://lithiumtech.github.io/li-android-sdk/) for additional details.
 
 See our [demo application](https://github.com/lithiumtech/lia-sdk-android/tree/master/lia-demo) for working examples.
 
@@ -15,7 +15,7 @@ Topics include:
 
 # About the utility methods
 
-The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/lia-sdk-android/com/lithium/community/android/manager/LiSDKManager.html) are used for app initialization and user authentication. See [Initializing the SDK](Initializing-the-SDK) for initialization examples. See [Authenticating a user](Authenticating-a-user) for details about user authentication.
+The utility methods on [`LiSDKManager`](https://lithiumtech.github.io/li-android-sdk-core/lithium/community/android/sdk/manager/LiSDKManager.html) are used for app initialization and user authentication. See [Initializing the SDK](Initializing-the-SDK) for initialization examples. See [Authenticating a user](Authenticating-a-user) for details about user authentication.
 
 # Utility method index
 
@@ -137,7 +137,7 @@ Remember that each client has a specific LiClientRequestParams method that match
 
 # API provider index
 
-Below is the list of API general providers included with the Community Android SDK `liak-core` package, including descriptions of the providers and the data model each returns. See the [lia-core Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
+Below is the list of API general providers included with the Community Android SDK `liak-core` package, including descriptions of the providers and the data model each returns. See the [lia-core Javadoc](https://lithiumtech.github.io/li-android-sdk/) for details about each model. See [Creating custom API providers](#creating-custom-api-providers) for details about our custom providers.
 
 * [Category and Board providers](#api-provider-index_category-and-board-providers)
      * getBoardsByDepthClient(LiClientRequestParams)
@@ -441,12 +441,12 @@ There are pre-defined data models for getting data and creating a request body. 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
 | LiBrowse              | This maps to the Community node in the community. It is used to store details of categories or boards in the community. `getBrowseClient` and `getCategoryClient` both use this model.
-| LiFloatedMessageModel | This model maps to the Community API v2 [floated_messages](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=floated_messages) resource. It is used to store information of pinned messages. |
-| LiMessage             | This model maps to the Community API v2 [messages](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=messages) resource. This model is used for storing message details, posting messages, retrieving messages, and search. `getSearchClient`, `getUserMessagesClient`, `getMessagesClient()`, `getMessageClient`, `getRepliesClient`, and `getMessagesByIdsClient` use this model. |
+| LiFloatedMessageModel | This model maps to the Community API v2 [floated_messages](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=floated_messages) resource. It is used to store information of pinned messages. |
+| LiMessage             | This model maps to the Community API v2 [messages](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=messages) resource. This model is used for storing message details, posting messages, retrieving messages, and search. `getSearchClient`, `getUserMessagesClient`, `getMessagesClient()`, `getMessageClient`, `getRepliesClient`, and `getMessagesByIdsClient` use this model. |
 | LiSearch              | This model provides a one-to-one mapping with the `LiMessage model` within search results. |
 | LiSubscriptions       | This model maps to the Community API v2 subscriptions resource. This is used to store details of all the messages a user is subscribed to.
-| LiUser                | This model maps to the Community API v2 [users](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=users) resource. It is used to store all details of a user. |
-| LiUserContext         | This model maps to the Community API v2 [user_context](https://community.lithium.com/t5/Developer-Documentation/bd-p/dev-doc-portal?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
+| LiUser                | This model maps to the Community API v2 [users](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=users) resource. It is used to store all details of a user. |
+| LiUserContext         | This model maps to the Community API v2 [user_context](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
 
 
 ## POST/PUT Models
