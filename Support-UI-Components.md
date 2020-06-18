@@ -4,23 +4,23 @@ This page summarizes the out-of-the-box user interface (UI) components included 
 
 **Activities**
 
-* [LiSupportHomeActivity](#activities_lisupporthomeactivity)
-* [LiMessageListActivity](#activities_limessagelistactivity)
-* [LiConversationActivity](#activities_liconversationactivity)
-* [LiCreateMessageActivity](#activities_licreatemessageactivity)
-* [LiBrowseActivity](#activities_librowseactivity)
-* [LiSearchActivity](#activities_lisearchactivity)
+* [LiSupportHomeActivity](#lisupporthomeactivity)
+* [LiMessageListActivity](#limessagelistactivity)
+* [LiConversationActivity](#liconversationactivity)
+* [LiCreateMessageActivity](#licreatemessageactivity)
+* [LiBrowseActivity](#librowseactivity)
+* [LiSearchActivity](#lisearchactivity)
 
 **Fragments**
 
-* [LiMessageListFragment](#fragments_limessagelistfragment)
-* [LiCreateMessageFragment](#fragments_licreatemessagefragment)
-* [LiBaseFragment](#fragments_libasefragment)
-* [LiBrowseFragment](#fragments_librowsefragment)
-* [LiConversationFragment](#fragments_liconversationfragment)
-* [LiOnArticleRowClickListener](#fragments_lionarticlerowclicklistener)
-* [LiUserActivityFragment](#fragments_liuseractivityfragment)
-* [LiSearchFragment](#fragments_lisearchfragment)
+* [LiMessageListFragment](#limessagelistfragment)
+* [LiCreateMessageFragment](#licreatemessagefragment)
+* [LiBaseFragment](#libasefragment)
+* [LiBrowseFragment](#librowsefragment)
+* [LiConversationFragment](#liconversationfragment)
+* [LiOnArticleRowClickListener](#lionarticlerowclicklistener)
+* [LiUserActivityFragment](#liuseractivityfragment)
+* [LiSearchFragment](#lisearchfragment)
 
 ## Activities
 
