@@ -1,4 +1,4 @@
-This page summarizes the out-of-the-box user interface (UI) components included with the Community Android SDK's `lia-ui` module. For an overview of our API, see [API providers](API-Reference#about-the-api-providers). See [Javadoc](https://lithiumtech.github.io/lia-sdk-android/) for additional details.
+This page summarizes the out-of-the-box user interface (UI) components included with the Community Android SDK's `lia-ui` module. For an overview of our API, see [API providers](API-Reference#about-the-api-providers). See [Javadoc](https://lithiumtech.github.io/li-android-sdk) for additional details.
 
 > **Note:** All fragments and activities respect the permissions assigned to the user in context based on their role(s) in Community. The Support UI components will not display content or allow actions not granted to the user.
 
