@@ -1,4 +1,4 @@
-The Khoros Community Android SDK helps application developers integrate Lithium Community into Android applications. The SDK provides support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](API-Reference) to interact with Community's APIs.
+The Khoros Community Android SDK helps application developers integrate Khoros Community into Android applications. The SDK provides support for browsing boards, posting and interacting with messages, managing attachments, sending push notifications, and authenticating users. The library includes [APIs](API-Reference) to interact with Community's APIs.
 
 * [Getting Started](Getting-Started)
 * [Community Android SDK modules](#community-android-sdk-modules)
