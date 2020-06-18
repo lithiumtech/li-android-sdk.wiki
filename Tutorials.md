@@ -6,7 +6,7 @@ This guide provides tutorials for working with the Community Android SDK API  pr
 * [Working with subscriptions](#working-with-subscriptions)
 
 # Intro to the Client classes
-When you work with our API providers and utility methods to interact with Lithium Community entities like users, messages, kudos, and images, you’ll generally be working with these classes:
+When you work with our API providers and utility methods to interact with Khoros Community entities like users, messages, kudos, and images, you’ll generally be working with these classes:
 
 * LiClient
 * LiClientManager
