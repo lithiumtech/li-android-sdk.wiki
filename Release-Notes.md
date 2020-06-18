@@ -10,7 +10,7 @@ This document includes a change log for the `lia-core` module.
 
 # Version 1.3.0
 
-Version 1.3.0 of the Lithium Community Android SDK includes major updates and enhancements. Major changes include:
+Version 1.3.0 of the Khoros Community Android SDK includes major updates and enhancements. Major changes include:
 
 * A new repository located [here](https://github.com/lithiumtech/lia-sdk-android). We consolidated the three original the SDK repositories (core, ui, and example) into a single location.
 * A new root package name (`lithium.community.android.sdk` to `com.lithium.community.android`)
