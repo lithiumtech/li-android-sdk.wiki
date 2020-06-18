@@ -1,4 +1,4 @@
-This quick-start guide will get you up and running with the Lithium Community Android SDK.
+This quick-start guide will get you up and running with the Khoros Community Android SDK.
 
 * [Prerequisites](#prerequisites)
 * [Getting app credentials](#getting-app-credentials)
@@ -11,13 +11,13 @@ This quick-start guide will get you up and running with the Lithium Community An
 
 This guide assumes you have:
 
-* Access to a Lithium Community instance running version 18.4 or later
+* Access to a Khoros Community instance running version 18.4 or later
 * A Community user account with the **Manage API Apps** permission granted in Community Admin 
 * Android Studio 
 
 # Getting app credentials
 
-To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Lithium Community when you [initialize the SDK](#initializing-the-sdk), along with a few other details including your Community URL and your Community tenant ID. You create and manage credentials in **Community Admin > System > API Apps**.
+To communicate with a Community instance, your app needs to have a client ID and secret. Your app will pass these credentials to your Khoros Community when you [initialize the SDK](#initializing-the-sdk), along with a few other details including your Community URL and your Community tenant ID. You create and manage credentials in **Community Admin > System > API Apps**.
 
 When creating app credentials in Community Admin, you can also configure:
 
