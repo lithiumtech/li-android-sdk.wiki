@@ -14,6 +14,6 @@ Here are some guides to get you up to speed.
 
 * [The response](https://developer.khoros.com/khoroscommunitydevdocs/docs/the-api-2-response) - This guide explains the format of the response to a Community API v2 request
 
-* [API v2 collection index](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&v2.main=collections#collections) - This page lists our API v2 resources with links to pages describing resource fields, filters, and sort options supported in LiQL queries.
+* [API v2 collection index](https://https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&v2.main=collections) - This page lists our API v2 resources with links to pages describing resource fields, filters, and sort options supported in LiQL queries.
 
-Remember that you can also use Lithium’s own community to help find information. For Admin guides, see our [Li Docs Knowledge Base](https://community.lithium.com/t5/Developer-Discussion/bd-p/studio). To discuss the SDK and API with other developers, try searching or posting a question to our [Developer Discussion forum](https://community.lithium.com/t5/Developer-Discussion/bd-p/studio).
+Remember that you can also use Khoros' own community to help find information. For Admin guides, see our [Li Docs Knowledge Base](https://community.khoros.com/t5/Developer-Discussion/bd-p/studio). To discuss the SDK and API with other developers, try searching or posting a question to our [Developer Discussion forum](https://community.khoros.com/t5/Developer-Discussion/bd-p/studio).
