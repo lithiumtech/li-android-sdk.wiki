@@ -441,12 +441,12 @@ There are pre-defined data models for getting data and creating a request body. 
 | Model                 | Description                                |
 | --------------------- | ------------------------------------------ |
 | LiBrowse              | This maps to the Community node in the community. It is used to store details of categories or boards in the community. `getBrowseClient` and `getCategoryClient` both use this model.
-| LiFloatedMessageModel | This model maps to the Community API v2 [floated_messages](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=floated_messages) resource. It is used to store information of pinned messages. |
-| LiMessage             | This model maps to the Community API v2 [messages](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=messages) resource. This model is used for storing message details, posting messages, retrieving messages, and search. `getSearchClient`, `getUserMessagesClient`, `getMessagesClient()`, `getMessageClient`, `getRepliesClient`, and `getMessagesByIdsClient` use this model. |
+| LiFloatedMessageModel | This model maps to the Community API v2 [floated_messages](https://developer.khoros.com/khoroscommunitydevdocs/docs/floated_messages) resource. It is used to store information of pinned messages. |
+| LiMessage             | This model maps to the Community API v2 [messages](https://developer.khoros.com/khoroscommunitydevdocs/docs/messages) resource. This model is used for storing message details, posting messages, retrieving messages, and search. `getSearchClient`, `getUserMessagesClient`, `getMessagesClient()`, `getMessageClient`, `getRepliesClient`, and `getMessagesByIdsClient` use this model. |
 | LiSearch              | This model provides a one-to-one mapping with the `LiMessage model` within search results. |
 | LiSubscriptions       | This model maps to the Community API v2 subscriptions resource. This is used to store details of all the messages a user is subscribed to.
-| LiUser                | This model maps to the Community API v2 [users](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=users) resource. It is used to store all details of a user. |
-| LiUserContext         | This model maps to the Community API v2 [user_context](https://devdocportal.lithium.com/t5/Community-API-v2-Reference/bd-p/restv2docs?section=commv2&collection=user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
+| LiUser                | This model maps to the Community API v2 [users](https://developer.khoros.com/khoroscommunitydevdocs/docs/users) resource. It is used to store all details of a user. |
+| LiUserContext         | This model maps to the Community API v2 [user_context](https://developer.khoros.com/khoroscommunitydevdocs/docs/user_context) resource. It stores information regarding user permissions, such as whether a user can read messages, reply to messages, kudo messages, and accept a message as a solution. |
 
 
 ## POST/PUT Models
@@ -544,7 +544,7 @@ articlesClient.processAsync(new LiAsyncRequestCallback<LiGetClientResponse>() {
 
 ### getGenericQueryParamsGetClient(LiClientRequestParams)
 
-For the GET client API providers, you can create custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers. We include a list of customizable clients later in this section.
+For the GET client API providers, you can create a custom `WHERE` clause, `ORDER BY`, and `LIMIT` parameters to LIQL queries used in our API providers. We include a list of customizable clients later in this section.
 
 Create parameters using `LiGenericQueryParamsClientRequestParams(Context context, LiQueryRequestParams liQueryRequestParams)`.
 
@@ -644,7 +644,7 @@ Our custom providers include:
 
 Create parameters with `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
-This is a generic POST client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
+This is a generic POST client that takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
 
 Begin `path` after the `/community/2.0/<tenant_ID>/` portion of the URI. This first portion of the URL is generated automatically for you. For example, for the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"` to `LiGenericPostClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
@@ -681,7 +681,7 @@ genericClient.processAsync(new LiAsyncRequestCallback<LiPostClientResponse>() {
 
 Create parameters with `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
-This is a generic PUT client which takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
+This is a generic PUT client that takes the path of a Community API v1 or v2 endpoint as a String and the request body in the form of `JsonObject`.
 
 Begin `path` after `/community/2.0/<tenant_ID>/`. The rest of the endpoint path is generated automatically. For example, to use the endpoint `/community/2.0/<tenant_id>/messages`, pass `"messages"` to  `LiGenericPutClientRequestParams(Context context, String path, JsonObject requestBody)`.
 
