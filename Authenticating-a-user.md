@@ -24,7 +24,7 @@ The Community Android SDK supports the following user authentication options:
 Lithium Registration is the most basic authentication method and is configured in Community Admin.
 A Community user creates an account by providing an email, username, and password. Khoros stores all account information. Password management actions such as Forgot Password or Password Reset are done through the platform.
 
-A username, email, and password are required when creating an account, although Lithium Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [Authentication Overview﻿](https://github.com/lithiumtech/li-android-sdk/wiki/Authenticating-a-user) on the Lithium Developer Documentation Portal and [Set registration options](https://community.lithium.com/t5/General-system-setup/Set-registration-options/ta-p/108529) in the [Li Docs Knowledge Base](https://community.lithium.com/t5/Li-Docs/ct-p/communitydoc).
+A username, email, and password are required when creating an account, although Khoros Services might have added additional, required registration fields requested by your Community team during launch. You can learn more about Lithium Registration in [API Authentication Overview﻿](https://developer.khoros.com/khoroscommunitydevdocs/docs/authentication-options-1) in the Khoros Developer Documentation Portal and [Set registration options](https://community.lithium.com/t5/General-system-setup/Set-registration-options/ta-p/108529) in the [Khoros Communities Documentation Knowledge Base](https://community.lithium.com/t5/Li-Docs/ct-p/communitydoc).
 
 ### LithiumSSO token authentication
 
