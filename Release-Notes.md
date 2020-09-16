@@ -88,7 +88,7 @@ Version 1.3.0 of the Khoros Community Android SDK includes major updates and enh
 
 * Device token ID for notification registration now passed when initiating the login flow
   
-  Prior to 1.2.0, the SDK supported subscription notifications only through Firebase Cloud Messaging. We now enable customers to use other subscription notification services if desired. To use Lithium and Firebase for subscription notifications, developers now register a device for notification when initiating the login flow. Customer not using Firebase, do not pass a device token. See details in [Authenticating a user](Authenticating-a-user/_edit#how-to-authenticate).    
+  Prior to 1.2.0, the SDK supported subscription notifications only through Firebase Cloud Messaging. We now enable customers to use other subscription notification services if desired. To use Lithium and Firebase for subscription notifications, developers now register a device for notification when initiating the login flow. Customers not using Firebase do not pass a device token. See details in [Authenticating a user](Authenticating-a-user/_edit#how-to-authenticate).    
 
 * New parameter constructor for `LiPostSubscriptionParams`
 
@@ -163,7 +163,7 @@ Minor bug fixes and UI changes
     <string name="communityTenantId">PLACE COMMUNITY TENANT ID HERE</string>
     <string name="apiProxyHostname">PLACE API PROXY HOSTNAME HERE</string>
     ```
-    You can find your tenant ID and API proxy host name in **Community Admin > System > API Apps**.
+    You can find your tenant ID and API proxy hostname in **Community Admin > System > API Apps**.
 * Changes to how we build a client
 
     We have changed how we build a client request. Previously you passed raw parameters to our provider clients. For example: `getMessagesCilent(final String boardId)`. 
